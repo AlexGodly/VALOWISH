@@ -1,5 +1,1 @@
-{
-  "version": "29",
-  "status": "Experimental",
-  "changelog": "CHANGELOG-v29.md"
-}
+{"version":"30","status":"Stable","changelog":"docs/CHANGELOG-v30.md"}
