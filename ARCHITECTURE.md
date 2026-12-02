@@ -3,8 +3,9 @@
 VALOWISH is a static site served by GitHub Pages. There is no build step.
 
 ## Runtime files
-- `index.html` — page shell; loads `assets/main.css` and `assets/app.js` (bump the `?v=` tag each release).
+- `index.html` — page shell; loads `assets/main.css`, `assets/engine.js` and `assets/app.js` (bump the `?v=` tag each release).
 - `assets/app.js` — the whole app: catalog loading, collections, priorities, buying plans, loadouts, store check, esports, insights, settings and cloud sync.
+- `assets/engine.js` — the Store Decision Engine: pure functions (no DOM, no storage) that turn a strategy preset and your data into a verdict with reasons for every store offer, plus purchase simulation. Runs in Node too, for testing.
 - `assets/main.css` — all styles (desktop and mobile).
 - `manifest.webmanifest` + `sw.js` — installable app and offline support. App files are network-first (never stuck on an old version); cosmetic images are cache-first; Supabase is never cached.
 - `assets/` — icons, logo and images.
