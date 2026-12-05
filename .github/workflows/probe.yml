@@ -2,17 +2,21 @@ name: probe
 on:
   push:
     branches: [probe-opgg]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          mkdir out
+          mkdir -p out
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
-          for u in "valorant/skins" "valorant/bundles" "valorant/skins?weapon=vandal"; do
+          for u in "valorant/skins" "valorant/bundles"; do
             f=out/$(echo "$u" | tr '/?=' '___').html
             curl -sSL -A "$UA" -H 'Accept-Language: en-US' "https://op.gg/$u" -o "$f" -w "%{http_code} $u %{size_download}\n" || true
           done
-          ls -la out
-      - uses: actions/upload-artifact@v4
-        with: {name: opgg, path: out}
+          gzip -9 out/*.html
+          git config user.name probe && git config user.email probe@users.noreply.github.com
+          git add out && git commit -m out && git push
