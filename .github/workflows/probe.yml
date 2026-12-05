@@ -1,0 +1,18 @@
+name: probe
+on:
+  push:
+    branches: [probe-opgg]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          for u in "valorant/skins" "valorant/bundles" "valorant/skins?weapon=vandal"; do
+            f=out/$(echo "$u" | tr '/?=' '___').html
+            curl -sSL -A "$UA" -H 'Accept-Language: en-US' "https://op.gg/$u" -o "$f" -w "%{http_code} $u %{size_download}\n" || true
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: opgg, path: out}
