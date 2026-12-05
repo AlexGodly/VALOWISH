@@ -1,0 +1,5 @@
+404 valorant/skins/vandal 76776
+404 valorant/skins/Vandal 76776
+404 valorant/bundles/list 76776
+404 valorant/store 76341
+200 valorant/skins?weaponId=9c82e19d-4575-0200-1a81-3eacf00cf872 233858

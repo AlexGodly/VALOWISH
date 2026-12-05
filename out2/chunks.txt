@@ -1,0 +1,17 @@
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/4a826feb-1df125faddd85b71.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/5130-2fcbb3e22b25d94c.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/5589-b0aa69d387a7dfdb.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/5743-3430cbc26d257d80.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/5874-158828df10932e05.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/7483e29f-ebf754c2d505c654.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/7534-c667effd83a93290.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/9355-b8623045fad9b64f.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/9464-28280fcd4f5785e6.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/9520-75f2f3d6dc155bb2.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/9551-f1aaeb6d5816725e.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/9660-b8b073083e6d9825.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/app/%5Blocale%5D/valorant/skins/layout-6eec92b697bf28c9.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/app/%5Blocale%5D/valorant/skins/page-fcd30aa0e984766b.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/main-app-764dc88e529ea9fe.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/polyfills-42372ed130431b0a.js
+https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/webpack-529cb13165cce47c.js
