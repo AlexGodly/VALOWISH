@@ -1,0 +1,31 @@
+name: Update skin prices
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  push:
+    branches: [main]
+    paths: [tools/opgg_prices.py, .github/workflows/prices.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: valowish-prices
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/opgg_prices.py
+      - name: Save when changed
+        run: |
+          git diff --quiet -- data/prices.json && git ls-files --error-unmatch data/prices.json >/dev/null 2>&1 && { echo "No price changes"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json
+          git commit -m "Update skin prices"
+          git push
