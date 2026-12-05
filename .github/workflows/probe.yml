@@ -11,12 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out
+          mkdir -p out2 js
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
-          for u in "valorant/skins" "valorant/bundles"; do
-            f=out/$(echo "$u" | tr '/?=' '___').html
-            curl -sSL -A "$UA" -H 'Accept-Language: en-US' "https://op.gg/$u" -o "$f" -w "%{http_code} $u %{size_download}\n" || true
+          curl -sSL -A "$UA" https://op.gg/valorant/skins -o page.html
+          grep -o 'https://c-valorant-web-v2.op.gg/prod/_next/static/chunks/[^"]*\.js' page.html | sort -u > out2/chunks.txt
+          while read u; do curl -sSL -A "$UA" "$u" -o "js/$(basename "$u")"; done < out2/chunks.txt
+          grep -ohE 'https?://[a-zA-Z0-9.-]*(op\.gg|opgg)[a-zA-Z0-9/._?=&{}$-]*' js/*.js | sort -u > out2/hosts.txt
+          grep -ohE '.{120}(skins|weaponSkin|weapon_skin|vp|price).{160}' js/*.js | head -300 > out2/snips.txt
+          for u in "valorant/skins/vandal" "valorant/skins/Vandal" "valorant/bundles/list" "valorant/store" "valorant/skins?weaponId=9c82e19d-4575-0200-1a81-3eacf00cf872"; do
+            curl -sSL -A "$UA" "https://op.gg/$u" -o /dev/null -w "%{http_code} $u %{size_download}\n" >> out2/status.txt || true
           done
-          gzip -9 out/*.html
           git config user.name probe && git config user.email probe@users.noreply.github.com
-          git add out && git commit -m out && git push
+          git add out2 && git commit -m out2 && git push
