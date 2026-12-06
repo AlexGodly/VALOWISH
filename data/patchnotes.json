@@ -1,0 +1,1665 @@
+{
+ "updated": "2026-12-06T04:34Z",
+ "notes": [
+  {
+   "slug": "valorant-patch-notes-13-11",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/",
+   "title": "VALORANT Patch Notes 13.11",
+   "version": "13.11",
+   "date": "2026-12-01",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/251811e3a630dfc25ed619104f37d072fd18910f-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Warden buffs and TPM/Secureboot requirements coming soon to PC",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Hey everyone, it’s Ash! It’s the last patch of the year and while it’s short, it’s important. Listen up."
+    },
+    {
+     "t": "p",
+     "x": "(PC only) On December 11th, we’re requiring all Ascendant and above players to have TPM and Secureboot enabled. And in early 2027, this will be expanded to more ranks, as we continue the battle against cheaters to maintain a healthy competitive landscape. There’s instructions below on how to enable it. We suggest doing it now before you have to later!"
+    },
+    {
+     "t": "p",
+     "x": "Oh, and the Warden is being buffed. 🙂"
+    },
+    {
+     "t": "p",
+     "x": "Have a happy holiday season, everyone. We’ll see you soon in 2027!"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "We’ve removed some lines from Agents who say the word “hush” in their VO, in order to avoid gameplay clarity issues with the new Agent, Hush."
+    },
+    {
+     "t": "h2",
+     "x": "WEAPONS UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "Based on player feedback and overall performance of the gun in data, we’re buffing the Warden. We don’t often release weapons and are especially conscious of the impact a 2900 credit rifle could have on the meta. Instead of overtuning, we’d like to take a fast followup approach as you all are learning to handle the weapon. After patch 13.09’s buffs on weapon feels and recoil, we think the gun continues to underperform in some of its flexibility compared to its fellow 2900 credit competitors, Vandal and Phantom. The intent of increasing the fire rate should help the Warden in some of the most common range of fights across maps. Additionally, we wanted to continue to differentiate the Warden’s identity as a heavy hitter with high penetration."
+    },
+    {
+     "t": "li",
+     "x": "Warden Fire rate increased from 6.5 to 7 rounds per second."
+    },
+    {
+     "t": "li",
+     "x": "Wall penetration increased from Medium to High."
+    },
+    {
+     "t": "p",
+     "x": "Before: Medium Wall Penetration"
+    },
+    {
+     "t": "p",
+     "x": "After: High Wall Penetration"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Hush Fixed an issue where Telekinesis could have an inconsistent interaction range when retrieving weapons and the Spike. Fixed an issue where two Flashbulb models could briefly appear when equipping or using the ability. Fixed an issue where Suspension could stop granting assists earlier than intended after its effects ended. Fixed an issue where Hush's passive animation could be skipped when using Telekinesis to interact with doors. Fixed an issue where weapons and the Spike could remain levitated after Suspension ended if they were pushed by Summit's falling doors or Vyse's Shear. Fixed an issue where Hush's hand could jitter during the Telekinesis animation when retrieving weapons or the Spike. Yoru Fixed an issue where Yoru's Fakeout could unintentionally block allied projectile abilities at its casting location. Raze Fixed an issue on Sunset where Raze's Blast Pack detonation sound could be inaudible when used near the Defender-side barrier at B Site. UI/HUD Fixed an issue where targeting indicators for certain abilities, including Clove's Ruse, Miks' Waveform, Omen's From the Shadows, and Tejo's Guided Salvo and Armageddon, could appear obscured by the ability map. Fixed inconsistencies in capitalization across several Agent ability descriptions. Fixed a grammatical error in Raze's Blast Pack ability description in English."
+    },
+    {
+     "t": "h1",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "COMPETITIVE UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Later this month players in Ascendant and above, who are on Windows 10, will be required to enable TPM and Secureboot to play VAL. Throughout 2027, these requirements will be expanded to more ranks so please expect to enable these settings soon if you haven’t already. TPM and Secureboot are already required for players on Windows 11 which means 90% of players already meet these requirements, so for most of you, you’re good to go! Expanding these requirements is a first-step in maintaining competitive integrity given the rapidly expanding cheating landscape."
+    },
+    {
+     "t": "li",
+     "x": "If you want to get ahead of these requirements, check out the support articles below. https://support.riotgames.com/en-us/riot/client/enable-tpm-20 https://support.riotgames.com/en-us/riot/client/secure-boot-guide"
+    },
+    {
+     "t": "h1",
+     "x": "CONSOLE ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Improved performance on Xbox Series X|S when Hush's Suspension visual effects are active."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-10",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-10/",
+   "title": "VALORANT Patch Notes 13.10",
+   "version": "13.10",
+   "date": "2026-11-10",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/296cff0d10e916f8a529ec9b60da134f0c80a448-1920x1080.png?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Replays bookmarks, Gauntlet: Glitched updates, assist changes, and more bug fixes!",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "TL;DR: You can add bookmarks to your replays, Gauntlet: Glitched updates, assist changes, and bug fixes."
+    },
+    {
+     "t": "p",
+     "x": "HELLOOO everyone! Joy here to bring you the latest on patch 13.10. In this patch, you get a gun, you get a gun, everybody gets a gun. We’re bringing some fun updates to Gauntlet: Glitched, where Cypher’s Spycam and Skye’s Trailblazer gain some memorable abilities... among a number of other updates. Read on for more. 😀"
+    },
+    {
+     "t": "h2",
+     "x": "GENERAL UPDATES"
+    },
+    {
+     "t": "h2",
+     "x": "Replay Bookmarking"
+    },
+    {
+     "t": "li",
+     "x": "You can now bookmark key moments during your matches, allowing you to easily navigate to those moments when viewing your Replays."
+    },
+    {
+     "t": "li",
+     "x": "Your bookmarks are only visible to you and won’t appear for other players viewing the replay."
+    },
+    {
+     "t": "li",
+     "x": "On PC, the keybind will be blank by default - you can set the keybinding in Settings → Controls → Interface → Replay Bookmarking."
+    },
+    {
+     "t": "li",
+     "x": "On Console, you can capture bookmarks with a new button in the Options Menu while in game."
+    },
+    {
+     "t": "li",
+     "x": "Here’s how to set this up! PC Set up your keybind Use your keybind in game to bookmark a moment Console Add a bookmark from the options menu while in game"
+    },
+    {
+     "t": "li",
+     "x": "Here’s how bookmarks will look on the replay timeline"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "We’re making some light changes to Sentinel cooldowns to help encourage more strategic back and forth between teams. This is a small, targeted change while we continue to look at ability cooldowns and Sentinel states across VALORANT more broadly. We're decreasing to a shorter cooldown after these abilities are destroyed to see if it gives Sentinels a bit more room to place utility early and reset mid-round, while still rewarding the team that breaks their setup. This puts these cooldowns slightly below Initiator signature cooldowns (50s). We'll be watching how it affects the back-and-forth around ability timing, and what we learn will help shape any bigger changes down the line."
+    },
+    {
+     "t": "li",
+     "x": "Cypher Spycam Cooldown after being destroyed decreased from 60s >>> 45s. Reclaim cooldown increased from 15s >>> 20s, in line with other Sentinels"
+    },
+    {
+     "t": "li",
+     "x": "Killjoy Turret Cooldown after being destroyed decreased from 60s >>> 45s."
+    },
+    {
+     "t": "li",
+     "x": "Vyse Arc Rose Cooldown after being destroyed decreased from 60s >>> 45s"
+    },
+    {
+     "t": "p",
+     "x": "We’re also improving Sage’s Healing Orb targeting accuracy to match Miks’ Harmonize, making it easier to not accidentally heal the wrong teammates."
+    },
+    {
+     "t": "li",
+     "x": "Sage Increased accuracy while targeting allies Crosshair is now visible while targeting with Healing Orb"
+    },
+    {
+     "t": "h2",
+     "x": "GAMEPLAY SYSTEMS UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "In Patch 13.08, we updated how assists were awarded alongside our Performance Score updates, but missed including them in the patch notes then (whoops!). These changes are intended to more visibly encourage trading, better reward players who contribute to securing kills, and make sure healing assists reflect their impact on a fight."
+    },
+    {
+     "t": "p",
+     "x": "Here’s what changed:"
+    },
+    {
+     "t": "li",
+     "x": "Damage Assists: You can now earn an assist by dealing more than 10 damage to an enemy within 3 seconds of a teammate securing a kill. You’ll also continue to earn assists for dealing at least 50 damage to an enemy that your teammates kill, regardless of when that damage is done."
+    },
+    {
+     "t": "li",
+     "x": "Healing Assists: Healing assists are now awarded only when a player you’ve healed gets a kill within a 10 second window after the heal effect ends"
+    },
+    {
+     "t": "h2",
+     "x": "MODE UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Gauntlet: Glitched Matchmaking & Party Sizes You can now queue with a group of up to 5 players! Pairings are randomized, so bring your friends and see who you’ll face. New Abilities Hush - Flow Prone to Flight: Gain additional charges Go the Distance: Increase pull strength Hush - Displacement Tug of War: Gain additional charges Habit Forming: Recharge the ability with decreasing cooldown Cypher - Spycam Dart Maniac: Recharge Spycam and fire tracking darts more frequently Always Watching: Double targeting range and make tracking darts take longer to remove Veto - Interceptor Cannon Fodder: Recharge the ability with decreasing cooldown Long-term Assignment: Increase active duration Waylay — Refract HODL: Extend the window to teleport back to the beacon Déjà vu: Recharge the ability with decreasing cooldown New Glitches We’re bringing some fan-favourite bugs back as proper glitches in the draft pool! Cypher Spycam - Extreme Supervision Spycam equips a Classic instead of firing tracking darts. Upgrades to a Sheriff. Skye Trailblazer - Give a Dog a Gun Trailblazer equips a Classic instead of leaping. Upgrades to a Frenzy. Replaces Greatest Dane. New Ultimate Hush - Suspension Send out a steerable projectile. Reactivate to levitate players where it lands. Balance Updates We’re also tuning existing upgrades, with the goal to make more choices competitive, giving some abilities more opportunities to shine while reining in a few stronger options. Blaze - Quickburn Removed the wall length reduction at Levels 2 and 3. Level 2: Recharge cooldown increased from 15s → 20s. Level 3: Recharge cooldown increased from 6s → 10s. Boom Bot - Overclocked Level 2: Movement speed decreased from 150% → 125%. Level 2: Active duration decreased from 8s → 7s. Level 3: Active duration decreased from 12s → 10s. Boom Bot - C4 Bot (Glitch) Level 3: Recharge cooldown decreased from 10s → 7s. Level 3: Now increases movement speed to 125% and active duration to 7s. Contingency - Redundancy Level 2: Added a 15s recharge. Level 3: Added a 10s recharge. Charges decreased from 4 → 3. Contingency - Wave Runner (Glitch) Level 3: Recharge cooldown decreased from 20s → 15s. Fakeout - Reprint Level 2: Added a 20s recharge. Level 3: Added a 10s recharge. Charges decreased from 4 → 3. Prowler - Herding Cats Level 3: Recharge cooldown decreased from 12s → 8s. Prowler - Chonky Cat Level 2: Health increased from 90 → 100. Level 3: Health increased from 120 → 145. Stim Beacon - Quick Hits Levels 2 and 3: Duration increased from 2s → 4s. Stim Beacon - The Good Stuff Level 3: Duration decreased from 12s → 10s. Trapwire - Broadband Level 2: Added a 15s recharge. Level 3: Added a 12s recharge. Trapwire - Data Network Level 2: Added a 12s recharge. Charges decreased from 4 → 3. Level 3: Recharge cooldown decreased from 12s → 8s. Blast Pack - Packs a Punch Level 2: Armed damage increased from 60 → 75. Level 3: Armed damage increased from 125 → 145. Blast Pack - Surprise Pack (Glitch) Level 3: Recharge cooldown decreased from 12s → 8s. Headhunter - They Are So Dead (Glitch) Level 3: Added a 25s recharge. Ammo decreased from 2 → 1. Slow Orb - Blanket of Slow Level 2: Now slows 10% more. Level 3: Now slows 25% more. Updraft - Trampoline Level 2: Added a 10s recharge. Level 3: Added a 7s recharge. Wingman - All Grown Up (Glitch) Level 3: Health doubled. Dizzy - Pickup Game Level 2: Pickup cooldown decreased from 5s → 3s."
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agents Fixed an issue where the Main Abilities and Passive headings could appear misaligned in the in-game ability descriptions when playing in Arabic. Multiple Agents Fixed an issue where smoke abilities could disappear abruptly instead of fading out normally after a player disconnected and reconnected to a match. Fixed several text errors in the in-game ability descriptions for Reyna, Iso, and Yoru. Chamber Fixed an issue where Chamber's out-of-range voice line for Rendezvous could be heard by spectators and observers. Hush Fixed several issues with Hush’s Suspension: Suspension's visual effects no longer persist on weapons or the Spike after the ability ends, including into the next round. Suspension's visual indicator no longer rapidly shifts positions when cast against a wall. Yoru's Fakeout now properly blinds enemies when shot while levitated into a low ceiling. Phoenix no longer remains briefly levitated after returning from Run It Back. Raze's Blast Pack sound effects no longer continue playing after detonation while she's suspended. Hush's eye and hair effects no longer persist after being affected by another Suspension. Fixed several visual issues with Hush's ability animations, including misplaced weapons, ability effects, and accessories when using Flashbulb, Displacement, and Suspension. Fixed an issue where Displacement's ability icon could be missing from the killfeed when a teammate eliminated an affected enemy. Phoenix Fixed an issue where Phoenix could receive an assist from Blaze after the assist window had expired. Sage Fixed an issue where Sage could heal allies with Healing Orb without having line of sight to them. Viper Fixed an issue where Viper's Pit could fail to play its voice line when activated. Fixed an issue where Viper's out-of-fuel voice line could repeatedly play and cut itself off when attempting to activate an ability without enough fuel. Vyse Fixed an issue where Vyse's Steel Garden could display weapon-disabling visual effects on enemies near the edge of its area of effect even when they were still able to fire. Fixed an issue where enemies could avoid the effects of Vyse's Steel Garden by crouching near the edge of its area of effect when there was a significant elevation difference."
+    },
+    {
+     "t": "li",
+     "x": "Maps Ascent Fixed several areas to ensure Agent utility cannot be hidden behind foliage. Breeze Resolved multiple locations to prevent abilities from clipping through structures. Corrode Fixed Deathmatch respawn points so players do not respawn in clusters around A Site. Updated the End of Game Timeline map image with the updated map. Resolved multiple locations to prevent abilities from clipping through structures. Haven Fixed several areas where flashing abilities were blocked unintentionally by small map geometry. Split Resolved multiple locations to prevent abilities from clipping through structures. Summit Resolved multiple locations to prevent abilities from clipping through structures. Fixed minor art bugs around the map. Sunset Resolved issues in multiple areas to prevent Agent utility from being hidden by small objects. Resolved multiple locations to prevent abilities from clipping through structures."
+    },
+    {
+     "t": "h1",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agents Fixed an issue where Chamber's Rendezvous and Killjoy's Turret could become unusable after using Round Rollback in a custom game. Fixed an issue where certain interactions between Sage's Barrier Orb and Omen's Shrouded Step could cause unintended movement."
+    },
+    {
+     "t": "h1",
+     "x": "CONSOLE ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agents Cypher Fixed an issue where activating Cypher's Cyber Cage would not trigger controller vibration. Sage Fixed an issue where attempting to heal herself with Sage's Heal Orb at full health could incorrectly trigger controller vibration. Sova Fixed an issue where Sova's Recon Bolt icon could appear instead of Shock Bolt in the combat report when showing damage dealt by Shock Bolt."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-1309",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1309/",
+   "title": "VALORANT Patch Notes 13.09",
+   "version": "13.09",
+   "date": "2026-10-27",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b8299cbf36d68d63a8d359d513ae1619a98b38c9-1920x1080.png?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Hush is here.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "TL;DR: New Agent Hush is here, along with some updated tooltips, Warden buffs, and a plethora of bug fixes."
+    },
+    {
+     "t": "p",
+     "x": "HELLOOO everybody 🙂Get ready to meet our latest Agent, Hush, as she changes the game. Try her out and let us know what you think!"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "New Agent Hush is now in game! Hailing from Guangdong province, Hush uses her telekinesis to close the most classified cases. Fighting with precision and finesse, she redirects her combat utility in midair to disrupt and displace the enemy team before suspending them helplessly for the killing blow. Abilities: Telekinesis (Passive) Hush can pick up weapons, the Spike (when on attacker side), and INTERACT with switches from an increased range. Displacement EQUIP Displacement. FIRE to throw. ALT FIRE to prepare it instead. REACTIVATE to direct it towards your crosshair. Explodes on any surface or after a delay, pulling all players towards the center and concussing them if they collide with any surface or another player. Resets every two kills. Flashbulb EQUIP Flashbulb. FIRE to throw. ALT FIRE to prepare it instead. REACTIVATE to direct it towards your crosshair. Explodes on any surface or after a delay, flashing all players looking at it. Flow INSTANTLY create an anchor. If Hush is in the air, briefly levitate in place. After a delay, propel towards it. Suspension INSTANTLY prepare Suspension. FIRE to send it forward, steering with your crosshair. REACTIVATE or press FIRE again to detonate, levitating all players."
+    },
+    {
+     "t": "li",
+     "x": "Updated ability descriptions and tooltips All ability descriptions have been updated for improved clarity and consistency Passive descriptions have been added to more Agents across relevant areas, including Agent Select, the Agent Hub, and Ability Tooltips. This includes passives that were not previously described in-game or explicitly categorized, like Neon's Battery The Ability Description Tooltip has been redesigned to improve readability at a glance by including baseline details such as Agent, role, and keybinds. Tooltips now appear during relevant moments, such as testing a new Agent in the Range"
+    },
+    {
+     "t": "li",
+     "x": "Updated Buffs We've added Haste and Snapshot as official buff terms! Haste refers to the increased movement speed buff you receive, as opposed to a Combat Stim buff, which increases your fire rate, equip speed, reload speed, and recovery speed This should add clarity to when you receive or refresh a Combat Stim buff, a Haste buff, or both. Snapshot refers to the still image silhouette reveal debuff (Cypher's Neural Theft/Spycam) Brimstone Stim Beacon will show an applied Haste buff to affected players Clove Pick-me-up will show an applied Haste buff With the newly named Haste buff adding a timer bar to the UI, we've removed the previous timer bar to reduce unnecessary clutter Miks Harmonize will show an applied Haste buff to affected players Neon Our fastest Agent will see an applied Haste buff while using High Gear or Overdrive Waylay Since they have identical effects, Waylay's Convergent Paths buff has been renamed to the new Haste buff"
+    },
+    {
+     "t": "li",
+     "x": "Clove While auditing our buffs we spotted some inconsistencies with Clove and are standardizing them to some of the roster values and rules. Clove had a higher movement speed bonus value compared to similar movement speed bonus abilities and different kill rewards after casting Not Dead Yet. Pick-me-up Bonus movement speed decreased from 15% >>> 10% Not Dead Yet Killing Clove after they cast Not Dead Yet will now grant an ultimate point and signature refresh point to the player who killed them"
+    },
+    {
+     "t": "li",
+     "x": "Jett Removed Jett's passive from the Buy Menu to be consistent with other non-purchaseable passives"
+    },
+    {
+     "t": "h2",
+     "x": "COMPETITIVE UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Performance Score Hush is our first new Agent since Performance Score launched. Your scores on Hush may be a bit bumpy in the first few days as we tune what good utility use looks like We've made some small quality of life improvements in the end-of-game pages to provide more info about Performance Score PC only- Hover text for trades on the scoreboard A new \"learn more\" screen with more information about what Performance Score is"
+    },
+    {
+     "t": "li",
+     "x": "Map Rating"
+    },
+    {
+     "t": "li",
+     "x": "Your Act Best Match now has a bigger impact on your Map Rating each Act to better highlight consistency and peaks"
+    },
+    {
+     "t": "li",
+     "x": "Accolades The First Blood Accolade was showing up a bit too often. We've updated the threshold to make it harder to earn This will not impact your historic count of Accolades earned"
+    },
+    {
+     "t": "h2",
+     "x": "STORE UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Korea only: Players can now purchase Radianite Points in-game."
+    },
+    {
+     "t": "h2",
+     "x": "WEAPONS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Warden"
+    },
+    {
+     "t": "p",
+     "x": "We've been monitoring player feedback on how the Warden has been playing out in games. One thing we'd like to improve is the Warden's base versatility and handling to better fit its current 2900 pricing. We're adding these buffs to help make the gun feel more controllable and comfortable to learn."
+    },
+    {
+     "t": "li",
+     "x": "Pitch recoil smoothed out for the first few bullets"
+    },
+    {
+     "t": "li",
+     "x": "Reduced spread on bullets follow up shots 2nd bullet error reduced from .25 >>> .2 3rd bullet error reduced from .6 >>> .5"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Clove Fixed an issue where Clove's Ruse ability map could be visible to enemies positioned below Clove Fixed an issue where Clove's Pick-Me-Up timer could remain visible on the HUD after the ability was used Cypher Fixed an issue where Cypher's Cyber Cage could change orientation when placed on angled surfaces Deadlock Fixed an issue where Deadlock's Annihilation capture voice line would not play for the captured enemy Gekko Fixed an issue where Gekko's Mosh Pit could damage destructible objects outside its intended area of effect Omen Fixed an issue where Omen's Shrouded Step arrival visual effects could end prematurely Raze Fixed an issue where Raze's Boom Bot could continue tracking an enemy's location after they teleported Sova Fixed an issue where Sova's Hunter's Fury could affect players positioned behind him Tejo Fixed an issue where Tejo's Special Delivery could persist into the next round, occasionally damaging or concussing players after the round transition Fixed an issue where Tejo's Guided Salvo could target an unintended location or fail to cast after a selected target moved out of range Yoru Fixed an issue where Yoru's Gatecrash sound effects could repeatedly play when attempting to use the ability while suppressed. Multiple Agents Fixed an issue where Vulnerable visual effects were incorrectly positioned on Gekko's Wingman, Killjoy's Turret, and Raze's Boom Bot Fixed an issue where Tejo's Guided Salvo and Brimstone's Orbital Strike placement indicators could initially appear offset from the player's position Fixed an issue where Chamber's and Omen's locations could briefly be revealed to enemies on the minimap after teleporting Fixed an issue where certain abilities belonging to Cypher, Vyse, Viper, and Killjoy could be visible to opponents through barriers during the Buy Phase Veto and Vyse's in-game UI have been updated from PICK UP to RECALL to be consistent with other similar retrieval methods"
+    },
+    {
+     "t": "li",
+     "x": "General Fixed an issue where placing an ability using the ability map could unintentionally consume multiple charges or place abilities at unintended locations Fixed an issue where ability map cursors and placement indicators could disappear while equipping or using certain abilities Fixed an issue where enemies outside the affected vision range could appear on the minimap while a player was Nearsighted Fixed an issue where ability maps could remain visible instead of being obscured by consecutive flashes Fixed an issue where ability descriptions could be missing or display incorrect information while controlling certain Agent abilities"
+    },
+    {
+     "t": "li",
+     "x": "Spectator Fixed an issue where Neon's Fast Lane visual effects could be invisible to spectators observing the Spike."
+    },
+    {
+     "t": "li",
+     "x": "Personalisation Corrected the position of the yellow notification icon on new Player Cards"
+    },
+    {
+     "t": "h1",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Fixed an issue where the mouse cursor could briefly disappear when moved outside the boundaries of certain ability maps"
+    },
+    {
+     "t": "h1",
+     "x": "CONSOLE ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Miks Fixed an issue where Miks' M-Pulse and Bassquake abilities did not provide controller vibration feedback when equipped or cast"
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-08",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-08/",
+   "title": "VALORANT Patch Notes 13.08",
+   "version": "13.08",
+   "date": "2026-10-13",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/268cd89fa38e291d3cd389ac950cc03e1c2c4e2f-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Act 6 starts now.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "TL;DR: Vanguard continues to go brr, Map Rating is here, Performance Score has been updated, Corrode got some sweet new updates, Ascent and Split are out, Corrode and Bind are in, and we fixed some bugs."
+    },
+    {
+     "t": "p",
+     "x": "Sup, gamers?!"
+    },
+    {
+     "t": "p",
+     "x": "Kenny here, back with another patch and some nifty little updates to kick off V26 Act 6. Read below for the full details."
+    },
+    {
+     "t": "p",
+     "x": "GL HF GGs!"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "GENERAL UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "In a new effort to provide more transparency about the actions we’ve taken against problematic players in our community, we want to start sharing our penalty numbers more often. The numbers on the graph above reflect accounts who were fully banned from playing VALORANT for 3 days or longer in Act 5."
+    },
+    {
+     "t": "p",
+     "x": "In Act 5’s detection period (August 18 to October 1), we banned:"
+    },
+    {
+     "t": "li",
+     "x": "171,000+ cheaters"
+    },
+    {
+     "t": "li",
+     "x": "54,000+ botters"
+    },
+    {
+     "t": "li",
+     "x": "76,000+ for rank manipulation (boosters, boostees, hitchhikers, wintraders & others, numbers listed below)"
+    },
+    {
+     "t": "li",
+     "x": "74,000+ for toxicity or comms abuse"
+    },
+    {
+     "t": "li",
+     "x": "288,000+ for repeated AFK/gameplay abuse"
+    },
+    {
+     "t": "li",
+     "x": "14,000+ for using streamsniping and/or instalocking tools"
+    },
+    {
+     "t": "p",
+     "x": "And we know we still have a lot of work to do, and we’ll keep you updated as we do it."
+    },
+    {
+     "t": "p",
+     "x": "More importantly, your reports help us improve our tooling and detection methods, so please continue to report in-game. Thank you!"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Killjoy Alarmbot projectile destruction VFX and audio feedback will now trigger when projectile is destroyed by moving doorways"
+    },
+    {
+     "t": "h2",
+     "x": "CLIENT UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "New Queue and Mode Select interface for matchmade and custom game types"
+    },
+    {
+     "t": "li",
+     "x": "We’ve added a navigation bar to Career to make it easier to navigate to feature pages, like Rank Legacy, Accolades, and Map Rating."
+    },
+    {
+     "t": "h2",
+     "x": "COMPETITIVE UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Map Rating: Time to see if your favorite map is your best map. Map Rating evaluates how your proficiency on a given map changes over time with a 0 to 500 rating and C to S letter grade. Your rating is based on four primary stats: Overall Win Rate, Attacker Win Rate, Defender Win Rate, and Performance Score. Recent matches contribute more to your rating and stats than older matches. Improving any of these stats can increase your rating. You can see your rating, stats, and other features, like your Top Agents in Agent Select, End of Game, and Career. Other players are not able to see information about your Map Rating. Map Rating is available for Competitive and Premier. Everyone starts fresh with the Map Rating launch - historical match data will not count."
+    },
+    {
+     "t": "li",
+     "x": "Performance Score Updates Performance Score has been doing a great job at better valuing the contributions of different agents and roles, while still recognizing the value of fragging. At launch, Performance Score and ACS aligned on Match MVP ~70% of the time, which was in-line with our expectations given the additional factors measured in Performance Score. However, we noticed some edge cases where it felt like we overswung our measurement of those additional factors. To reduce these edge cases we made some adjustments that went live during 13.06. Increased the score impact of Damage, Adjusted Kills, and Adjusted Deaths. These adjusted metrics include both First Bloods and First Deaths. Made Chamber specific adjustments that better reflect his utility use."
+    },
+    {
+     "t": "h2",
+     "x": "MAP UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "CORRODE MAP UPDATE Happy belated birthday, Corrode! After more than a year of watching games and gathering data, we’ve identified a few areas we’d like to improve. A Site and B Site — Defender Paths Rotations have been taking too long. While rotation times vary across maps, Corrode’s have been making it especially difficult for defenders to get back into the action for a retake. So we've adjusted Defender spawn pathing towards site to help Defenders safely rotate a bit faster. Adjusted Defender paths into the back of A Site and B Site to shorten rotations and help with retakes."
+    },
+    {
+     "t": "p",
+     "x": "Before (Left) -> After (Right)"
+    },
+    {
+     "t": "li",
+     "x": "Mid Mid has felt like a bit of a brawl, and we want fights here to be more predictable for both sides. Attackers currently funnel through a single choke into Lower Mid, where defenders can slow their progress by spamming the half wall. We’re adjusting the wall and nearby cover to give attackers more room to work with and better options to move toward A Link. Changed the Mid half wall to metal and moved it out 1 meter to reduce wall spam and allow attackers to sneak into A Link without being seen from Top Mid. Moved the boxes at the back of Lower Mid toward B and added a jump-up. Raised the wall in Lower Mid to prevent players from peeking over it from the relocated boxes."
+    },
+    {
+     "t": "p",
+     "x": "Before (Left) -> After (Right)"
+    },
+    {
+     "t": "li",
+     "x": "A Site — Plant Zone Adjusted the A Site plant zone to make playing post-plant from A Link less effective."
+    },
+    {
+     "t": "li",
+     "x": "MAP POOL UPDATES BIND and CORRODE are IN the COMPETITIVE and DEATHMATCH queues. ASCENT and SPLIT are OUT of the COMPETITIVE and DEATHMATCH queues."
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Competitive Fixed an issue where the threshold shown for the Masterful accolade was incorrect."
+    },
+    {
+     "t": "li",
+     "x": "Gameplay Systems Fixed an issue where alternate footstep sounds would sometimes not play while a character was in Fog of War Fixed an issue where bodyfall audio events would fail to play at proper location when agents died while in Fog of War Fixed an issue where gun bounce audio events would sometimes not trigger as expected"
+    },
+    {
+     "t": "li",
+     "x": "Weapons Fix for Warden scope reticle misalignment during full auto fire"
+    },
+    {
+     "t": "h2",
+     "x": "KNOWN ISSUES"
+    },
+    {
+     "t": "li",
+     "x": "Competitive We’re aware of a visual bug where Team MVP doesn’t correctly show in Match History. We’re currently working on a fix."
+    },
+    {
+     "t": "li",
+     "x": "Range in Queue We're aware of an issue that was putting some players into a bugged queue state while using the Practice Range, which led to us disabling the feature. We're currently testing a fix and hope to have it to you all ASAP."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-06",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-06/",
+   "title": "VALORANT Patch Notes 13.06",
+   "version": "13.06",
+   "date": "2026-09-22",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/4854460e10c1dcdab319c6ab9e7136af7e0310d6-1920x1080.png?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "VALORANT’s big update is here.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "TL;DR: The big one is here. A new home and lobby experience, Agent Mastery system, Gauntlet: Glitched, Practice Range in Queue, The Warden, Competitive Updates, and more are ALL LAUNCHING TODAY!"
+    },
+    {
+     "t": "p",
+     "x": "Sup, gamers?!"
+    },
+    {
+     "t": "p",
+     "x": "It’s Kenny here to break down our biggest patch of the year—ok, maybe it’s the biggest patch of the last few years. Maybe ever? Idk."
+    },
+    {
+     "t": "p",
+     "x": "Anyway, sit back, relax, and strap in for some lengthy patch notes that go in-depth on allllll the new stuff."
+    },
+    {
+     "t": "p",
+     "x": "See y’all in the Gauntlet: Glitched winner’s circle."
+    },
+    {
+     "t": "p",
+     "x": "GL HF GGs!"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "GENERAL UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "The boosting detection we rolled out recently has been making an impact on smurfs and boosters. So far, we've banned 1600 accounts per day. That's over 90,000 accounts, since July 20! And we're just getting started. Our esteemed Anticheat team put out a retro on how the new Antiboosting tech is working so far, courtesy of Vanguard. TL;DR, our boosting detections are proving effective against smurfs, and we’re only getting started! Take a look at this graph and read more here."
+    },
+    {
+     "t": "h2",
+     "x": "CLIENT UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "New Home/Lobby We’ve merged Home and Lobby into a single hub, helping you get an overview of what’s happening in VALORANT and making it easier for you to hop into your next match. It’s now smoother than ever to pick your mode, assemble your squad, and queue up. You can check out content like Events, Missions, the active map pool, Leaderboards, and more, while keeping your party front and center. We also added new tiles to Home to bring more visibility to limited time features such as new modes and Pick’ems. And stay tuned, we'll also be bringing some updates to the Mode Select interface in Patch 13.08 as well."
+    },
+    {
+     "t": "li",
+     "x": "Global Navigation We revamped Global Navigation to make it easier to move between major hubs of the game and understand where you are. The layout also gives our navigation more room and reduces visual crowding. Active pages, secondary navigation, and back behavior are also more consistent across the whole game."
+    },
+    {
+     "t": "li",
+     "x": "New Item Indicators If you’ve earned a bunch of new content in recent matches but haven’t yet seen it, you’ll now see indicators in your Collection signifying what’s new to you. Don’t worry - they’ll disappear as soon as you view your Collection or leave the game. We won’t keep showing them for your next session."
+    },
+    {
+     "t": "h2",
+     "x": "COMPETITIVE UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "VALORANT is going BIG with several new features for your competitive experience this patch!"
+    },
+    {
+     "t": "li",
+     "x": "Range and Queue: You can now enter the Range while you’re in queue! Warm up your aim while you wait for your next match. A few things to know: You can enter the Range from the lobby after you have started matchmaking OR you can start matchmaking from inside the Range If we expect your queue to be short, the Range may not be available right away. If your wait ends up taking longer than expected, the Range will show up as available again Premier, Deathmatch and other modes without Agent Select will not support queueing from the Range"
+    },
+    {
+     "t": "li",
+     "x": "Performance Score: Average Combat Score (ACS) is out and Performance Score is in. Performance Score is a 0-500 number that measures more than just damage and kills to paint a fuller picture of your contributions to a match. Curious about your score? Check out the details in the End of Game screen to see what impacted your Performance Score, where you can improve, and how close you were to a Masterful performance Performance Score is available in Competitive, Unrated, Swiftplay, and Premier Your MVP and Scoreboard position in these modes are now determined by Performance Score We’ll be keeping a close eye on your feedback as we plan updates to Performance Score."
+    },
+    {
+     "t": "li",
+     "x": "Accolades: Ever wonder how many times you’ve earned MVP this Act or what your highest kills in a Competitive game were? Accolades have you covered. Accolades recognize standout performances across a variety of stats, including many of the contributions measured by your Performance Score. Each Accolade tracks your personal best for the current Act and across your lifetime play. Accolade tracking begins with this patch and will reflect on your gameplay going forward. You can see your earned Accolades throughout the End of Game experience, including on the MVP screen. You can also head to the Competitive Hub to see all your Accolades in greater detail. Accolades can only be earned in Competitive and Premier modes Everyone starts fresh when Accolades launch- historical match data will not count"
+    },
+    {
+     "t": "li",
+     "x": "Rank Legacy: You can now see how many times you’ve reached each rank across your Competitive career, like a VALORANT trophy case! Open the Competitive Hub from Career to check out your current rank and your lifetime ranks achieved. Each time you earn a rank, you’ll see its counter increase, or see when you’ve hit a new peak! Each existing rank can increase your Rank Legacy counter once every three Acts (from Acts I-III and Acts IV-VI) Demoting into a rank does not increase its counter"
+    },
+    {
+     "t": "li",
+     "x": "Career Page Updates: The Career Page has been given a fresh look and we’ve added some new pages to support all these features. Career: See your top Agents, Match History, and your Rank all on one page, with some personal flair Competitive Hub: Head here from Career to find a snapshot of your Competitive Act, dedicated pages for Accolades and Rank Legacy, and some peeks at what’s coming soon. Accolade Page: See all your Accolades in one place. Click in for more details, including how to earn it. Rank Legacy Page: Look back at your Competitive journey and the ranks you’ve achieved over time Friends can still view your Career and the Competitive Hub Overview Dedicated Competitive Hub pages are visible only to you."
+    },
+    {
+     "t": "p",
+     "x": "And stay tuned—we have even more coming in the following patches: Map Rating (13.08), Competitive Flex (14.00), and some updates for the Radiant experience (14.00)!"
+    },
+    {
+     "t": "h2",
+     "x": "GAMEPLAY SYSTEMS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "End of Game We have revamped the End of Game experience to give you a more clear summary of your match and what happens next. You’ll now see your performance, rewards, match details, and more in one place, with the most important moments highlighted. You can see highlights like earning MVP or rank promotion, along with your progress across new systems like Agent Mastery, Accolades, and Performance Score. The End of Game experience progresses automatically, but you can control your experience. Move through it at your own pace, dive into more detail, requeue immediately, or return to the Lobby whenever you’re ready."
+    },
+    {
+     "t": "h2",
+     "x": "MODES UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "NEW LIMITED TIME MODE // GAUNTLET: GLITCHED"
+    },
+    {
+     "t": "p",
+     "x": "Introducing Gauntlet: Glitched, our most ambitious mode yet. Face off in 2v2 battles against seven other duos, draft abilities from different Agents, and upgrade them as the match progresses. There are new arenas to learn and familiar abilities to push way past their limits. If a Yoru decoy starts shooting at you, that’s working as intended."
+    },
+    {
+     "t": "li",
+     "x": "EIGHT DUOS. ONE GAUNTLET. Sixteen players enter as eight duos. Each round, you’ll face another team in a 2v2 showdown. Whether you’re representing the Purple Corgis or the Red Elephants, do your team proud! Lose a round and your team loses health (sound familiar?). Hit zero and you’re out. Once eliminated, you can leave and queue up again without waiting for the remaining teams to finish. As the match progresses through stages, the weapons change and round losses cost your team more health. Use those early rounds to find your footing before the stakes climb. Queue solo or with a friend for short, action-packed matches."
+    },
+    {
+     "t": "li",
+     "x": "HYBRID ROBO AGENTS KAY/O, is that you?"
+    },
+    {
+     "t": "li",
+     "x": "ABILITY DRAFT Draft from randomized ability options between rounds to build your kit with abilities from different Agents. Add another ability to your arsenal or invest in one you already have, upgrading it from Level 1 to Level 3. Go all in on mobility, stock up on defensive bots and traps, or try something new with each draft. Use rerolls, or craft on another slot to chase your desired combo. Remember to scout your lobby to see what other builds you might face!"
+    },
+    {
+     "t": "li",
+     "x": "FAMILIAR ABILITIES. GLITCHED UPGRADES. As you push your abilities to Level 2, they have a rare, random chance to ‘glitch’ and go a little bit…haywire. We don’t want to give all of these away yet, but some glitches include: Send out Raze’s Boom Bot and decide when it goes boom. Clock it. Make Gekko’s Wingman really, really big. They grow up so fast."
+    },
+    {
+     "t": "li",
+     "x": "NEW ARENAS Battle across four arenas that remix familiar VALORANT map spaces into battlegrounds built for 2v2. Glitching seams stitch the spaces together. You might recognize the scenery, but you’ll need a fresh approach."
+    },
+    {
+     "t": "li",
+     "x": "SEE YOU IN THE WINNER’S CIRCLE Won your matchup? Enjoy the view. You’ll head to the Winner’s Circle above the four arenas, where you can watch the remaining fights, take shots at targets, or jump around like you meant to win that cleanly. That’s a taste of what’s waiting in Gauntlet: Glitched. We’ll leave the discoveries to you!"
+    },
+    {
+     "t": "li",
+     "x": "LEAVING LIMITED TIME MODES Retake is heading out. Thanks for playing!"
+    },
+    {
+     "t": "h2",
+     "x": "PLAYER BEHAVIOR UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Riot Voice Evaluation (RVE) is expanding to Spanish, Portuguese, and Korean We have updated RVE, our in-game voice comms technology to better detect Spanish, Portuguese, and Korean If you encounter an incident of toxic behavior, make sure to report it via the Voice Comms Abuse category in-game. Your reports help us continue to identify and action on disruptive behavior, while improving our systems For more information, check out this article on Playing with Respect"
+    },
+    {
+     "t": "h2",
+     "x": "PROGRESSION UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "AGENT MASTERY"
+    },
+    {
+     "t": "li",
+     "x": "Agent Mastery gives you new ways to show your dedication to an Agent. When you play Clove, you progress Clove. When you play Sova, you progress Sova. Every Agent has their own Act levels, Lifetime levels, Reward Track, and Agent ID."
+    },
+    {
+     "t": "li",
+     "x": "All players will start with zero Act Level and Lifetime Level progress on each Agent. We're excited about Agent Mastery as a new system that continues to evolve with you Act-by-Act, Agent-by-Agent. So we want everyone to start on a level playing field here and embark on that new journey together. PROGRESSION There are two types of progression, both powered by Mastery Points (MP) Act Levels track your progress with an Agent during the current Act and reset at the start of each new Act Lifetime Levels permanently track your progress with an Agent across Acts Earn MP to progress Act Levels. When you increase your Act Level you also increase your Lifetime Level. Simply put: 1 Act Level = 1 Lifetime Level. All players will begin earning Mastery Points from the same starting point. Previous Agent playtime and progress will not carry over. EARNING MASTERY POINTS Play matches in supported game modes on an Agent to earn MP for that Agent. Wins and strong performance grant bonus MP. ACT LEVELS AND PORTRAIT UPGRADES Each Agent has 10 main Act levels to progress through each Act. Reach levels 4, 7, and 10 to unlock Portrait Accents, which upgrade the look of your Agent Portrait and showcase your investment in that Agent from the current and previous Act. If you reach Act Level 10, you can continue to progress your Agent through Overleveling for the rest of the Act. LIFETIME LEVELS, REWARDS AND AGENT ID Lifetime levels permanently track how much you’ve progressed an Agent across Acts. They reflect long-term investment, not just who you played this Act. Lifetime progression unlocks access to rewards on each Agent's Reward Track. Spend Kingdom Credits to unlock the rewards you want. Reward Tracks include rewards from the previous Agent Gear system, alongside a number of new rewards. You will keep any Agent Gear rewards you have already unlocked. We're also adding Agent IDs, a new way to show off your investment in your favorite Agents. Unlock, customize and equip components through each Agent’s Reward Track."
+    },
+    {
+     "t": "h2",
+     "x": "WEAPONS UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "Introducing the latest automatic Rifle to join the Vandal and Phantom in the 2900 credits tier—the Warden. Built to offer a new tactical choice, the Warden brings a distinct long-range option to your arsenal."
+    },
+    {
+     "t": "li",
+     "x": "Specifications Weapon Class: Rifle Price: 2900 credits Projectile type: Bullet Attachments: Scope 2x magnification Bullets per Magazine: 18 Damage Per Bullet: 50 at all ranges 200 headshot 42 leg Fire Rate: 6.5 Ammo Reserve: 36 Reload Timing: 2.5 Equip Timing: Normal: 1.0 Fast: .6 Instant .2 Wall Penetration: Medium"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Fixed an issue where an Agent’s Ultimate Ability Voiceover was being cutoff when casting a different ability immediately after. Fixed an issue where Agents with possessable abilities (Tejo, Sova, Gekko, Cypher, Skye) were not being flashed when they exited a possessable ability at the exact same time an enemy activated a flash. Fixed an issue with Cypher Trapwire where the trap would look active after Cypher was killed or suppressed at the exact moment the trap was reactivating."
+    },
+    {
+     "t": "li",
+     "x": "Competitive The threshold shown for the ‘Masterful’ Accolade is incorrect and will be fixed next patch. This is purely a visual bug and doesn’t impact earning the Accolade."
+    },
+    {
+     "t": "li",
+     "x": "Cosmetics A known bug that allowed players to jiggle peek with their Flex equipped was fixed. We actually fixed this bug in Patch 13.02 but forgot to add to patch notes. Oopsies!"
+    },
+    {
+     "t": "h1",
+     "x": "CONSOLE ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "GENERAL UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "With Patch 13.06, VALORANT Console is now available in Australia and New Zealand! G’day and kia ora, gamers!"
+    },
+    {
+     "t": "h2",
+     "x": "KNOWN ISSUES"
+    },
+    {
+     "t": "li",
+     "x": "Competitive Console issue for mode selection when in Range in Queue"
+    },
+    {
+     "t": "li",
+     "x": "Modes When exiting the queue, you may be unable to enter the Range for a moment even while not in any queue. This will be fixed in a following patch."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-05",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-05/",
+   "title": "VALORANT Patch Notes 13.05",
+   "version": "13.05",
+   "date": "2026-09-01",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/610c12b411c40e6af76eec5d50646a56baf5dc26-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Pick’Ems for Champs soon, penalties for stream sniping and instalock tools, and future changes to the Agent Gear system.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "TLDR; Pick’ Ems for Champs, penalties for stream sniping and instalock tools, and future changes to the Agent Gear system so make sure to grind it out and get all the items now!"
+    },
+    {
+     "t": "p",
+     "x": "Heyo, it’s Ash and we’ve got a small-ish patch for you with mostly bug fixes. We’re prepping for a pretty beefy next patch in 13.06 so more to come!"
+    },
+    {
+     "t": "p",
+     "x": "Let’s get it."
+    },
+    {
+     "t": "h2",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h3",
+     "x": "COSMETICS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Sound Sprays Based on your feedback, we've adjusted the sound attenuation for all sound sprays so you'll only be able to hear the sounds if you're nearby to ensure teams can communicate effectively. This will be a standard for all future audio sprays."
+    },
+    {
+     "t": "h3",
+     "x": "ESPORTS FEATURES"
+    },
+    {
+     "t": "li",
+     "x": "Pick’Ems have returned for Champions Shanghai! Starting on September 10, you will have access to the Group Stage in-client and on the web. Predict the advancing teams for points, earning extra points for correctly guessing the exact placement. You’ll also earn rewards just for participating. Get your picks in before Groups kickoff on September 24th!"
+    },
+    {
+     "t": "h3",
+     "x": "PLAYER BEHAVIOR UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "We've started rolling out penalties if we detect usage of stream sniping and instalock tools. Players found using these tools will be subject to temporary game bans that will escalate to permanent with repeated usage."
+    },
+    {
+     "t": "h3",
+     "x": "PROGRESSION UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Gear Heads up, gamers! With the release of Patch 13.06 on September 22, we'll be revamping the Agent Gear system and the way you unlock items on that progression track. You will still keep the gear you've already earned, and you'll continue to use Kingdom Credits to unlock future gear. But after Patch 13.06, each piece of gear will be tied directly to how much you play the associated Agent. So if you're currently grinding for Agent Gear on any Agents you don't usually play, now's your chance to lock in and get those unlocks."
+    },
+    {
+     "t": "h3",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agent General Fixed an issue where Agent Ultimate voiceover could continue playing from an enemy's perspective after the Agent casting the Ultimate was killed. Fixed an issue where the Combat Report incorrectly displayed \"Enemies Blinded\" for certain abilities that don't apply Blind. Fixed an issue where smokes would block flashes after dissipating. We’ve better timed the dissipation for the smokes on Astra, Brimstone, Clove, Miks, and Omen to fix an issue where their smokes could continue blocking flashes and other line-of-sight-dependent abilities while the smoke was dissipating. Chamber Fixed an issue that could cause performance drops the first time Chamber equipped, aimed, or fired Headhunter during a round. Cypher Fixed an issue where Cypher's Trapwire debuff could persist indefinitely on a new target if the initial target was killed just before the Trapwire triggered. Fixed an issue where Cypher's Cyber Cage could incorrectly block flashes, detection, and other line-of-sight-dependent abilities. Deadlock Fixed an issue where casting Deadlock's GravNet could briefly display unintended VFX on screen. Fade Fixed an issue where Fade's Seize would not display its danger indicator to enemies in certain locations on Lotus. KAY/O Fixed an issue where KAY/O's NULL/cmd could cause client-side framerate drops with each pulse. Omen Fixed an issue where Omen’s Dark Cover could obscure a player’s vision after the smoke has dissipated. Sage Fixed an issue where Sage's Healing Orb ability tooltips could be missing from the HUD when equipping the ability. Waylay Fixed an issue where vision-blocking abilities could prevent Waylay's Saturate from applying Hinder to players within its area of effect. Fixed an issue where Waylay's Refract could cause snapshots of dynamic map objects to remain visible after the ability ended. Fixed an issue where Waylay's Saturate could apply Hinder to Agents while they were intangible."
+    },
+    {
+     "t": "h2",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h3",
+     "x": "GENERAL UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Default Bot Count in Range Practice Mode An option for 10, 5, or 1 bot to spawn has been added in the Range practice mode. The default number of bots spawned is now 5. You can adjust this number in the Range settings."
+    },
+    {
+     "t": "li",
+     "x": "Fixed an issue where the close button was not functional after purchasing VALORANT Points."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-04",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-04/",
+   "title": "VALORANT Patch Notes 13.04",
+   "version": "13.04",
+   "date": "2026-08-18",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/610c12b411c40e6af76eec5d50646a56baf5dc26-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "New map rotation and bug fixes for Agents and melee skins",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "TLDR; Goodbye Breeze and hello Abyss! There’s a new map rotation in our Competitive and Deathmatch queues, and we fixed some issues with Agent bugs and transforming melees like Kuronami 2.0 and Nocturnum."
+    },
+    {
+     "t": "p",
+     "x": "Happy Patch Day, it’s Emily again! Act 5 is here, and with it a few fixes to keep your ranked grind consistent. Have y’all checked out the new skinline? You should really spam that flex…"
+    },
+    {
+     "t": "p",
+     "x": "While we’re starting Act 5 with some minor bug fixes and adjustments, keep an eye out for news coming in September. I sense a new Dev Update on the horizon, and some other game updates we are stoked to reveal! That’s all for now, GLHF!"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "MAP UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Map Pool Updates ABYSS is IN the COMPETITIVE and DEATHMATCH queues. BREEZE is OUT of the COMPETITIVE and DEATHMATCH queues."
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Fixed an issue where Cypher's Spycam minimap icon was rotated incorrectly. Fixed an issue where Viper's Snake Bite equip animation appeared incorrectly from an enemy's point of view. Fixed an issue where Deadlock's GravNet visual effects could disappear after a player disconnected and reconnected."
+    },
+    {
+     "t": "li",
+     "x": "Stability Fixed an issue where repeatedly switching between Clove's Meddle and Ruse could cause a player to freeze and disconnect."
+    },
+    {
+     "t": "h1",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "PREMIER UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "Welcome to Stage V26A5! Matches start on August 18."
+    },
+    {
+     "t": "li",
+     "x": "This Stage will run for five weeks of matches instead of the usual seven."
+    },
+    {
+     "t": "li",
+     "x": "Teams with a Premier Score of at least 450 qualify for Playoffs on September 20. In Contender and Invite, qualification is still based on your placement - check out the standings page for more info."
+    },
+    {
+     "t": "p",
+     "x": "For Contender and Invite Division teams:"
+    },
+    {
+     "t": "li",
+     "x": "Playoffs will be played across two days! The first round of Playoffs will be on September 19. Teams that advance from the first round return on September 20 for the finals."
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Cosmetics Fixed a bug where the animation on all transforming melee weapons (like Kuronami 2.0 and Nocturnum) would not transform during their inspect."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-02",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-02/",
+   "title": "VALORANT Patch Notes 13.02",
+   "version": "13.02",
+   "date": "2026-07-28",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/eab3b72e56a8283926507e3b5e0de58084fc1086-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Phoenix ult change, new maps added to Retakes, and loads of bug fixes.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Hey there, I’m Emily. I’ll be joining the Global Community team at Riot as an intern this summer, nice to meet you all! Hopefully y’all are staying cool with this summer heat, got a couple things for you to check out here :D"
+    },
+    {
+     "t": "p",
+     "x": "Here’s what’s happening in Patch 13.02:"
+    },
+    {
+     "t": "li",
+     "x": "Phoenix adjustment to address frequent casting of Run it Back."
+    },
+    {
+     "t": "li",
+     "x": "We are delaying AROS: Replication, we’ll let you know when we have news to share."
+    },
+    {
+     "t": "li",
+     "x": "Split, Corrode, and Lotus added to Retakes!"
+    },
+    {
+     "t": "li",
+     "x": "Some Agent bug fixes."
+    },
+    {
+     "t": "li",
+     "x": "A fix for some door/ability interactions on Summit."
+    },
+    {
+     "t": "p",
+     "x": "GLHF and see you all on the server!"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Phoenix Overall we are happy with the state of Phoenix's balance. This is a small touch to address the frequency with which he is able to cast his ultimate to be more in line with other characters. Ultimate points increased from 6 to 7."
+    },
+    {
+     "t": "h2",
+     "x": "MODES UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "RETAKE Split, Corrode, and Lotus are being added to the map pool for RETAKE."
+    },
+    {
+     "t": "li",
+     "x": "AROS: Replication All Random One Site: Replication will no longer be released in this update. We don’t take these decisions lightly as we know a lot of you were looking forward to this mode. We are still targeting a future release date and will let you know when we have more to share."
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agents Omen Fixed an issue where the Shrouded Step's obstructed placement indicator is missing. KAY/O Fixed an issue where NULL/cmd’s visual and death audio effects would not play when his downed timer expired. Fixed an issue where NULL/cmd’s death animation played incorrectly after being revived. Cypher Fixed an issue where Cyber Cage displayed incorrect visual effects when cast. Fixed a rare issue where Cypher disconnected while casting Neural Theft. Gekko Fixed an issue where the incorrect voiceover could play when Wingman planted the Spike. Fixed an issue where Wingman could unexpectedly die while planting or defusing the Spike under very low frame rate conditions. Miks Fixed an issue where the M Pulse ability icon and tooltip could be in the wrong place or missing on certain screens. Reyna Fixed an issue where the Dismiss icon remained grayed out after eliminating an enemy. Chamber Fixed an issue where Rendezvous could fail to teleport Chamber back to his anchor. Waylay Fixed an issue on Icebox where Lightspeed and Refract could allow Waylay to clip into the walls of B Tube. Jett Fixed an issue where Tailwind and Updraft could experience an unintended delay after using Cloudburst. Raze Fixed an issue where Boom Bot could briefly travel through solid geometry while locking onto airborne enemies. Deadlock Fixed an issue where Annihilation could incorrectly capture Omen while he was using From the Shadows, resulting in unintended damage of 900100 damage. Vyse Fixed an issue where Razorvine could become indestructible if it was deployed at the same moment Vyse was suppressed."
+    },
+    {
+     "t": "li",
+     "x": "Maps Summit Fixed an issue where Agent utility could sometimes be crushed by the door when it was already closed."
+    },
+    {
+     "t": "h1",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "General Fixed a cosmetic issue where Packets Received/Sent Rate graphs showed incorrect values when the game is running at extremely high framerates."
+    },
+    {
+     "t": "h1",
+     "x": "CONSOLE ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Chamber Fixed an issue where Tour de Force missed haptic feedback when equipped and fired. Yoru Fixed an issue where Fakeout was missing aim assistance functionality. Waylay Fixed an issue where using Lightspeed and immediately equipping the Spike or a Flex item could grant unintended dash speed and distance."
+    },
+    {
+     "t": "li",
+     "x": "Gameplay Systems Fixed an issue in game modes with no abilities where selecting Agent Info from the Settings menu could close the menu instead of displaying ability information."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-01",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-01/",
+   "title": "VALORANT Patch Notes 13.01",
+   "version": "13.01",
+   "date": "2026-07-14",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/04c6b3aab17969ae9a74294b0692dda88aade451-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Adjustments to Iso, Yoru, and Outlaw, and punishing rank manipulators.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Hey, it’s Ashley! Hope everyone has been enjoying their summer and spending some time outside. It’s the season of sport so if you’re watching the World Cup, who are you rooting for?"
+    },
+    {
+     "t": "p",
+     "x": "Here’s the breakdown for Patch 13.01:"
+    },
+    {
+     "t": "li",
+     "x": "Iso buff to weapon equip speed after unequipping Double Tap"
+    },
+    {
+     "t": "li",
+     "x": "Yoru buff with an increase in duration of Gatecrash"
+    },
+    {
+     "t": "li",
+     "x": "Outlaw adjustment to allow for more expression and control"
+    },
+    {
+     "t": "li",
+     "x": "We can better detect rank manipulation and will begin issuing penalties for confirmed users. If you know you do this, count your days."
+    },
+    {
+     "t": "li",
+     "x": "Loads of bug fixes"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Iso Double Tap The speed of equipping your weapon after unequipping Double Tap is now instant."
+    },
+    {
+     "t": "li",
+     "x": "Yoru Gatecrash Active Beacon Duration increased from 15s >>> 20s Fakeout To further satisfy his deception fantasy, clones from Fakeout will now hold Yoru's last equipped weapon, instead of defaulting to his strongest weapon."
+    },
+    {
+     "t": "h2",
+     "x": "PLAYER BEHAVIOR UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Rank Manipulation Penalties We’ve rolled out new tools to better detect rank manipulation in VALORANT, building on systems we successfully introduced in League of Legends last year. Combined with the data we’ve gathered since adding the Rank Manipulation category in-game late last year, we will begin issuing penalties for confirmed rank manipulation. Penalties may include account suspensions, rank reversions, and ranked reward reversions. As part of this, players will begin to receive reporter and bystander feedback in game when a player in their matches is penalized for rank manipulation. Our goal is to protect ranked integrity and make sure competitive progress reflects fair play. For more detail on what counts as rank manipulation and how we’re approaching enforcement, check out this Play Fair article."
+    },
+    {
+     "t": "h2",
+     "x": "WEAPONS UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "Outlaw has been performing strongly and we still want it to feel powerful with its back-to-back shots, but allow for some expression and some control to warrant that power."
+    },
+    {
+     "t": "li",
+     "x": "Outlaw Recovery from 0.1 >>> 0.15 after first shot Spread from 0 >>> 2.25 after first shot Recoil from 0 >>> 4.0 after first shot"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agents Astra Fixed an issue where Astra's ability cooldown timer could sometimes remain visible after the ability had already been used. Clove Fixed an issue where Clove could gain an extra charge of Ruse during the Buy Phase by purchasing and reselling ability charges. Cypher"
+    },
+    {
+     "t": "li",
+     "x": "Fixed an issue where Cyber Cage could incorrectly block line-of-sight interactions above the ability's visual effects."
+    },
+    {
+     "t": "li",
+     "x": "Fixed an issue where Cyber Cage's trajectory indicator would not appear when throwing the ability into locations outside of Cypher's line of sight."
+    },
+    {
+     "t": "li",
+     "x": "Fixed an issue where Cyber Cage would sometimes fail to play an audio cue when enemies entered through the lower portion of the cage."
+    },
+    {
+     "t": "li",
+     "x": "Fixed an issue where certain Spycam voice lines would not play correctly during specific actions."
+    },
+    {
+     "t": "li",
+     "x": "Deadlock Fixed an issue where GravNet's third-person visual effects could disappear after a player disconnected and reconnected to the match."
+    },
+    {
+     "t": "li",
+     "x": "Gekko Fixed an issue where Nearsight visual effects on some controllable creatures could persist after they had been destroyed by an enemy."
+    },
+    {
+     "t": "li",
+     "x": "Iso Fixed an issue where Double Tap could incorrectly prevent the first instance of fall damage."
+    },
+    {
+     "t": "li",
+     "x": "Jett Fixed an issue where Cloudburst could be activated during Updraft and Tailwind animations when multiple abilities were bound to the same key. Fixed an inconsistency where Jett could not pick up the Spike or weapons during Tailwind."
+    },
+    {
+     "t": "li",
+     "x": "KAY/O Fixed an issue where FLASH/drive was missing part of its visual effects. Fixed an issue that could cause an animation skip when equipping FLASH/drive."
+    },
+    {
+     "t": "li",
+     "x": "Killjoy Fixed an issue on Split where Killjoy's Alarmbot could interact with players through certain wooden covers."
+    },
+    {
+     "t": "li",
+     "x": "Miks Fixed an issue where Miks could gain an extra charge of Waveform during the Buy Phase by purchasing and reselling ability charges."
+    },
+    {
+     "t": "li",
+     "x": "Neon Fixed an issue where Neon could be unable to pick up the Spike while sliding over it."
+    },
+    {
+     "t": "li",
+     "x": "Reyna Fixed an issue where Dismiss could occasionally leave Reyna unable to equip a weapon. Fixed an issue on Abyss where Leer could apply its blind effect in unintended locations near A Main."
+    },
+    {
+     "t": "li",
+     "x": "Sage Fixed an issue where players revived by Sage inside Viper's Pit or Poison Cloud would not correctly receive the nearsighted debuff."
+    },
+    {
+     "t": "li",
+     "x": "Skye Fixed an issue where Skye could gain an extra charge of Guiding Light during the Buy Phase by purchasing and reselling ability charges. Fixed an issue where Nearsight visual effects on some controllable creatures could persist after they had been destroyed by an enemy."
+    },
+    {
+     "t": "li",
+     "x": "Viper Fixed an issue where players using controllable abilities could briefly see through Viper's Pit. Fixed an issue where players revived by Sage inside Viper's Pit or Poison Cloud would not correctly receive the Nearsighted debuff."
+    },
+    {
+     "t": "li",
+     "x": "Veto Fixed an issue where the Evolution voice filter could persist on certain voice lines for the remainder of the match after activating the Ultimate."
+    },
+    {
+     "t": "li",
+     "x": "Yoru Fixed an issue that allowed Yoru to gain unintended movement speed while in Dimensional Drift when interacting with Flex/Totems."
+    },
+    {
+     "t": "li",
+     "x": "Maps Split Fixed an issue where certain wall-based abilities could be cut off when used in the middle of B Garage. Summit Fixed an issue where Iso could survive the falling door crush. Fixed an issue where Waylay could reach unintended locations using Refract and Lightspeed."
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "General Fixed a cosmetic issue where Packets Received/Sent Rate graphs showed incorrect values when the game is running at extremely high framerates"
+    },
+    {
+     "t": "h2",
+     "x": "KNOWN ISSUES"
+    },
+    {
+     "t": "li",
+     "x": "Agent Omen Shrouded Step’s obstructed placement indicator is missing"
+    },
+    {
+     "t": "h1",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "SOCIAL UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Discord 🤝 Riot VALORANT is partnering with Discord to make getting into your next game with your friends easier. You can now link your accounts to unlock new social features! Invite friends in Discord straight to your party from within VALORANT. No alt-tabbing needed. Copy a lobby link and share it directly on your server or anywhere your friends are. See which of your Discord friends play VALORANT and jump into parties faster."
+    },
+    {
+     "t": "li",
+     "x": "This rolled out as a beta in Brazil first and is launching globally wherever Discord is available on July 21."
+    },
+    {
+     "t": "li",
+     "x": "For more information, check out <this article>."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-13-00",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-00/",
+   "title": "VALORANT Patch Notes 13.00",
+   "version": "13.00",
+   "date": "2026-06-23",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/dff731d25c880d9910a192a105fcc45e038b8d5b-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "Act 4 starts now.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sup, gamers!"
+    },
+    {
+     "t": "p",
+     "x": "We’re back with a big one for the start of V26 Act 4. So let’s jump right into it!"
+    },
+    {
+     "t": "p",
+     "x": "TL;DR:"
+    },
+    {
+     "t": "li",
+     "x": "Our Sentinel buffs are here! (Cypher, Killjoy, Veto, Sage, and Deadlock)"
+    },
+    {
+     "t": "li",
+     "x": "We’re reducing Signature Ability cooldowns for Initiators! (Sova, Fade, Skye, Breach, and KAY/O)"
+    },
+    {
+     "t": "li",
+     "x": "Our newest map Summit is now in the Competitive Map Rotation."
+    },
+    {
+     "t": "li",
+     "x": "We’re adjusting our Ranked Rating (RR) calculations!"
+    },
+    {
+     "t": "li",
+     "x": "We’re making adjustments to improve consistency of player ranks in your Competitive lobbies."
+    },
+    {
+     "t": "li",
+     "x": "We’re tuning the Bandit to make it more viable outside of pistol rounds."
+    },
+    {
+     "t": "li",
+     "x": "Our newest limited-time mode Retake is now in the queue menu!"
+    },
+    {
+     "t": "li",
+     "x": "Omen Shrouded Step audio is changing for gameplay clarity."
+    },
+    {
+     "t": "li",
+     "x": "Lots of small updates to Agent voice lines!"
+    },
+    {
+     "t": "li",
+     "x": "We’ve added our first version of Inbox for cataloging some of your in-client notifications."
+    },
+    {
+     "t": "li",
+     "x": "Plus, a bunch of bug fixes."
+    },
+    {
+     "t": "p",
+     "x": "There’s a lot more detail from the Devs below! So be sure to check out the full notes for more context on all the changes. Good luck on your Act 4 grind!"
+    },
+    {
+     "t": "h1",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h2",
+     "x": "AGENTS UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "Sentinels serve an important role in the VALORANT tactical loop by punishing attackers who ignore macro strategy and instead opt for repeated, low information 5-player site hits. We believe VALORANT is best when strategy is mixed. These changes are aimed at improving overall Sentinel power so they can better serve their purpose in keeping disrespectful attackers honest, as well as improve their kill potential when anchoring sites alone."
+    },
+    {
+     "t": "li",
+     "x": "Cypher Trapwire Reduced windup from .9s to .7s."
+    },
+    {
+     "t": "li",
+     "x": "Killjoy Turret Rate of fire increased by 50% Nanoswarm Duration increased from 4s to 5s. Alarmbot Movement speed increased by 50%."
+    },
+    {
+     "t": "li",
+     "x": "Veto Interceptor Reclaim cooldown reduced from 30s to 20s. Crosscut Usable area increased from 24m to 30m. Arming time after placing was reduced from 1.5s to .75s."
+    },
+    {
+     "t": "li",
+     "x": "Sage Healing Orb Self Heal-Over-Time has increased from 50 to 100."
+    },
+    {
+     "t": "li",
+     "x": "Deadlock GravNet Cooldown reduced from 60s to 50s."
+    },
+    {
+     "t": "p",
+     "x": "While we’ve appreciated that gunplay is playing a bigger role in VALORANT rounds since Patch 11.08, we feel there is room to give Initiators more strategic agency by playing around their cooldowns in late-round scenarios. These changes aim to strike a balance between the old cooldowns and the changes from Patch 11.08 late last year."
+    },
+    {
+     "t": "li",
+     "x": "Initiator Cooldowns The signature ability cooldown of Sova, Fade, Skye, Breach, KAY/0 have been reduced from 60s to 50s. Gekko’s ability cooldowns after reclaiming his buddies has been reduced from 20s to 15s."
+    },
+    {
+     "t": "p",
+     "x": "While the gameplay and thematic elements of Omen’s Shrouded Step generally align with our design intention, cases where Omen teleports past or behind enemies during chaotic VALORANT rounds undetected because they simply could not parse the audio violates our gameplay clarity standards. This change is small, but should make Omen’s more obvious casts of this ability easier to hear."
+    },
+    {
+     "t": "li",
+     "x": "Omen Shrouded Step We’ve updated enemy Omen Shrouded Step audio with the goal of improving clarity in situations where you are within range of the ability but are unable to hear it."
+    },
+    {
+     "t": "li",
+     "x": "Agent VO Updates We're making small updates to various Agents voice lines and critical gameplay audio tells in order to reduce audio clutter and standardize Agent ability VO across our roster. New Sage and Viper voice lines interactions for the new map, Summit. New conversation lines between Miks & Gekko, and Jett & Phoenix. We’re also using this opportunity to remove a handful of lines that no longer meet our quality standards as they relate to agent behavior. The affected Agents are Killjoy, Jett, Reyna, Skye, Astra, Clove, Chamber, Neon, Deadlock, Vyse, Breach, Viper, Omen, Sova, Yoru, Fade, Iso, Tejo and Harbor."
+    },
+    {
+     "t": "h2",
+     "x": "CLIENT UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Inbox is now live in the VALORANT client, giving you one place to revisit curated, non-urgent notifications. You can see which messages are new or read, delete individual items to keep things tidy, and expect more notifications over time as we continue expanding Inbox. At launch, the Inbox includes the following message types: Gifting updates, so you’ll know when a gift you sent was accepted or rejected. Premier updates for promotion, being up for promotion, and qualifying for playoffs. RR refund notifications. Reporter feedback notifications, including “thank you for the report” messages. And Act Introduction messages, so you can revisit the current Act’s high-level info in-client."
+    },
+    {
+     "t": "h2",
+     "x": "COMPETITIVE UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "RR/MMR Adjustments Now that the MMR changes we made earlier this year have had some time to settle, we’re adjusting our Ranked Rating (RR) calculations so you feel a little less stuck if you are consistently winning matches. Let us know if the climb is feeling better, especially for our Immortal+ players!"
+    },
+    {
+     "t": "h2",
+     "x": "MAP UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "NEW MAP: SUMMIT A 5v5 Spike mode map set in a Radiant training academy nestled in the mountains of China. Battle through training halls and meditation gardens where droppable walls reshape the battlefield mid-round. Summit features three lanes and two sites."
+    },
+    {
+     "t": "li",
+     "x": "Summit Launch Event Summit will be available to play in Competitive queue starting today. RR losses on Summit will be 50% reduced for the first two weeks. You will still receive 100% of the RR for any wins on Summit."
+    },
+    {
+     "t": "li",
+     "x": "Map Pool Updates SUMMIT and SUNSET are IN the COMPETITIVE and DEATHMATCH queues. FRACTURE and PEARL are OUT of the COMPETITIVE and DEATHMATCH queues."
+    },
+    {
+     "t": "h2",
+     "x": "MODES UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "New Limited Time Mode Introducing RETAKE, a fast 3v3 Spike mode built around constant post-plant action. The Spike is already planted when the round begins; one team holds, the other coordinates the retake under a ticking timer. Hold the site, push the retake, and race to 5 rounds. Mode Details Round Structure 3v3 on single sites Sides swap every round. Planters defend the planted Spike, Retakers push to defuse Rounds end on team elimination, defuse, or Spike detonation First team to 5 rounds wins Pre-Planted Spike Auto-plants a few seconds into each round at a visible location on site Plant positions are randomized from a curated pool of spots per site Loadouts No economy. Pick from two cards each round: weapons and armor, and ability charges Each card offers two randomized options that escalate round over round Maps Available at launch: sites from Ascent, Bind, Haven, Summit, and Sunset Each match is played on a single site selected at random"
+    },
+    {
+     "t": "li",
+     "x": "NEW MAP QUEUE: SUMMIT Summit Only queue will be available for 7 days. Summit Only games will use the Swiftplay mode format."
+    },
+    {
+     "t": "h2",
+     "x": "WEAPONS UPDATES"
+    },
+    {
+     "t": "p",
+     "x": "Now that the Bandit has been out for a few months, we’re fairly happy with where it’s landed, but we see an opportunity to make the gun more reliable while still maintaining its position as a precision weapon to master. We want to keep the Bandit’s pricing and mechanical mastery in check relative to the Ghost and Sheriff and we think these changes put it in a more competitive spot."
+    },
+    {
+     "t": "li",
+     "x": "Bandit Tuning Recovery from .45 >>> .4 Tap efficiency from 3 >>> 4 Pitch recoil at max down from 4 >>> 3"
+    },
+    {
+     "t": "h2",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "General Fixed a bug where two different VOs could play when a player wins the round and game. Fixed a bug where if a player was spectating an ally who got an Ace or Clutch in the previous round, the pre-round commend VO could become directional for the spectator. Fixed a bug where the bottom HUD color for Signature and Ultimate abilities would be an incorrect color after Side Swap or Overtime."
+    },
+    {
+     "t": "li",
+     "x": "Agents Harbor Fixed a bug where Harbor’s Reckoning debuff could linger briefly after the ability’s VFX disappeared. Killjoy Fixed a bug where Killjoy’s Nanoswarm cast VO line would not play. Viper Fixed a bug where Viper could crouch outside of Viper’s Pit on Abyss without losing Smoke Integrity. Fixed a bug where Viper’s Pit could incorrectly spread through certain placements of Sage’s Barrier Orb and Vyse’s Shear, creating a divider inside the pit. Fixed a bug where Viper’s Pit VFX could fail to appear in Replays after scrubbing the timeline and switching to Free Cam. Fixed a bug where Viper’s Pit smoke could appear with artifacts or form incorrectly on Ascent, Abyss, Haven, Icebox, and Split."
+    },
+    {
+     "t": "h2",
+     "x": "KNOWN ISSUES"
+    },
+    {
+     "t": "li",
+     "x": "General In certain scenarios, it’s possible that players will be notified twice about RR refunds via Inbox and the Modal popup. Please note that this does not mean you are getting a double refund."
+    },
+    {
+     "t": "h1",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h2",
+     "x": "COMPETITIVE UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "We’ve made changes to our matchmaking to ensure the average rank of each team is within 1 sub-tier. Basically, if your team's average rank is Gold 2, the other team's average rank will also be within Gold more often."
+    },
+    {
+     "t": "h2",
+     "x": "PREMIER UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Welcome to Stage V26A4! Matches start on July 1. Teams with a Premier Score of at least 600 qualify for Playoffs on August 16. Make sure to check the schedule in client for match start times for your zone!"
+    },
+    {
+     "t": "li",
+     "x": "For Contender and Invite Division teams: Qualification is still based on your placement - check out the standings page for more info. Playoffs will be played across two days! The first round of Playoffs will be on August 15. Teams that advance from the first round return on August 16 for the finals."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-12-11",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-12-11/",
+   "title": "VALORANT Patch Notes 12.11",
+   "version": "12.11",
+   "date": "2026-06-09",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e83685974edceceef3fd8e0413dac95762816804-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "A light little patch to end Act 3.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Hi, friends! Kenny, here."
+    },
+    {
+     "t": "p",
+     "x": "This week’s patch is just a lil guy! TL;DR, we’re launching the My VALORANT Card site today, fixing some bugs, and making some Premier changes."
+    },
+    {
+     "t": "p",
+     "x": "This is the last patch of Act 3. Act 4 starts in two weeks with a bunch of exciting stuff coming. So stay tuned!"
+    },
+    {
+     "t": "p",
+     "x": "GL HF GGs, gamers."
+    },
+    {
+     "t": "h2",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h3",
+     "x": "GENERAL UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "My VALORANT Card is now live! Flex your skill, highlight your personality, and connect with other players using a personalized VALORANT card. You can use My VALORANT Card to find the perfect new addition to your squad based on what matters most to you—rank, roles to fill, or purely vibes. Check out mycard.playvalorant.com to create your card, share on socials, and find new friends to add to your stack."
+    },
+    {
+     "t": "h3",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agents Fixed a bug where Agents would frequently repeat the spike pick up line when dropped on the zipline in Fracture. Fixed a bug where if in left-handed mode Skye, Neon, and Fade’s HUD VFX would sometimes appear shifted into the middle of the screen. Fixed a bug where Miks was getting assists for healing uninjured allies with M-Pulse. Fixed a bug where Viper’s Pit was getting stuck unable to expand in a few specific spots. Fixed a bug where Sage’s Healing Orb was not usable during the buy phase. Fixed a bug where Miks’ M-Pulse could not be toggled after quickly swapping between abilities. Fixed a bug where Clove’s Not Dead Yet first person and third person SFX were not playing when the ability was available and when the ability timed out. Fixed an issue where Raze's Blast Pack wasn't dealing damage to destructible enemy abilities. Fixed an issue where Gekko’s reclaimable ability globules would disappear after using Thrash."
+    },
+    {
+     "t": "li",
+     "x": "Maps Fixed a bug on Breeze that allowed multiple Agent abilities to lock onto enemies who were out of sight behind the large boxes on A Main."
+    },
+    {
+     "t": "li",
+     "x": "Store Fixed an overlap issue on buy button prompts in Arabic while previewing bundles."
+    },
+    {
+     "t": "h3",
+     "x": "KNOWN ISSUES"
+    },
+    {
+     "t": "li",
+     "x": "Agents We’re aware of the issue with Waylay where she can place her Refract on a roof on Ascent."
+    },
+    {
+     "t": "li",
+     "x": "Maps We’re aware of the issue on Lotus where the doors sometimes don’t open."
+    },
+    {
+     "t": "h2",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h3",
+     "x": "PREMIER UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "V26A3 Contender and Invite Division schedule changes: Playoffs now take place across multiple days. The first round of playoffs will be on June 20 Teams that advance from the first round return on June 21 for their next matchup Make sure to check the schedule in client for round start times for your zone!"
+    },
+    {
+     "t": "h3",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Premier Fixed a bug where Premier team tags would not show up in the Buy menu during pre-round phase. Added clearer error messaging during the ‘Create Team’ flow when a name and tag is already taken."
+    },
+    {
+     "t": "h2",
+     "x": "CONSOLE ONLY"
+    },
+    {
+     "t": "h3",
+     "x": "WEAPON UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Judge Minimum spread increased from 2.25 >>> 2.5 This change was made in Patch 12.09 for PC and is now being implemented for Console as we previously mentioned in the Patch 12.09 Patch Notes."
+    },
+    {
+     "t": "h3",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Fixed an issue where you couldn't see the Cypher camera model when placing the ability."
+    }
+   ]
+  },
+  {
+   "slug": "valorant-patch-notes-12-10",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-12-10/",
+   "title": "VALORANT Patch Notes 12.10",
+   "version": "12.10",
+   "date": "2026-05-27",
+   "banner": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a31dc45ada5e1baae65a26fd14d0bf5cdfa363b7-1920x1080.jpg?accountingTag=VAL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+   "summary": "New Skirmish maps and Masters London Pick’Ems!",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Hi folks, it’s a light patch this time around, but notably, Replays are now accessible through your friends’ list!"
+    },
+    {
+     "t": "h2",
+     "x": "ALL PLATFORMS"
+    },
+    {
+     "t": "h3",
+     "x": "GENERAL UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "Replay Friend Sharing: You can now access and watch your friends’ replays for all eligible modes (Competitive, Unrated, Swiftplay, Premier, Custom) directly from their Career page. Replays for Custom games are only available when the lobby owner enables recording in the Custom options menu before the game starts. Recording must be enabled again for each new game."
+    },
+    {
+     "t": "h3",
+     "x": "ESPORTS FEATURES"
+    },
+    {
+     "t": "li",
+     "x": "Masters London Pick’Ems Pick'Ems are back for Masters London! Starting May 27 (PT), you can make your picks for the Swiss Stage in-client and on the web. For the Swiss Stage, you’ll be tasked with trying to predict who will advance from the 8-team Swiss Groups. For extra bonus points, try to predict a team who will make it out flawlessly with a 2-0 record. You can earn an exclusive title just for playing, but win additional prizes depending on how you fare against other players."
+    },
+    {
+     "t": "h3",
+     "x": "MODES UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "SKIRMISH: ASCENSION - All selectable Agents are available for both 1v1 and 2v2 modes even if you do not have them unlocked"
+    },
+    {
+     "t": "li",
+     "x": "NEW SKIRMISH MAPS Added Skirmish Maps D and E Available in all queues and customs. Both feature ramps for more peek angle variety"
+    },
+    {
+     "t": "p",
+     "x": "Skirmish D"
+    },
+    {
+     "t": "p",
+     "x": "Skirmish E"
+    },
+    {
+     "t": "h3",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Agents Miks Fixed a bug where Miks's M-Pulse healing would persist briefly on enemies after they exit its range. Fixed a bug where Miks's M-Pulse could cancel other ability and weapon equip animations Fixed a bug where spamming alt-fire with Miks's M-Pulse could cause it to be used in the wrong form. Harbor Fixed a bug where Harbor's Reckoning could disappear early if the player spammed the cast button"
+    },
+    {
+     "t": "li",
+     "x": "Gameplay Fixed a bug that allowed players to inadvertently kill enemies from spawn during the buy phase. This fix was rolled out with a patch redeploy during 12.09."
+    },
+    {
+     "t": "li",
+     "x": "Modes Skirmish 2v2: Fixed a bug where the timer was stuck at 0.5 seconds in overtime"
+    },
+    {
+     "t": "li",
+     "x": "Store Fixed an issue where bundle details were not displayed on the confirmation page when purchasing VCT bundles."
+    },
+    {
+     "t": "h2",
+     "x": "PC ONLY"
+    },
+    {
+     "t": "h3",
+     "x": "PREMIER UPDATES"
+    },
+    {
+     "t": "li",
+     "x": "V26A3 Contender and Invite Division schedule changes: Playoffs now take place across multiple days. The first round of playoffs will be on June 20 Teams that advance from the first round return on June 21 for their next matchup Make sure to check the schedule in client for round start times for your zone!"
+    },
+    {
+     "t": "h2",
+     "x": "CONSOLE ONLY"
+    },
+    {
+     "t": "h3",
+     "x": "BUG FIXES"
+    },
+    {
+     "t": "li",
+     "x": "Store Fixed a clipping issue when confirming a gun buddy purchase from the battlepass."
+    }
+   ]
+  }
+ ]
+}
