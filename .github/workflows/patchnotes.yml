@@ -1,0 +1,31 @@
+name: Update patch notes
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  push:
+    branches: [main]
+    paths: [tools/patch_notes.py, .github/workflows/patchnotes.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: valowish-patchnotes
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/patch_notes.py
+      - name: Save when changed
+        run: |
+          git diff --quiet -- data/patchnotes.json && git ls-files --error-unmatch data/patchnotes.json >/dev/null 2>&1 && { echo "No new patch notes"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/patchnotes.json
+          git commit -m "Update patch notes"
+          git push
