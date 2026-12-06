@@ -1,7 +1,7 @@
 // VALOWISH service worker: offline support without ever pinning users to an old version.
 // App files are network-first (always fresh when online, cached copy when offline);
 // cosmetic images are cache-first; Supabase and other APIs are never cached here.
-const VERSION = 'valowish-v37';
+const VERSION = 'valowish-v38';
 const APP_CACHE = VERSION + '-app', IMG_CACHE = 'valowish-images-v1', API_CACHE = 'valowish-api-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/favicon-32.png', './assets/icon-192.png', './assets/valowish-mark.svg'];
 const MAX_IMAGES = 600;
