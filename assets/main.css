@@ -772,3 +772,8 @@ button.level-chip:hover{border-color:var(--red)}
 .quick-row:hover,.quick-row:focus-visible{background:#ff465514}
 .quick-row span{width:20px;text-align:center;color:var(--red)}
 @media (max-width:700px){.batch-bar{bottom:72px}}
+/* v43 */
+.ready-card.mode-priority .name-btn,.ready-card.mode-wishlist .name-btn{-webkit-line-clamp:unset;display:block;white-space:normal;overflow:visible;min-height:0}
+.added-vp{display:flex;gap:14px;align-items:center;margin:12px 0;padding:12px 14px;border:1px solid #b98cff80;background:#b98cff14}
+.added-vp>span{font-size:22px;color:#b98cff}.added-vp>div{flex:1;display:flex;flex-direction:column;gap:2px}.added-vp small{font:10px var(--mono);color:#b7a9cf;letter-spacing:1px}.added-vp strong{font-size:16px}
+.purchase-filters input,.purchase-filters select{background:#0f1923;color:#ece8e1;border:1px solid #2a3846;padding:9px 10px;font:12px var(--mono)}
