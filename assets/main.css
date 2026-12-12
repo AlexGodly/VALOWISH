@@ -824,3 +824,14 @@ button.level-chip:hover{border-color:var(--red)}
 
 .rp-sum{font:11px var(--mono);letter-spacing:1px;color:#5cd5b4;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
 .link-btn{background:none;border:0;color:var(--muted,#8b95a5);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+
+.set-jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.set-jump button{background:var(--panel2,#1b2028);color:inherit;border:1px solid var(--line,#2c333d);padding:6px 10px;font:11px var(--mono);letter-spacing:1.5px;cursor:pointer}
+.set-jump button:hover{border-color:var(--red,#ff4655)}
+.set-fold .fold-head{cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.set-fold .fold-chev{transition:transform .2s;color:var(--muted,#8b95a5)}
+.set-fold.closed .fold-chev{transform:rotate(-90deg)}
+.set-fold.closed>:not(.fold-head){display:none!important}
+.set-fold.closed{padding-bottom:14px}
+.set-fold{align-self:start}
+.set-fold.closed{padding-bottom:0}.set-fold.closed .fold-head{margin-bottom:0}
