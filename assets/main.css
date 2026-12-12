@@ -751,3 +751,24 @@ button.level-chip:hover{border-color:var(--red)}
 @media(max-width:560px){.game-tiles{grid-template-columns:1fr 1fr}.game-tile h3{font-size:18px;overflow-wrap:anywhere}.game-spot-art{width:38%}.game-agents{grid-template-columns:repeat(3,1fr)}}
 /* v37 linked Riot accounts */
 .linked-riot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #222b35;flex-wrap:wrap}.linked-riot strong{font:900 20px var(--display)}.linked-riot small{display:block;color:#84909a;margin-top:3px}
+/* v42: select many, batch bar and the ⋯ quick menu */
+.ready-card.is-selected{outline:2px solid var(--red);outline-offset:-2px;box-shadow:0 0 0 4px #ff465522}
+.ready-card .art{position:relative}
+.select-check{position:absolute;top:8px;left:8px;width:24px;height:24px;display:grid;place-items:center;border:2px solid #fff9;background:#0f1923cc;color:#fff;font:700 14px/1 var(--mono);border-radius:3px}
+.ready-card.is-selected .select-check{background:var(--red);border-color:var(--red)}
+.batch-bar{position:sticky;bottom:12px;z-index:30;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:#0f1923f2;border:1px solid var(--red);box-shadow:0 10px 30px #0009;backdrop-filter:blur(6px)}
+.batch-bar strong{font:700 12px var(--mono);letter-spacing:1.5px;color:var(--red);margin-right:6px}
+.batch-bar .ready-btn{padding:8px 11px;font-size:11px}
+.batch-bar .ready-btn:disabled{opacity:.4;cursor:not-allowed}
+.batch-tier{display:inline-flex;gap:6px;align-items:center}
+.batch-tier select{background:#0f1923;color:#ece8e1;border:1px solid #2a3846;padding:7px;font:11px var(--mono)}
+.quick-backdrop{position:fixed;inset:0;background:#000a;z-index:80}
+.quick-menu{position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);max-height:86vh;overflow:auto;background:#111c27;border:1px solid #2a3846;border-top:3px solid var(--red);box-shadow:0 20px 60px #000c;padding:8px}
+.quick-head{display:flex;gap:12px;align-items:center;padding:10px 8px 12px;border-bottom:1px solid #2a3846;margin-bottom:6px}
+.quick-head img{width:90px;height:42px;object-fit:contain}
+.quick-head strong{display:block;font-size:15px}
+.quick-head small{font:11px var(--mono);color:#8b97a3;letter-spacing:1px}
+.quick-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 10px;background:none;border:0;color:#ece8e1;font-size:14px;cursor:pointer}
+.quick-row:hover,.quick-row:focus-visible{background:#ff465514}
+.quick-row span{width:20px;text-align:center;color:var(--red)}
+@media (max-width:700px){.batch-bar{bottom:72px}}
