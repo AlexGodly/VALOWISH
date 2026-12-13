@@ -977,3 +977,34 @@ button.level-chip:hover{border-color:var(--red)}
 .mon-sim .switch-row span{display:flex;flex-direction:column}.mon-sim .switch-row small{color:#84909a;font-size:11px}
 .mon-covered{margin-top:8px;border-left:3px solid #6fd27c;padding-left:10px}.mon-covered>small{font-size:10px;letter-spacing:1.5px;color:#84909a}
 .store-rating{color:#efd09d;font-size:11px;display:block}
+/* My Gear: preset builder */
+.gear-builder h4{margin:16px 0 8px;font-size:12px;letter-spacing:.12em;color:#ff4655}
+.gb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;align-items:end}
+.gb-grid label{display:flex;flex-direction:column;gap:5px;font:600 10px/1.2 var(--mono,monospace);letter-spacing:.1em;color:#9aa3ad}
+.gb-grid select,.gb-grid input{width:100%;text-align:left;text-transform:none;letter-spacing:0;font-size:13px}
+.gb-card{display:block;max-height:140px;margin-top:10px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+/* Rate everything: back, my ratings */
+.rate-modes{margin-top:8px}
+.rate-back{min-width:48px;font-size:18px}
+.rate-changing{margin:8px auto 0;padding:6px 10px;max-width:520px;border:1px solid rgba(239,208,157,.55);background:rgba(239,208,157,.08);color:#efd09d;font:600 11px/1.3 var(--mono,monospace);letter-spacing:.08em}
+.rate-mine{display:grid;gap:6px}
+.rate-mine-row{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;background:#1a2430;border:1px solid #2a3542;color:inherit;text-align:left;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.rate-mine-row:hover{border-color:#ff4655}
+.rate-mine-row img{width:80px;height:44px;object-fit:contain}
+.rate-mine-row div{flex:1;min-width:0;display:flex;flex-direction:column}
+.rate-mine-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.rate-mine-row small{font:600 9px var(--mono,monospace);color:#9aa3ad;letter-spacing:.1em}
+.rate-mine-row em{font-style:normal;color:#efd09d;letter-spacing:2px}
+.rate-mine-row i{font-style:normal;color:#9aa3ad}
+/* Store history: one tab per store type */
+.sh-types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
+.sh-type{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;background:#141c26;border:1px solid #2a3542;border-left:3px solid var(--c);color:inherit;cursor:pointer;text-align:left;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.sh-type span{color:var(--c);font-size:18px;line-height:1}
+.sh-type b{font-size:13px;letter-spacing:.08em}
+.sh-type small{font:600 9px var(--mono,monospace);color:#9aa3ad;letter-spacing:.12em}
+.sh-type.active{background:color-mix(in srgb,var(--c) 14%,#141c26);border-color:var(--c)}
+.sh-bundle{display:flex;align-items:center;gap:10px;padding:6px 0}
+.sh-bundle img{width:120px;height:56px;object-fit:cover}
+.sh-bundle div{display:flex;flex-direction:column}
+.sh-bundle small{font:600 9px var(--mono,monospace);color:#9aa3ad;letter-spacing:.1em}
+@media (max-width:640px){.sh-types{grid-template-columns:repeat(2,1fr)}}
