@@ -1071,3 +1071,20 @@ button.level-chip:hover{border-color:var(--red)}
 .armory-extra h3{margin-top:14px}
 .extra-slot em{font:600 9px var(--mono,monospace);font-style:normal;color:#9aa3ad;letter-spacing:.1em}
 .extra-slot em.own{color:#6fd27c}
+/* Loadout Studio: per-slot randomize and ban */
+.slot-wrap{position:relative}
+.slot-wrap>.armory-slot,.slot-wrap>.extra-slot{width:100%;height:100%}
+.slot-tools{position:absolute;top:6px;right:6px;z-index:2;display:flex;gap:4px}
+.slot-dice{width:28px;height:28px;border:1px solid #3a4654;background:rgba(10,14,20,.85);color:#ece8e1;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.slot-dice:hover{border-color:#ff4655}
+.slot-dice.ban:hover{background:rgba(255,70,85,.25)}
+.extra-slot small.full,.armory-name span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.rnd-bar{row-gap:6px}
+.rnd-bans{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.rnd-ban{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid #2a3542;background:#141c26;font-size:12px}
+.rnd-ban img{height:22px}
+.rnd-ban button{background:none;border:0;color:#ff4655;cursor:pointer}
+.icon-acts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.icon-act{width:38px;height:38px;border:1px solid #3a4654;background:#141c26;color:#ece8e1;font-size:17px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.icon-act:hover{border-color:#ff4655;background:rgba(255,70,85,.12)}
+.icon-act.danger{color:#ff4655}
