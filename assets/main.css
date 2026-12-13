@@ -1044,3 +1044,30 @@ button.level-chip:hover{border-color:var(--red)}
 .mon-wish label>span:last-child{display:flex;flex-direction:column;min-width:0}
 .loadout-gear{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;padding:8px 10px;border:1px dashed #2a3542}
 .loadout-gear select{max-width:260px}
+/* Store reviews */
+.rev-rate{display:flex;align-items:center;gap:10px;margin:6px 0 12px}.rev-rate .lv-bar{flex:1}
+.rev-day{margin:10px 0;border:1px solid #2a3542;background:#111821;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.rev-day.done{border-color:rgba(111,210,124,.5)}
+.rev-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.rev-toggle{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;padding:0}
+.rev-toggle i{width:4px;align-self:stretch;min-height:40px;background:#ff4655}.rev-day.done .rev-toggle i{background:#6fd27c}
+.rev-toggle span{display:flex;flex-direction:column}
+.rev-toggle b{font-size:22px;font-weight:900;letter-spacing:.02em}
+.rev-toggle small{font:600 9px var(--mono,monospace);color:#9aa3ad;letter-spacing:.1em}
+.rev-day.done .rev-toggle small:first-child{color:#6fd27c}
+.rev-done{color:#6fd27c;border-color:#6fd27c}
+.rev-caret{color:#9aa3ad}
+.rev-day .store-history-sec{margin:4px 12px 6px}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:6px;padding:0 12px 12px}
+.rev-tile{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,#141c26),#151d27);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.rev-tile.bought{border-color:#6fd27c}
+.rev-art{width:96px;height:44px;flex:none;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rev-art img{max-width:100%;max-height:100%;object-fit:contain}
+.rev-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rev-main b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rev-main>small{font:600 10px var(--mono,monospace);color:#9aa3ad}
+.rev-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media (max-width:640px){.rev-grid{grid-template-columns:1fr}.rev-head{flex-wrap:wrap}}
+.armory-extra h3{margin-top:14px}
+.extra-slot em{font:600 9px var(--mono,monospace);font-style:normal;color:#9aa3ad;letter-spacing:.1em}
+.extra-slot em.own{color:#6fd27c}
