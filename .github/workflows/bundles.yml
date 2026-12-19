@@ -1,0 +1,32 @@
+name: Update bundle prices
+on:
+  schedule:
+    - cron: '41 2 * * 1'
+  push:
+    branches: [main]
+    paths: [tools/bundle_prices.py, .github/workflows/bundles.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: valowish-bundles
+  cancel-in-progress: false
+jobs:
+  bundles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/bundle_prices.py
+      - name: Save when changed
+        run: |
+          git diff --quiet -- data/bundles.json && git ls-files --error-unmatch data/bundles.json >/dev/null 2>&1 && { echo "No changes"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bundles.json
+          git commit -m "Update bundle prices"
+          git pull --rebase
+          git push
