@@ -1148,3 +1148,6 @@ button.level-chip:hover{border-color:var(--red)}
 @media(max-width:600px){.ob-head img{width:96px;height:48px}.ob-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* v58: purchase rows on phones: art and price on top, full name and details below */
 @media(max-width:620px){.pur-row{flex-wrap:wrap;gap:8px}.pur-art{width:84px;height:40px}.pur-main{order:3;flex:1 0 100%}.pur-main b{white-space:normal;line-height:1.15}.pur-main small{white-space:normal}.pur-price{margin-left:auto}}
+/* v59 skin lines */
+.sl-card{padding:14px}.sl-card.complete{border-color:#3d8f5d}.sl-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.sl-head b{font:900 20px var(--display)}.sl-head span{font:12px var(--mono);color:var(--muted)}.sl-left{color:#efd09d;font:12px var(--mono);margin:6px 0 0}
+.sl-items{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:10px}.sl-items .ob-item{flex:0 0 130px}.sl-row{margin:10px 0}.sl-row .sl-head b{font-size:15px}
