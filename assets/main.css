@@ -1119,3 +1119,7 @@ button.level-chip:hover{border-color:var(--red)}
 .welcome-box img{width:72px;height:72px;object-fit:contain}.welcome-box h2{margin:10px 0 4px;font:900 30px/1.1 Inter,Arial,sans-serif}.welcome-box>p{color:#9aa3ad;margin:0 0 20px}
 .welcome-choice{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;background:#141c26;border:1px solid #2a3542;color:#ece8e1;cursor:pointer}.welcome-choice:hover{border-color:#ff4655}.welcome-choice.primary{background:#ff4655;border-color:#ff4655}
 .welcome-choice b{display:block;font:900 17px Inter,Arial,sans-serif;letter-spacing:.04em}.welcome-choice small{display:block;margin-top:3px;font-size:12px;opacity:.85}
+.agent-pill{color:#5fb8ff;border-color:#5fb8ff;background:rgba(10,22,36,.85)}
+.ready-card .name-btn{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ready-card .tag{white-space:normal}
+.pass-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:420px;overflow:auto;margin:8px 0}.pass-pick .ready-btn{display:flex;align-items:center;gap:10px;text-align:left}.pass-pick img{width:70px;height:30px;object-fit:contain}
