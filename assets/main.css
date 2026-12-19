@@ -1099,3 +1099,23 @@ button.level-chip:hover{border-color:var(--red)}
 .title-plate{display:flex;align-items:center;justify-content:center;margin:auto;max-width:92%;min-height:44px;padding:8px 18px;background:linear-gradient(180deg,#2a2416,#14110a);border:1px solid #c8a85a;color:#f3d98b;font:800 14px/1.2 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);box-shadow:inset 0 0 18px rgba(200,168,90,.25)}
 
 .pur-stores b,.pur-stores strong,.pur-stores small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%}
+
+.bp-pill,.limited-pill{position:absolute;left:8px;bottom:8px;padding:2px 7px;font:800 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.12em;border:1px solid}.bp-pill{color:#6fd27c;border-color:#6fd27c;background:rgba(10,30,16,.8)}.limited-pill{color:#b48cff;border-color:#b48cff;background:rgba(24,14,40,.8)}
+.in-stores-row.w-accessory{border-left-color:#6fd27c}.in-stores-chips .w-accessory{border-color:rgba(111,210,124,.6)}
+.bundle-off{font-style:normal;color:#6fd27c;font-size:.7em;margin-left:6px}
+.pass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pass-card{display:flex;flex-direction:column;gap:6px;padding:12px;text-align:left;background:var(--panel,#111a24);border:1px solid #6fd27c55;color:inherit;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.pass-card:hover{border-color:#6fd27c}.pass-card.is-event{border-color:#b48cff55}.pass-card.is-event:hover{border-color:#b48cff}
+.pass-art{height:110px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#6fd27c}.pass-art img{max-width:100%;max-height:100%;object-fit:contain}
+.pass-card b{font:800 14px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em}.pass-card small{display:flex;justify-content:space-between;font:700 10px/1.2 var(--mono,monospace);color:#6fd27c;letter-spacing:.1em}.pass-card.is-event small{color:#b48cff}.pass-card small em{font-style:normal;color:#ece8e1}
+.pass-bar{height:4px;background:#293440;border-radius:2px;overflow:hidden}.pass-bar i{display:block;height:100%;background:#6fd27c}
+.pass-rows{display:grid;gap:10px;margin:14px 0}.pass-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;padding:0}.pass-row span{font:800 13px Inter,Arial,sans-serif}.pass-row em{font:700 11px var(--mono,monospace);font-style:normal}.pass-row .pass-bar{grid-column:1/-1}
+.pass-h{margin:22px 0 10px}
+.pur-tile{min-height:84px;justify-content:center;gap:3px}.pur-tile b{font-size:14px}.pur-tile strong{font:800 17px/1.1 Inter,Arial,sans-serif;color:#f0c560}.pur-tile small{font-size:11px;color:#c9d1d9}
+.pur-stores{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important}
+.pur-share{margin:4px 0 14px}.pur-share>div{display:flex;height:10px;border-radius:3px;overflow:hidden;background:#293440}.pur-share p{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 0;font:700 11px var(--mono,monospace);color:#c9d1d9}.pur-share p i{display:inline-block;width:8px;height:8px;margin-right:5px}
+.welcome-veil{position:fixed;inset:0;z-index:2000;background:rgba(5,8,12,.86);display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-box{width:min(520px,100%);background:#0f1620;border:1px solid #2a3542;padding:28px;text-align:center;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.welcome-box img{width:72px;height:72px;object-fit:contain}.welcome-box h2{margin:10px 0 4px;font:900 30px/1.1 Inter,Arial,sans-serif}.welcome-box>p{color:#9aa3ad;margin:0 0 20px}
+.welcome-choice{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;background:#141c26;border:1px solid #2a3542;color:#ece8e1;cursor:pointer}.welcome-choice:hover{border-color:#ff4655}.welcome-choice.primary{background:#ff4655;border-color:#ff4655}
+.welcome-choice b{display:block;font:900 17px Inter,Arial,sans-serif;letter-spacing:.04em}.welcome-choice small{display:block;margin-top:3px;font-size:12px;opacity:.85}
