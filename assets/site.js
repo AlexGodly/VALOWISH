@@ -60,6 +60,14 @@
       if (!box.children.length) box.innerHTML = '<span class="wait">Not in this release</span>';
       if (p === os) li.classList.add('mine');
     }
+    // The Overwolf add-on (10.0): its own download.
+    const addon = assets.find(x => /-Overwolf-addon\.zip$/.test(x.name));
+    if (addon) {
+      $('#addonDownload').href = addon.browser_download_url;
+      $('#addonFile').textContent = addon.name + ', ' + mb(addon.size);
+    } else {
+      $('#addonFile').textContent = 'The add-on comes with releases from 10.0 on.';
+    }
     // Your platform first, and the big button downloads it directly.
     const mine = document.querySelector('.platform.mine');
     if (mine) mine.parentNode.prepend(mine);
