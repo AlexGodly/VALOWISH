@@ -1,9 +1,9 @@
 {
   "name": "VALOWISH — VALORANT Cosmetics Command Center",
   "short_name": "VALOWISH",
-  "description": "Track your VALORANT wishlist, locker, priorities and buying plans.",
+  "description": "Your VALORANT store, collection, live games and friends from every Riot account.",
   "id": "./",
-  "start_url": "./?source=app",
+  "start_url": "./app/?source=app",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

@@ -47,9 +47,13 @@ def main():
     ok_mp4 = tmp / 'ok.mp4'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x180:rate=10', '-t', '2', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', str(ok_mp4)], check=True)
     port = free_port()
-    server = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1', '--directory', str(root)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # v65: the classic app lives in legacy/ and uses <base href="/VALOWISH/">, so serve the site under /VALOWISH.
+    site = tmp / 'site'
+    site.mkdir()
+    (site / 'VALOWISH').symlink_to(root, target_is_directory=True)
+    server = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1', '--directory', str(site)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.8)
-    base = f'http://127.0.0.1:{port}/index.html'
+    base = f'http://127.0.0.1:{port}/VALOWISH/legacy/index.html'
     shots = Path(os.environ.get('SHOTS', tmp)); shots.mkdir(parents=True, exist_ok=True)
     results = []
     try:

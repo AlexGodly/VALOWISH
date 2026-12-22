@@ -1,0 +1,114 @@
+/* VALOWISH website (v65): the showcase home page. The web app is in /app/, the
+   classic site in /legacy/. Brand: VALORANT ink and off-white, VALOWISH red, cut
+   corners, Barlow Condensed for display and DM Sans for reading. */
+:root {
+  --ink: #0e1218;
+  --panel: #161d26;
+  --line: #2a3542;
+  --paper: #ece8e1;
+  --muted: #9aa5b1;
+  --red: #ff4655;
+  --mint: #2ee6a6;
+  --cut: 14px;
+  --wrap: min(1180px, calc(100vw - 48px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 400 17px/1.6 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 10; background: var(--paper); color: var(--ink); padding: 8px 12px; }
+.skip:focus { left: 8px; }
+h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line-height: 0.95; margin: 0; text-transform: uppercase; letter-spacing: 0.01em; }
+
+/* Buttons: the game's cut corner. */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--red); color: #fff; text-decoration: none;
+  font: 700 18px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); transition: background .15s; }
+.btn:hover { background: #ff5f6c; }
+.btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--paper); }
+.btn.ghost:hover { background: rgba(236, 232, 225, .08); }
+.btn.small { min-height: 38px; padding: 0 16px; font-size: 16px; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 28px; padding: 12px max(24px, calc((100vw - 1180px) / 2));
+  background: rgba(14, 18, 24, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 24px/1 'Barlow Condensed', sans-serif; letter-spacing: .04em; }
+.top nav { display: flex; gap: 22px; margin-right: auto; }
+.top nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
+.top nav a:hover { color: var(--paper); }
+
+/* Hero: today's VALORANT art, cut by the VALOWISH frame. */
+.hero { position: relative; min-height: min(86vh, 820px); display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero-art { position: absolute; inset: 0; background: var(--panel) center / cover no-repeat; }
+.hero-art::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--ink) 0%, rgba(14, 18, 24, .92) 34%, rgba(14, 18, 24, .25) 70%, rgba(14, 18, 24, .5) 100%),
+              linear-gradient(0deg, var(--ink) 0%, transparent 40%); }
+.hero::before { content: ''; position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 38%; background: var(--red); opacity: .9;
+  clip-path: polygon(62% 0, 100% 0, 100% 100%, 0 100%); mix-blend-mode: multiply; }
+.hero-copy { position: relative; z-index: 2; width: var(--wrap); margin: 0 auto; padding: 120px 0 72px; }
+.hero h1 { font-size: clamp(56px, 9.5vw, 132px); font-weight: 900; max-width: 9ch; }
+.lede { max-width: 52ch; margin: 28px 0 32px; font-size: 19px; color: #d6d2ca; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.release { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.release b { color: var(--mint); font-weight: 700; }
+.art-credit { position: absolute; z-index: 2; right: max(24px, calc((100vw - 1180px) / 2)); bottom: 16px; margin: 0; font-size: 12px; color: rgba(236, 232, 225, .7); }
+
+/* Features: four areas, read like a spec sheet, not a card grid. */
+.features, .download, .web { width: var(--wrap); margin: 0 auto; padding: 104px 0; }
+.features > h2, .download h2, .web h2 { font-size: clamp(40px, 5vw, 64px); }
+.areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; margin-top: 48px; }
+.area { padding: 32px 0; border-top: 1px solid var(--line); }
+.area h3 { font-size: 30px; color: var(--red); margin-bottom: 18px; }
+.area dl { margin: 0; display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 14px 24px; }
+.area dt { font-weight: 700; }
+.area dd { margin: 0; color: #c9c5bd; }
+
+/* Downloads */
+.download { border-top: 1px solid var(--line); }
+.download-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.download-head p { margin: 0; max-width: 46ch; color: var(--muted); }
+.platforms { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 2px; }
+.platform { display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 24px; padding: 22px 24px; background: var(--panel); }
+.platform:first-child { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.platform.mine { box-shadow: inset 4px 0 0 var(--red); }
+.platform h3 { font-size: 28px; }
+.platform p { margin: 0; color: var(--muted); font-size: 15px; }
+.files { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.file { display: inline-flex; flex-direction: column; align-items: flex-start; padding: 8px 14px; min-width: 150px; text-decoration: none; border: 1px solid var(--line); }
+.file:hover { border-color: var(--paper); }
+.file.main { background: var(--red); border-color: var(--red); color: #fff; }
+.file b { font: 700 17px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.file small { font-size: 12px; opacity: .8; }
+.files .wait { color: var(--muted); font-size: 14px; }
+.all-files { margin: 20px 0 0; font-size: 15px; }
+.all-files a { color: var(--muted); }
+
+/* Web app band */
+.web { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; border-top: 1px solid var(--line); }
+.web p { margin: 20px 0 0; color: #c9c5bd; max-width: 60ch; }
+.web-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.web-actions .btn { min-width: 260px; }
+
+.foot { width: var(--wrap); margin: 0 auto; padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.foot p { margin: 0 0 10px; max-width: 80ch; }
+.foot a { margin-right: 20px; }
+
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .top { gap: 12px; justify-content: space-between; }
+  .hero::before { width: 60%; opacity: .55; }
+  .areas { grid-template-columns: 1fr; }
+  .platform { grid-template-columns: 1fr; gap: 10px; }
+  .files { justify-content: flex-start; }
+  .web { grid-template-columns: 1fr; }
+  .web-actions { align-items: stretch; }
+}
+@media (max-width: 560px) {
+  .area dl { grid-template-columns: 1fr; gap: 4px; }
+  .area dd { margin-bottom: 12px; }
+  .features, .download, .web { padding: 72px 0; }
+  .file { min-width: 0; flex: 1 1 140px; }
+}
