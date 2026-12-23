@@ -1,107 +1,89 @@
 <div align="center">
 
-  <img src="./assets/valowish-wordmark.svg" alt="VALOWISH by Alex Godly" width="460" />
+<img src="./assets/valowish-wordmark.svg" alt="VALOWISH" width="420" />
 
-  <h3>Your VALORANT collection. Your wishlist. Your next move.</h3>
+<h3>Your VALORANT store, collection, stats and friends, in one app.</h3>
 
-  <p>
-    A personal VALORANT cosmetics companion built to explore the collection,
-    organize the skins you love, design your ideal loadouts, and plan every VP purchase.
-  </p>
+<p>
+  <a href="https://alexgodly.github.io/VALOWISH/"><strong>Website</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://alexgodly.github.io/VALOWISH/app/"><strong>Web app</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/AlexGodly/VALOWISH-APP/releases/latest"><strong>Download the app</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/AlexGodly/VALOWISH/issues"><strong>Report an issue</strong></a>
+</p>
 
-  <p>
-    <a href="https://alexgodly.github.io/VALOWISH/"><strong>Launch VALOWISH</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://github.com/AlexGodly/VALOWISH/releases"><strong>Releases</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://github.com/AlexGodly/VALOWISH/issues"><strong>Report an Issue</strong></a>
-  </p>
-
-  <p>
-    <img alt="Platform: Web" src="https://img.shields.io/badge/Platform-Web-ff4655?style=flat-square&labelColor=111820" />
-    <img alt="Responsive: Desktop and Mobile" src="https://img.shields.io/badge/Responsive-Desktop%20%26%20Mobile-ff4655?style=flat-square&labelColor=111820" />
-    <img alt="Cloud Sync: Supabase" src="https://img.shields.io/badge/Cloud%20Sync-Supabase-ff4655?style=flat-square&labelColor=111820" />
-  </p>
+<p>
+  <img alt="Website version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAlexGodly%2FVALOWISH%2Fmain%2Frelease.json&query=%24.version&prefix=v&label=website&style=flat-square&color=ff4655&labelColor=111820" />
+  <img alt="App release" src="https://img.shields.io/github/v/release/AlexGodly/VALOWISH-APP?style=flat-square&label=app&color=ff4655&labelColor=111820" />
+  <img alt="Hosted on GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-ff4655?style=flat-square&logo=github&logoColor=white&labelColor=111820" />
+</p>
 
 </div>
 
 ---
 
-## Welcome to VALOWISH
+This repository is the VALOWISH website at **[alexgodly.github.io/VALOWISH](https://alexgodly.github.io/VALOWISH/)**. It shows what VALOWISH does, gives the downloads for every platform, and hosts the web app. The apps for Android, iOS, Windows, Mac and Linux live in [VALOWISH-APP](https://github.com/AlexGodly/VALOWISH-APP).
 
-**VALOWISH by Alex Godly** is a collection management and planning experience for VALORANT enthusiasts.
+## What's here
 
-Whether you're building a dream Vandal collection, deciding which Ghost skin to buy next, or putting together a complete themed loadout, VALOWISH brings your cosmetics, personal preferences, and purchasing plans together in one place.
-
-Designed with a bold, VALORANT-inspired visual identity, it combines an extensive game catalog with organization tools, personalized rankings, VP planning, and optional account-based cloud synchronization.
-
-## Everything you need to plan your collection
-
-| Experience | What you can do |
+| Address | What it is |
 |:--|:--|
-| **Discover** | See what's new since your last visit, and explore weapon skins, bundles, player cards, titles, gun buddies, sprays, Flexes, and game information. Search and combine filters for weapon type, weapon and edition, and watch variant and upgrade-level videos without leaving the app. |
-| **Wishlist** | Save the cosmetics you want, browse them by category, and sort or filter your future collection. |
-| **Locker** | Keep track of what you own and view estimated collection value. |
-| **Favorites** | Highlight your favorites, with separate views for cosmetics and game intel. |
-| **Priority** | Rank purchases globally, by category, by weapon type (Rifles, Sidearms…), or by individual weapon, and calculate estimated VP requirements. |
-| **Loadout Studio** | Build multiple personal loadouts and choose weapon skins, gun buddies, and other supported cosmetics through visual pickers. |
-| **Esports** | Browse Champions, VCT event and team capsule items in one place and track how many you own. |
-| **Daily Store Check** | Log the 4 skins in today's store and instantly see which are on your wishlist, priority lists or buying plans, with a history of past stores. |
-| **Buying Simulator** | Create multiple purchase plans, add many items at once with full filters, arrange them in buying order, and see running VP totals and budget requirements. |
-| **Purchase Planner** | Organize VP goals and track the cosmetics you're working toward. |
-| **Insights & History** | See collection completion by category, weapon type and weapon with milestones, explore your statistics, and review tracked activity. |
+| [`/`](https://alexgodly.github.io/VALOWISH/) | The home page: features, the newest bundles from the game, downloads for your platform (straight from the latest app release), the live board add-on and how to install it. |
+| [`/app/`](https://alexgodly.github.io/VALOWISH/app/) | The web app: the same VALOWISH as on phones and computers, in the browser. Sign in with your VALOWISH account to see your lists. Riot sign-in needs the app, because browsers can't reach Riot. |
+| [`/legacy/`](https://alexgodly.github.io/VALOWISH/legacy/) | The classic VALOWISH website: the catalog, wishlist, locker, priority lists, loadouts and buying plans. |
+| [`/#overwolf`](https://alexgodly.github.io/VALOWISH/#overwolf) | The optional Overwolf add-on for live kills, credits and guns, with the download that matches the newest app and the steps. |
 
-### Bundles, in detail
+Shared profile links (`gamer/<username>`) open anyone's public VALOWISH page.
 
-Open a dedicated bundle page to explore its artwork, available information, and your personally tracked contents. You can wishlist, favorite, or mark a bundle as owned, manage individual included cosmetics, and see an **owned-items progress bar** for the contents you've tracked.
+## What VALOWISH does
 
-**A note on bundle data:** The public cosmetic catalog doesn't reliably provide an official, complete item breakdown for every bundle. VALOWISH supports user-curated contents and keeps suggested matches distinct from verified data. Bundle completion is calculated from the items you've actually tracked.
+- **Store:** your daily store and Night Market for every Riot account, store history and alerts.
+- **Collection and gear:**
+  - every cosmetic, owned or wanted, with priority lists
+  - your real loadout with Random favorite skins
+  - what your collection is worth
+- **Live:** ranks, parties and skins in agent select and in the match, plus a live board.
+- **Stats:** tracker.gg-style stats by mode and act (performance, activity, playtime, agents, maps, weapons, teammates, encounters), or your tracker.gg profile.
+- **Friends:** Riot friends, chats and Riot Mail with notifications from every account, online alerts, and VALOWISH friends.
+- **Discord status:** "Playing VALORANT" with where you are, the map, mode, score, rank and party.
 
-### Make every VP count
+## How the site is built
 
-VALOWISH helps turn “I want that skin” into a plan:
+The site is plain HTML, CSS and JavaScript on GitHub Pages, with no build step. The web app is the Flutter build of VALOWISH-APP, copied into `app/` on each release.
 
-1. Add interesting cosmetics to your **Wishlist**.
-2. Rank what matters most in **Priority**, including weapon-specific rankings.
-3. Arrange potential purchases in the **Buying Simulator**.
-4. Compare their estimated costs with your available or planned VP.
-5. Record owned items in your **Locker** as your collection grows.
+| Path | What's inside |
+|:--|:--|
+| `index.html`, `assets/site.css`, `assets/site.js` | The home page. Downloads come from the GitHub API's latest app release. |
+| `app/` | The web app (Flutter web build from VALOWISH-APP). |
+| `legacy/`, `assets/app.js`, `assets/engine.js`, `assets/main.css` | The classic website and its store decision engine, which the app shares and is tested against. |
+| `supabase/` | The database setup for accounts, sync, friends and shared profiles, kept here as SQL. |
+| `sw.js`, `manifest.webmanifest` | Offline support and installing the site like an app. |
+| `docs/` | The changelog of every website version. |
+| `tools/`, `tests/` | Small scripts (the 404 page, prices) and the tests. |
 
-Prices and VP totals are planning tools based on available catalog information and your personal overrides—not a live connection to your in-game wallet or store.
+Run it locally with any static server:
 
-## Built around your collection
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000/
+```
 
-**Personal, flexible organization.** Searchable catalogs, category-specific views, edition filters, ordering controls, and multiple saved presets help VALOWISH adapt to the way you collect.
+**Versions:** `release.json` holds the website version. The app's version ends with the website version it matches (app `11.1.0.68` goes with website v68).
 
-**Designed for desktop and mobile.** A responsive interface keeps browsing, planning, and managing cosmetics practical across different screen sizes.
+## Accounts and data
 
-**Automatic cloud saving.** VALOWISH saves data locally (open tabs stay in sync with each other, and large unexpected removals are never synced without asking) and, when you're signed into a VALOWISH account, synchronizes supported data through Supabase. Sign in with the **same account** on your devices to access your saved collection. Pending or offline changes can sync when connectivity returns; account and connection status still matter.
-
-**Data in your hands.** Use the available backup and recovery tools in Settings for additional protection. Exporting a backup is recommended before major changes or device migrations.
-
-## Get started
-
-<div align="center">
-  <h3><a href="https://alexgodly.github.io/VALOWISH/">Open VALOWISH →</a></h3>
-  <p>No installation required. Open the website in a modern browser, or install it from Settings to use it like an app (works offline).</p>
-</div>
-
-You can begin exploring the catalog immediately. Add items to your Wishlist, organize owned cosmetics in Locker, or create your first loadout and buying plan. For cross-device synchronization, sign in and allow your changes to finish saving before switching devices.
-
-## The project
-
-VALOWISH is a web application developed by **Alex Godly**. It is hosted on GitHub Pages, uses a lightweight HTML/CSS/JavaScript web runtime, retrieves available VALORANT catalog metadata from public sources, and supports optional Supabase-backed account synchronization.
-
-The project continues to evolve with new collection features, planning tools, interface refinements, and compatibility improvements.
-
-Explore the [release history](https://github.com/AlexGodly/VALOWISH/releases) for detailed updates and the [issue tracker](https://github.com/AlexGodly/VALOWISH/issues) to report bugs or suggest improvements.
+- A VALOWISH account is optional. It syncs your lists, settings and recent store days between your devices through Supabase.
+- Your stats and chats stay on your own devices.
+- Riot sign-in only happens in the apps, on your device.
 
 ---
 
 <div align="center">
   <sub>
-    <strong>Created by Alex Godly.</strong><br />
-    VALOWISH is an independent, unofficial fan project. It is not endorsed by, affiliated with, or sponsored by Riot Games.<br />
-    VALORANT and related game assets and trademarks belong to Riot Games and their respective owners.
+    <strong>Made by Alex Godly.</strong><br />
+    VALOWISH is an independent fan project. It isn't endorsed by, affiliated with or sponsored by Riot Games.<br />
+    VALORANT and its assets and trademarks belong to Riot Games. Game data from valorant-api.com.
   </sub>
 </div>
