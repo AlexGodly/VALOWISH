@@ -28,8 +28,25 @@
     ['ios', /-iOS-unsigned\.ipa$/, 'IPA', 'Sideload it yourself', true],
   ];
 
+  // v68: the newest app release by version number (GitHub's "latest" goes by date and
+  // can lag), never cached, so downloads and the add-on always match the newest app.
+  const verOf = rel => String(rel.tag_name || '').replace(/^valowish-app-v/, '').split('.').map(n => parseInt(n, 10) || 0);
+  const newer = (a, b) => {
+    const x = verOf(a), y = verOf(b);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) {
+      if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    }
+    return false;
+  };
   async function release() {
-    const r = await fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    const opts = { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } };
+    try {
+      const r = await fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=15', opts);
+      if (!r.ok) throw new Error('GitHub answered ' + r.status);
+      const list = (await r.json()).filter(x => !x.draft && !x.prerelease && (x.assets || []).length);
+      if (list.length) return list.reduce((best, x) => (newer(x, best) ? x : best));
+    } catch (e) { /* fall back to GitHub's latest */ }
+    const r = await fetch('https://api.github.com/repos/' + REPO + '/releases/latest', opts);
     if (!r.ok) throw new Error('GitHub answered ' + r.status);
     return r.json();
   }
