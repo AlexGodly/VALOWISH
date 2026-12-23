@@ -44,7 +44,13 @@
       const r = await fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=15', opts);
       if (!r.ok) throw new Error('GitHub answered ' + r.status);
       const list = (await r.json()).filter(x => !x.draft && !x.prerelease && (x.assets || []).length);
-      if (list.length) return list.reduce((best, x) => (newer(x, best) ? x : best));
+      if (list.length) {
+        // v69: newest first; a platform missing from the newest release (a build that
+        // couldn't run that day) falls back to its newest earlier build.
+        list.sort((a, b) => (newer(a, b) ? -1 : newer(b, a) ? 1 : 0));
+        list[0]._older = list.slice(1);
+        return list[0];
+      }
     } catch (e) { /* fall back to GitHub's latest */ }
     const r = await fetch('https://api.github.com/repos/' + REPO + '/releases/latest', opts);
     if (!r.ok) throw new Error('GitHub answered ' + r.status);
@@ -63,14 +69,20 @@
       box.textContent = '';
       for (const [k, re, label, what, primary] of kinds) {
         if (k !== p) continue;
-        const a = assets.find(x => re.test(x.name));
+        let a = assets.find(x => re.test(x.name)), from = '';
+        if (!a) {
+          for (const o of rel._older || []) {
+            a = (o.assets || []).find(x => re.test(x.name));
+            if (a) { from = String(o.tag_name || '').replace(/^valowish-app-v/, ''); break; }
+          }
+        }
         if (!a) continue;
         const el = document.createElement('a');
         el.className = 'file' + (primary ? ' main' : '');
         el.href = a.browser_download_url;
         el.innerHTML = '<b></b><small></small>';
         el.querySelector('b').textContent = label;
-        el.querySelector('small').textContent = what + ', ' + mb(a.size);
+        el.querySelector('small').textContent = (from ? 'Version ' + from + ', ' : '') + what + ', ' + mb(a.size);
         box.appendChild(el);
         if (primary && p === os) main = a;
       }
