@@ -5,7 +5,7 @@
 (function () {
   const REPO = 'AlexGodly/VALOWISH-APP';
   const $ = s => document.querySelector(s);
-  const mb = n => (n / 1048576).toFixed(n > 104857600 ? 0 : 1) + ' MB';
+  const mb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(n > 104857600 ? 0 : 1) + ' MB';
 
   // Which platform is this visitor on?
   const ua = navigator.userAgent;
@@ -64,7 +64,9 @@
     const addon = assets.find(x => /-Overwolf-addon\.zip$/.test(x.name));
     if (addon) {
       $('#addonDownload').href = addon.browser_download_url;
+      $('#addonDownload').textContent = 'Download add-on ' + tag;
       $('#addonFile').textContent = addon.name + ', ' + mb(addon.size);
+      $('#addonVersion').textContent = 'Matches VALOWISH ' + tag;
     } else {
       $('#addonFile').textContent = 'The add-on comes with releases from 10.0 on.';
     }

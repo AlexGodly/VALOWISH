@@ -100,19 +100,54 @@
   </section>
 
   <section class="addon" id="overwolf" aria-labelledby="addon-title">
-    <div class="addon-copy">
-      <h2 id="addon-title">Live board add-on</h2>
-      <p>Optional, for Windows. During a match VALORANT keeps kills, credits and guns inside the game. Overwolf reads them with Riot's approval, and this add-on passes them to VALOWISH's Live board on your PC and on your phone. Without it, the board still shows every player, and the full scoreboard is there the moment the match ends.</p>
-      <a class="btn" id="addonDownload" href="https://github.com/AlexGodly/VALOWISH-APP/releases/latest">Download the add-on</a>
-      <p class="addon-file" id="addonFile"></p>
+    <div class="addon-head">
+      <div>
+        <h2 id="addon-title">Live board add-on</h2>
+        <p class="addon-lede">Optional, Windows only. While you play, VALORANT keeps kills, credits and guns inside the game. Overwolf can read them, with Riot's approval, and this add-on passes them to VALOWISH's live board on your PC and your phone, as the round happens.</p>
+      </div>
+      <figure class="addon-demo" aria-label="What the live board shows with the add-on">
+        <table>
+          <thead><tr><th scope="col">Player</th><th scope="col">K / D / A</th><th scope="col">Credits</th><th scope="col">Gun</th><th scope="col">Ult</th></tr></thead>
+          <tbody>
+            <tr class="me"><td>You</td><td>14 / 6 / 3</td><td>4,150</td><td>Vandal</td><td class="ready">Ready</td></tr>
+            <tr><td>Teammate</td><td>11 / 8 / 5</td><td>2,900</td><td>Phantom</td><td>5/7</td></tr>
+            <tr class="foe"><td>Enemy</td><td>9 / 10 / 2</td><td>1,200</td><td>Spectre</td><td>3/8</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Updated live during the match. Without the add-on, the board shows every player, and the full scoreboard arrives when the match ends.</figcaption>
+      </figure>
     </div>
-    <ol class="steps">
-      <li><b>Install Overwolf</b><span>Get it free from <a href="https://www.overwolf.com/">overwolf.com</a> on your Windows PC.</span></li>
-      <li><b>Unzip the add-on</b><span>Download the add-on and unzip it into a folder you'll keep, for example Documents\VALOWISH Live.</span></li>
-      <li><b>Turn on developer options</b><span>The add-on isn't on the Overwolf store yet, so Overwolf loads it as a developer add-on. Request developer access once at <a href="https://dev.overwolf.com/">dev.overwolf.com</a> with the account you use in Overwolf.</span></li>
-      <li><b>Load it</b><span>In Overwolf, open Settings, then About, then Development options, choose Load unpacked extension and pick the unzipped folder.</span></li>
-      <li><b>Play</b><span>Start VALORANT: the add-on starts with it. With VALOWISH open on the same PC it connects by itself. For your phone, paste your live code from VALOWISH (Settings, Live board add-on) into the add-on's window.</span></li>
-    </ol>
+
+    <div class="addon-body">
+      <aside class="addon-get">
+        <h3>Download</h3>
+        <p class="addon-ver" id="addonVersion">For the latest VALOWISH</p>
+        <a class="btn" id="addonDownload" href="https://github.com/AlexGodly/VALOWISH-APP/releases/latest">Download the add-on</a>
+        <p class="addon-file" id="addonFile"></p>
+        <dl class="addon-needs">
+          <div><dt>Needs</dt><dd>Windows 10 or 11, Overwolf (free) and VALORANT</dd></div>
+          <div><dt>For your phone</dt><dd>A VALOWISH account and your live code</dd></div>
+          <div><dt>In VALOWISH</dt><dd>Settings › Live board &amp; add-on › turn on <em>Use the Overwolf add-on</em></dd></div>
+        </dl>
+        <p class="addon-note">Each VALOWISH release comes with its own add-on, so this link always gets the one that matches the newest version. After an update, download it again and load the new folder.</p>
+      </aside>
+
+      <ol class="steps">
+        <li><b>Install Overwolf</b><span>Download it free from <a href="https://www.overwolf.com/">overwolf.com</a> and sign in with an Overwolf account.</span></li>
+        <li><b>Unzip the add-on</b><span>Unzip the download into a folder you'll keep, for example <code>Documents\VALOWISH Live</code>. Don't delete the folder later: Overwolf loads the add-on from it.</span></li>
+        <li><b>Get developer access</b><span>The add-on isn't on the Overwolf store, so Overwolf loads it as your own add-on. Ask once for developer access at <a href="https://dev.overwolf.com/">dev.overwolf.com</a>, using the same account you signed in with.</span></li>
+        <li><b>Load the folder</b><span>In Overwolf open <span class="path">Settings › About › Development options</span>, choose <em>Load unpacked extension</em> and pick the folder from step 2. VALOWISH Live appears in your Overwolf apps.</span></li>
+        <li><b>Turn it on in VALOWISH</b><span>In VALOWISH open <span class="path">Settings › Live board &amp; add-on</span> and turn on <em>Use the Overwolf add-on</em> and <em>Board in a match</em>.</span></li>
+        <li><b>Play</b><span>Start VALORANT and the add-on starts with it. With VALOWISH open on the same PC it connects by itself. For your phone, copy your live code from that same settings page into the add-on's window once.</span></li>
+      </ol>
+    </div>
+
+    <div class="addon-faq">
+      <details><summary>Is it allowed?</summary><p>Yes. The add-on only reads what Overwolf's game events give it, which Riot approves for VALORANT. It doesn't touch the game's files or memory.</p></details>
+      <details><summary>Do I need it?</summary><p>No. VALOWISH works fully without it: live players, ranks, parties and loadouts, then the full scoreboard after the match. The add-on adds the numbers while the match is going.</p></details>
+      <details><summary>Mac or phone only?</summary><p>Overwolf runs on Windows, so the add-on needs a Windows PC where you play. Your phone, Mac or the web app can then follow the board with your live code.</p></details>
+      <details><summary>It doesn't connect</summary><p>Check that <em>Use the Overwolf add-on</em> is on in VALOWISH, that both are on the same PC (or that the live code is in the add-on for your phone), and that you loaded the add-on that matches your VALOWISH version.</p></details>
+    </div>
   </section>
 
   <section class="web" id="web" aria-labelledby="web-title">

@@ -86,16 +86,43 @@ h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line
 .all-files { margin: 20px 0 0; font-size: 15px; }
 .all-files a { color: var(--muted); }
 
-/* Overwolf add-on: the steps are a real sequence, so they're numbered. */
-.addon { width: var(--wrap); margin: 0 auto; padding: 104px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
+/* Overwolf add-on (v67): a sample of the live board, the download, the steps (a real
+   sequence, so numbered), then questions. */
+.addon { width: var(--wrap); margin: 0 auto; padding: 104px 0; border-top: 1px solid var(--line); }
 .addon h2 { font-size: clamp(40px, 5vw, 64px); }
-.addon-copy p { margin: 20px 0 24px; color: #c9c5bd; max-width: 52ch; }
-.addon-copy .addon-file { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.addon-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: end; }
+.addon-lede { margin: 20px 0 0; color: #c9c5bd; max-width: 52ch; }
+.addon-demo { margin: 0; background: var(--panel); padding: 18px 20px 16px; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.addon-demo table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.addon-demo th { text-align: left; font: 600 12px/1 'DM Sans', sans-serif; color: var(--muted); padding: 0 8px 10px 0; }
+.addon-demo td { white-space: nowrap; padding: 9px 8px 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.addon-demo td:first-child { font: 800 18px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; padding-left: 10px; border-left: 3px solid var(--mint); }
+.addon-demo tr.foe td:first-child { border-left-color: var(--red); }
+.addon-demo tr.me td { background: rgba(46, 230, 166, .07); }
+.addon-demo .ready { color: #f4c04e; font-weight: 700; }
+.addon-demo figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.addon-body { display: grid; grid-template-columns: minmax(280px, .8fr) 1.2fr; gap: 40px; margin-top: 56px; align-items: start; }
+.addon-get { position: sticky; top: 88px; padding: 26px; border: 1px solid var(--line); }
+.addon-get h3 { font-size: 30px; }
+.addon-ver { margin: 6px 0 18px; color: var(--mint); font-size: 14px; }
+.addon-get .addon-file { margin: 10px 0 0; font-size: 13px; color: var(--muted); word-break: break-all; }
+.addon-needs { margin: 22px 0 0; display: grid; gap: 12px; }
+.addon-needs div { display: grid; gap: 2px; }
+.addon-needs dt { font-size: 13px; color: var(--muted); }
+.addon-needs dd { margin: 0; font-size: 15px; }
+.addon-note { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 2px; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; column-gap: 16px; padding: 18px 20px; background: var(--panel); }
 .steps li::before { content: counter(step); grid-row: span 2; font: 900 40px/1 'Barlow Condensed', sans-serif; color: var(--red); }
 .steps b { font: 800 22px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; }
 .steps span { color: #c9c5bd; font-size: 15px; }
+.steps code, .steps .path { font: 500 13.5px/1.4 ui-monospace, Consolas, monospace; color: var(--paper); background: rgba(236, 232, 225, .07); padding: 1px 6px; white-space: nowrap; }
+.steps em, .addon-needs em, .addon-faq em { font-style: normal; color: var(--paper); font-weight: 700; }
+.addon-faq { margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.addon-faq details { background: var(--panel); padding: 16px 20px; }
+.addon-faq summary { cursor: pointer; font: 800 20px/1.2 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.addon-faq summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.addon-faq p { margin: 10px 0 0; color: #c9c5bd; font-size: 15px; }
 
 /* Web app band */
 .web { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; border-top: 1px solid var(--line); }
@@ -114,7 +141,13 @@ h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line
   .areas { grid-template-columns: 1fr; }
   .platform { grid-template-columns: 1fr; gap: 10px; }
   .files { justify-content: flex-start; }
-  .web, .addon { grid-template-columns: 1fr; }
+  .web, .addon-head, .addon-body, .addon-faq { grid-template-columns: 1fr; }
+  .addon-get { position: static; }
+  .addon-demo { padding: 14px 12px; }
+  .addon-demo th:nth-child(4), .addon-demo td:nth-child(4) { display: none; }
+  .addon-demo td { font-size: 14px; }
+  .addon-demo td:first-child { font-size: 16px; padding-left: 8px; }
+  .steps code, .steps .path { white-space: normal; }
   .web-actions { align-items: stretch; }
 }
 @media (max-width: 560px) {
