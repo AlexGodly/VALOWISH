@@ -61,6 +61,7 @@ h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line
 .features > h2, .download h2, .web h2 { font-size: clamp(40px, 5vw, 64px); }
 .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; margin-top: 48px; }
 .area { padding: 32px 0; border-top: 1px solid var(--line); }
+.area:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .area h3 { font-size: 30px; color: var(--red); margin-bottom: 18px; }
 .area dl { margin: 0; display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 14px 24px; }
 .area dt { font-weight: 700; }
