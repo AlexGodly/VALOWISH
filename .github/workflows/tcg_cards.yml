@@ -1,0 +1,32 @@
+name: Update card game lists
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  push:
+    branches: [main]
+    paths: [tools/tcg_cards.py, .github/workflows/tcg_cards.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: valowish-tcg
+  cancel-in-progress: false
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/tcg_cards.py
+      - name: Save when changed
+        run: |
+          git add -A data/tcg
+          git diff --cached --quiet && { echo "No card list changes"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update card game lists"
+          git pull --rebase -q
+          git push
