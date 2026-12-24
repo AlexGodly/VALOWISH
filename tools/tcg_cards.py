@@ -69,6 +69,10 @@ def tier(rarity: str) -> int:
     r = rarity.lower().strip()
     if not r:
         return 2
+    if r in ('code card', 'don!!'):
+        return 1
+    if 'ultimate' in r:
+        return 5
     if re.search(r'secret|hyper|manga|gold|showcase|special illustration|starlight|ghost|prismatic|quarter century|enchanted|iconic|overnumbered|serialized|god|\bsec\b|\bscr\b|\bsp\b|alternate art|alt art|treasure|\bsir\b|\bhr\b|\bur\b|epic', r):
         return 6 if re.search(r'secret|hyper|manga|gold|serialized|starlight|ghost|quarter century|enchanted|\bscr\b|\bsec\b', r) else 5
     if re.search(r'ultra|illustration|full art|legend|mythic|champion|\bsr\b|super rare|double rare|\bex\b|\bv\b|vmax|vstar|\brr\b|\brrr\b|leader|\bl\b', r):
@@ -102,8 +106,8 @@ def tcgplayer_game(gid, name, cats, color):
                 rarity, number = ext(p, 'Rarity'), ext(p, 'Number')
                 if not rarity and not number:
                     continue  # sealed product
-                if not p.get('imageUrl'):
-                    continue
+                if not p.get('imageUrl') or rarity.lower() == 'code card':
+                    continue  # no picture, or a code for the online game
                 kept.append((p, rarity, number))
             if not kept:
                 continue
@@ -112,16 +116,20 @@ def tcgplayer_game(gid, name, cats, color):
             for p, rarity, number in kept:
                 if rarity not in rar:
                     rar[rarity] = len(rar)
-                row = [p['productId'], p.get('name') or p.get('cleanName') or 'Card', si, rar[rarity], number]
-                if gid == 'mtg':
-                    # Magic has tens of thousands of reprints: keep each card once, newest print.
-                    key = (p.get('cleanName') or p.get('name') or '').lower()
+                name = p.get('name') or p.get('cleanName') or 'Card'
+                if number and name.endswith(' - ' + number):
+                    name = name[:-len(' - ' + number)]
+                row = [p['productId'], name, si, rar[rarity], number]
+                if gid in ('mtg', 'yugioh'):
+                    # Magic and Yu-Gi-Oh! reprint the same card dozens of times: keep each
+                    # card once (its newest print) so the app stays light on phones.
+                    key = re.sub(r'\s*\(.*?\)|\s*\[.*?\]', '', name).strip().lower()
                     prev = by_name.get(key)
                     if prev is None or sets[prev[2]][3] < sets[si][3]:
                         by_name[key] = row
                 else:
                     cards.append(row)
-    if gid == 'mtg':
+    if gid in ('mtg', 'yugioh'):
         cards = list(by_name.values())
     rarities = [[k, tier(k)] for k in sorted(rar, key=rar.get)]
     return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': TCGPLAYER_IMG, 'thumb': TCGPLAYER_THUMB,
