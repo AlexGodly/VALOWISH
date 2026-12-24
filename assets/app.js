@@ -1829,7 +1829,7 @@ function backupBeforeChange(label,value=db){try{const key='valowish_recovery_v19
 function restoreCloudSnapshot(remote,stamp){if(!payloadSame(db,remote)){backupBeforeChange('before-cloud-restore');db=normalized(remote);save(false)}saveBaseline(cloudUser.id,remote,stamp);cloudStatus='synced';cloudConflict=null;cloudError='';cloudMessage='Cloud data restored on this device';render()}
 function mergeMembership(base,left,right){const original=new Set(base||[]),a=new Set(left||[]),b=new Set(right||[]),ordered=[...(left||[]),...(right||[])];return [...new Set(ordered)].filter(id=>original.has(id)?a.has(id)&&b.has(id):a.has(id)||b.has(id))}
 const MERGE_MEMBERSHIP=new Set(['wishlist','owned','favorites']);
-const MERGE_BY_ID=new Set(['history','loadouts','customLists','skinCups','goals','buyingPlans','purchases','bundleReserve','strategy.presets']);
+const MERGE_BY_ID=new Set(['history','loadouts','customLists','skinCups','storeDraws','goals','buyingPlans','purchases','bundleReserve','strategy.presets']);
 function mergeOrdered(base,left,right,prefer){
  const first=prefer==='local'?left:right,second=prefer==='local'?right:left,original=new Set(base||[]),a=new Set(left),b=new Set(right);
  return [...new Set([...first,...second])].filter(id=>!original.has(id)||(a.has(id)&&b.has(id)));
