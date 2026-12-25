@@ -9,6 +9,8 @@ them in the website repo, served by GitHub Pages:
   data/hd/buddies/<uuid>.webp      512 x 512 (4x), transparency kept
   data/hd/flex/<uuid>.webp         512 x 512 (4x), transparency kept
   data/hd/playercards/<uuid>.webp  536 x 1280 (2x)
+  data/hd/playercards-wide/<uuid>.webp   904 x 256 (2x, the profile banner)
+  data/hd/playercards-small/<uuid>.webp  512 x 512 (4x, the square picture)
 
 Only new items are processed, so later runs take seconds. Run with
 SHARD=i TOTAL=n to split the work between jobs.
@@ -141,6 +143,10 @@ def items():
     for x in json.loads(get(API + 'playercards'))['data']:
         if x.get('largeArt'):
             out.append(('playercards', x['uuid'], x['largeArt']))
+        if x.get('wideArt'):
+            out.append(('playercards-wide', x['uuid'], x['wideArt']))
+        if x.get('smallArt'):
+            out.append(('playercards-small', x['uuid'], x['smallArt']))
     return out
 
 
@@ -160,7 +166,7 @@ def main():
         try:
             src = Image.open(io.BytesIO(get(url)))
             big = upscale4(net, src)
-            if kind == 'playercards':
+            if kind in ('playercards', 'playercards-wide'):
                 big = big.resize((src.width * 2, src.height * 2), Image.LANCZOS)
             os.makedirs(os.path.join(OUT, kind), exist_ok=True)
             big.save(os.path.join(OUT, kind, uuid + '.webp'), 'WEBP', quality=88, method=6, exact=False)
