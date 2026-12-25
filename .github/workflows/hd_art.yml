@@ -1,0 +1,60 @@
+name: HD VALORANT art
+on:
+  schedule:
+    - cron: '17 4 * * 2'
+  push:
+    branches: [main]
+    paths: [tools/hd_art.py, .github/workflows/hd_art.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: valowish-hd-art
+  cancel-in-progress: false
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install --quiet numpy pillow torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - name: Upscale new pictures
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: 6
+          BUDGET_MIN: 300
+        run: python tools/hd_art.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-${{ matrix.shard }}
+          path: data/hd
+          if-no-files-found: ignore
+          retention-days: 1
+  save:
+    needs: upscale
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/hd
+          pattern: hd-*
+      - name: Save new pictures
+        run: |
+          mkdir -p data/hd
+          for d in /tmp/hd/hd-*; do [ -d "$d" ] && cp -rn "$d"/. data/hd/; done
+          git add -A data/hd
+          git diff --cached --quiet && { echo "No new pictures"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "HD VALORANT art"
+          git pull --rebase -q
+          git push
