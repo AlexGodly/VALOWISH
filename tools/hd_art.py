@@ -97,6 +97,26 @@ def load_model(path):
 
 
 @torch.inference_mode()
+def tiled(net, x, tile=128, pad=12):
+    """Runs the model tile by tile (with overlap) so big pictures fit in memory."""
+    _, _, h, w = x.shape
+    out = torch.zeros((1, 3, h * 4, w * 4))
+    for top in range(0, h, tile):
+        for left in range(0, w, tile):
+            b, r = min(top + tile, h), min(left + tile, w)
+            t0, l0, b0, r0 = max(top - pad, 0), max(left - pad, 0), min(b + pad, h), min(r + pad, w)
+            part = x[:, :, t0:b0, l0:r0]
+            # Small edge tiles get reflected padding so the model sees context.
+            ph, pw = max(0, 16 - part.shape[2]), max(0, 16 - part.shape[3])
+            if ph or pw:
+                part = F.pad(part, (0, pw, 0, ph), mode='replicate')
+            y = net(part)
+            y = y[:, :, (top - t0) * 4:(top - t0 + b - top) * 4, (left - l0) * 4:(left - l0 + r - left) * 4]
+            out[:, :, top * 4:b * 4, left * 4:r * 4] = y
+    return out.clamp(0, 1)
+
+
+@torch.inference_mode()
 def upscale4(net, img):
     """4x: the colours through the model, transparency with a Lanczos resize."""
     rgba = img.convert('RGBA')
@@ -115,9 +135,7 @@ def upscale4(net, img):
         fill = acc[..., :3] / np.maximum(acc[..., 3:4], 1e-4)
         rgb = np.where(al > 0, rgb, fill)
     x = torch.from_numpy(np.ascontiguousarray(rgb, dtype=np.float32)).permute(2, 0, 1)[None]
-    pad = 8
-    x = F.pad(x, (pad, pad, pad, pad), mode='reflect')
-    y = net(x)[:, :, pad * 4:-pad * 4, pad * 4:-pad * 4].clamp(0, 1)
+    y = tiled(net, x)
     out = Image.fromarray((y[0].permute(1, 2, 0).numpy() * 255.0).round().astype(np.uint8), 'RGB')
     big_a = a.resize(out.size, Image.LANCZOS)
     out.putalpha(big_a)

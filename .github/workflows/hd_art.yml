@@ -33,6 +33,7 @@ jobs:
           BUDGET_MIN: 300
         run: python tools/hd_art.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: hd-${{ matrix.shard }}
           path: data/hd
@@ -40,6 +41,7 @@ jobs:
           retention-days: 1
   save:
     needs: upscale
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
