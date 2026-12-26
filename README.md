@@ -33,7 +33,7 @@ This repository is the VALOWISH website at **[alexgodly.github.io/VALOWISH](http
 | [`/`](https://alexgodly.github.io/VALOWISH/) | The home page: features, the newest bundles from the game, downloads for your platform (straight from the latest app release), the live board add-on and how to install it. |
 | [`/app/`](https://alexgodly.github.io/VALOWISH/app/) | The web app: the same VALOWISH as on phones and computers, in the browser. Sign in with your VALOWISH account to see your lists. Riot sign-in needs the app, because browsers can't reach Riot. |
 | [`/legacy/`](https://alexgodly.github.io/VALOWISH/legacy/) | The classic VALOWISH website: the catalog, wishlist, locker, priority lists, loadouts and buying plans. |
-| [`/#overwolf`](https://alexgodly.github.io/VALOWISH/#overwolf) | The optional Overwolf add-on for live kills, credits and guns, with the download that matches the newest app and the steps. |
+| `/#overwolf` | The Overwolf add-on section, hidden for now. |
 
 Shared profile links (`gamer/<username>`) open anyone's public VALOWISH page.
 
