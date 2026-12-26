@@ -51,17 +51,23 @@ TCGPLAYER_IMG = 'https://tcgplayer-cdn.tcgplayer.com/product/{id}_in_1000x1000.j
 TCGPLAYER_THUMB = 'https://tcgplayer-cdn.tcgplayer.com/product/{id}_400w.jpg'
 
 
-def get(url, tries=4):
+def get(url, tries=4, headers=None):
+    last = ''
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            h = dict(UA, Accept='application/json, */*', **(headers or {}))
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
                 return json.loads(r.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return None
+            last = f'HTTP {e.code}'
+            if e.code in (401, 403, 404):
+                break
             time.sleep(2 + i * 3)
-        except Exception:
+        except Exception as e:
+            last = str(e)[:120]
             time.sleep(2 + i * 3)
+    if 'tcgcsv' not in url:
+        print(f'  fetch failed: {url[:100]} ({last})')
     return None
 
 
@@ -466,6 +472,8 @@ def altered_game(gid, name, color):
     while page <= 60:
         d = get(f'https://api.altered.gg/cards?itemsPerPage=500&page={page}&locale=en-us') or {}
         items = d.get('hydra:member') or d.get('member') or []
+        if page == 1:
+            print('  altered:', list(d.keys())[:8])
         if not items:
             break
         for c in items:
@@ -498,7 +506,9 @@ def sts_game(gid, name, color, sequel=False):
     pages = ['Module:Cards/data'] if not sequel else [f'Module:Cards/StS2 data/{c}' for c in ('Ironclad', 'Silent', 'Regent', 'Necrobinder', 'Defect', 'Colorless')]
     rows = []
     for pg in pages:
-        for cname, f in lua_cards(wiki_lua(api, pg)):
+        txt = wiki_lua(api, pg)
+        print(f'  sts {pg}: {len(txt)} chars, {len(lua_cards(txt))} entries', repr(txt[:160]))
+        for cname, f in lua_cards(txt):
             if cname == 'nodata_fallback':
                 continue
             img = f.get('Image') or ''
@@ -523,6 +533,7 @@ CUSTOM.update({
 
 def l5r_game(gid, name, color):
     d = get('https://api.fiveringsdb.com/cards') or {}
+    print('  l5r:', type(d).__name__, list(d.keys())[:6] if isinstance(d, dict) else len(d))
     rows = []
     for c in d.get('records') or (d if isinstance(d, list) else []):
         pcs = c.get('pack_cards') or []
