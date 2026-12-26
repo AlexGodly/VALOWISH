@@ -153,7 +153,7 @@ begin
       'joined', u.created_at,
       'lastSeen', u.last_sign_in_at,
       'name', v.data->>'name',
-      'riot', coalesce((select jsonb_agg(coalesce(p.value->'identity'->>'riotId', p.value->>'name', p.key)) from jsonb_each(case when jsonb_typeof(v.data->'riotProfiles') = 'object' then v.data->'riotProfiles' else '{}'::jsonb end) p), '[]'::jsonb),
+      'riot', coalesce((select jsonb_agg(coalesce(p.value->>'riotId', p.key)) from jsonb_each(case when jsonb_typeof(v.data->'riotProfiles') = 'object' then v.data->'riotProfiles' else '{}'::jsonb end) p), '[]'::jsonb),
       'badges', public.vw_badges(u.id),
       'admin', public.vw_is_admin(u.id)
     ) x
