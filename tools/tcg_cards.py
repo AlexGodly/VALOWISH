@@ -19,6 +19,7 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -410,6 +411,113 @@ CUSTOM.update({
     'The Lord of the Rings: The Card Game': lambda gid, n, c: cdb_game(gid, n, c, 'https://ringsdb.com', rings_tier),
     'Android: Netrunner': netrunner_game,
     'Vampire: The Eternal Struggle': vtes_game,
+})
+
+
+def simple_game(gid, name, color, rows, tier_map):
+    """rows: (id, name, set, rarity, image). Builds the compact file."""
+    sets, set_i, cards, rar = [], {}, [], {}
+    for cid, cname, sname, rname, img in rows:
+        if not img:
+            continue
+        sname = sname or 'Base'
+        if sname not in set_i:
+            set_i[sname] = len(sets)
+            sets.append([sname, sname, sname, ''])
+        rname = rname or 'Card'
+        if rname not in rar:
+            rar[rname] = len(rar)
+        cards.append([str(cid), cname or 'Card', set_i[sname], rar[rname], str(cid), img])
+    rarities = [[k, tier_map(k)] for k in sorted(rar, key=rar.get)]
+    return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': '', 'thumb': '', 'sets': sets, 'rarities': rarities, 'cards': cards}
+
+
+def swccg_game(gid, name, color):
+    rows = []
+    for side in ('Light', 'Dark'):
+        d = get(f'https://raw.githubusercontent.com/swccgpc/swccg-card-json/main/{side}.json') or {}
+        for c in d.get('cards') or []:
+            f = c.get('front') or {}
+            if c.get('legacy') is True and not f.get('imageUrl'):
+                continue
+            rows.append((c.get('id'), (f.get('title') or '').lstrip('•<>').strip(), f"Set {c.get('set', '')} ({side})", (c.get('rarity') or '').strip(), f.get('imageUrl') or ''))
+    def t(r):
+        r = r.upper()
+        return 6 if r.startswith('UR') else 5 if r.startswith('R1') else 4 if r.startswith('R') else 3 if r.startswith('U1') else 2 if r.startswith('U') else 4 if r in ('V', 'PM', 'P') else 1
+    return simple_game(gid, name, color, rows, t)
+
+
+def snap_game(gid, name, color):
+    d = get('https://marvelsnapzone.com/getinfo/?searchtype=cards&searchcardstype=true') or {}
+    cards = ((d.get('success') or {}).get('cards')) or d.get('cards') or []
+    rows = []
+    for c in cards:
+        if (c.get('status') or 'released') not in ('released', ''):
+            continue
+        rows.append((c.get('cid') or c.get('name'), c.get('name'), c.get('source') or 'Collection', c.get('source') or 'Collection', c.get('art') or ''))
+    def t(r):
+        r = r.lower()
+        return 6 if 'series 5' in r else 5 if 'series 4' in r else 4 if 'series 3' in r else 3 if 'pool 2' in r or 'pool 3' in r else 2 if 'pool' in r else 1
+    return simple_game(gid, name, color, rows, t)
+
+
+def altered_game(gid, name, color):
+    rows, page = [], 1
+    while page <= 60:
+        d = get(f'https://api.altered.gg/cards?itemsPerPage=500&page={page}&locale=en-us') or {}
+        items = d.get('hydra:member') or d.get('member') or []
+        if not items:
+            break
+        for c in items:
+            rows.append((c.get('reference'), c.get('name'), (c.get('cardSet') or {}).get('name'), (c.get('rarity') or {}).get('name'), c.get('imagePath') or ''))
+        page += 1
+    def t(r):
+        r = r.lower()
+        return 6 if 'unique' in r else 4 if 'rare' in r else 1
+    return simple_game(gid, name, color, rows, t)
+
+
+def wiki_lua(api, page):
+    d = get(f'{api}?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles={urllib.parse.quote(page)}') or {}
+    try:
+        return d['query']['pages'][0]['revisions'][0]['slots']['main']['content']
+    except Exception:
+        return ''
+
+
+def lua_cards(text):
+    out = []
+    for m in re.finditer(r'\["([^"]+)"\]\s*=\s*\{(.*?)\n\s*\},?', text, re.S):
+        fields = dict(re.findall(r'(\w+)\s*=\s*"([^"]*)"', m.group(2)))
+        out.append((m.group(1), fields))
+    return out
+
+
+def sts_game(gid, name, color, sequel=False):
+    api = 'https://slaythespire.wiki.gg/api.php'
+    pages = ['Module:Cards/data'] if not sequel else [f'Module:Cards/StS2 data/{c}' for c in ('Ironclad', 'Silent', 'Regent', 'Necrobinder', 'Defect', 'Colorless')]
+    rows = []
+    for pg in pages:
+        for cname, f in lua_cards(wiki_lua(api, pg)):
+            if cname == 'nodata_fallback':
+                continue
+            img = f.get('Image') or ''
+            if not img:
+                continue
+            rows.append((cname, cname, f.get('Character') or f.get('Color') or pg.split('/')[-1], f.get('Rarity') or 'Common',
+                         'https://slaythespire.wiki.gg/wiki/Special:FilePath/' + urllib.parse.quote(img.replace(' ', '_'))))
+    def t(r):
+        r = r.lower()
+        return 6 if 'rare' in r else 3 if 'uncommon' in r else 2 if 'special' in r else 1
+    return simple_game(gid, name, color, rows, t)
+
+
+CUSTOM.update({
+    'Star Wars CCG': swccg_game,
+    'Marvel Snap': snap_game,
+    'Altered': altered_game,
+    'Slay the Spire': lambda gid, n, c: sts_game(gid, n, c),
+    'Slay the Spire 2': lambda gid, n, c: sts_game(gid, n, c, sequel=True),
 })
 
 
