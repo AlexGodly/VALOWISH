@@ -532,17 +532,19 @@ CUSTOM.update({
 
 
 def l5r_game(gid, name, color):
-    d = get('https://api.fiveringsdb.com/cards') or {}
-    print('  l5r:', type(d).__name__, list(d.keys())[:6] if isinstance(d, dict) else len(d))
+    """FiveRingsDB's open data on GitHub: one file per pack, with pictures."""
+    files = get('https://api.github.com/repos/alsciende/fiveringsdb-data/contents/json/PackCard') or []
     rows = []
-    for c in d.get('records') or (d if isinstance(d, list) else []):
-        pcs = c.get('pack_cards') or []
-        img = next((p.get('image_url') for p in pcs if p.get('image_url')), '')
-        pack = ((pcs[0].get('pack') or {}).get('id') if pcs else '') or 'core'
-        t = c.get('type') or ''
-        r = 'Stronghold' if t == 'stronghold' else 'Character' if t == 'character' else 'Holding' if t == 'holding' else 'Card'
-        rows.append((c.get('id'), c.get('name'), pack, r, img))
-    return simple_game(gid, name, color, rows, lambda r: {'Stronghold': 6, 'Character': 3, 'Holding': 2}.get(r, 1))
+    for f in files:
+        url = f.get('download_url') or ''
+        pack = (f.get('name') or '').replace('.json', '')
+        for c in get(url) or []:
+            cid = c.get('card_id') or ''
+            slug_ = re.sub(r'^\d+-', '', cid)
+            nm = re.sub(r'-s-', "'s ", slug_ + '-').strip('-').replace('-', ' ').title()
+            img = (c.get('image_url') or '').replace('http://', 'https://')
+            rows.append((cid, nm, pack.replace('-', ' ').title(), 'Card', img))
+    return simple_game(gid, name, color, rows, lambda r: 2)
 
 
 CUSTOM.update({'Legend of the Five Rings': l5r_game})
