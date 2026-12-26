@@ -93,7 +93,7 @@ def ext(p, key):
     return ''
 
 
-def tcgplayer_game(gid, name, cats, color):
+def tcgplayer_game(gid, gname, cats, color):
     sets, cards, rar = [], [], {}
     by_name = {}
     for cat in cats:
@@ -132,7 +132,7 @@ def tcgplayer_game(gid, name, cats, color):
     if gid in ('mtg', 'yugioh'):
         cards = list(by_name.values())
     rarities = [[k, tier(k)] for k in sorted(rar, key=rar.get)]
-    return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': TCGPLAYER_IMG, 'thumb': TCGPLAYER_THUMB,
+    return {'v': 1, 'id': gid, 'name': gname, 'color': color, 'img': TCGPLAYER_IMG, 'thumb': TCGPLAYER_THUMB,
             'sets': sets, 'rarities': rarities, 'cards': cards}
 
 
@@ -162,6 +162,168 @@ def lor_game(gid, name, color):
     return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': '', 'thumb': '', 'sets': sets, 'rarities': rarities, 'cards': cards}
 
 
+# 24.0: 107 more collections. Their TCGplayer category is found by name each
+# run (tcgcsv.com/tcgplayer/categories), so nothing breaks if an id changes.
+# Games TCGplayer doesn't carry use their own free data (Hearthstone, Gods
+# Unchained) or are skipped until a free source exists.
+NEW_GAMES = [
+    'Akora TCG', 'Alpha Clash', 'Altered', 'Android: Netrunner', 'Aquarian Age', 'Argent Saga',
+    'Arkham Horror: The Card Game', 'Avatar: The Last Airbender TCG', 'Azuki TCG', 'Bakugan Battle Brawlers',
+    'Bakugan TCG', 'Battle Spirits', 'Battle Spirits Japan', 'Battle Spirits Saga', 'BattleTech CCG', 'Bleach TCG',
+    'Cardfight!! Vanguard', 'Cardfight!! Vanguard Japan', 'Cataclysm Arcade', 'Chaotic', 'Chronicles of Arcane',
+    'Demon Slayer: Kimetsu no Yaiba', 'Dice Masters', 'Divine Cross', 'Divine Cross Japan', 'Doomtown', 'Dragoborne',
+    'Dragon Ball CCG', 'Dragon Ball Z TCG', 'Duel Masters', 'Duel Masters Japan', 'Echoes of Astra', 'Elestrals',
+    'Exodus TCG', 'Flesh and Blood', 'Force of Will', 'Future Card Buddyfight', 'Gate Ruler', 'Godzilla Card Game',
+    'Gods Unchained', 'Grand Archive', 'Gundam War', 'GWENT', 'Harry Potter TCG', 'Hearthstone', 'Hellbreak',
+    'hololive OFFICIAL CARD GAME', 'hololive OFFICIAL CARD GAME Japan', 'K-Pop Demon Hunters', 'Kaijudo', 'KeyForge',
+    'Kryptik TCG', 'Legend of the Five Rings', 'Lightseekers TCG', 'The Lord of the Rings TCG',
+    'The Lord of the Rings: The Card Game', 'Magi-Nation Duel', 'Marvel Champions', 'Marvel Snap',
+    'Mega Man NT Warrior TCG', 'MetaX TCG', 'MetaZoo', 'Middle-earth CCG', 'Mitos y Leyendas', 'Monster Collection',
+    'Munchkin CCG', 'My Little Pony CCG', 'My Little Pony TCG', 'Naruto Card Game', 'Naruto Kayou', 'Naruto Mythos',
+    'Neopets Battledome TCG', 'Neopets TCG', 'Neuroscape', 'Nivel Arena', 'Oshi Push', 'OverPower', 'Primal TCG',
+    'Raw Deal', 'Rift Runners', 'Sailor Moon CCG', 'Shadowfist', 'Shadowverse: Evolve', 'Slay the Spire',
+    'Slay the Spire 2', 'Sorcery: Contested Realm', 'Spellfire', 'Star Trek CCG', 'Star Wars CCG', 'Star Wars TCG',
+    'Star Wars: Destiny', 'Star Wars: Unlimited', 'Super Dragon Ball Heroes', 'The Caster Chronicles',
+    'Transformers TCG', 'Vampire: The Eternal Struggle', 'VS System', 'Warhammer Age of Sigmar: Champions',
+    'Weiss Schwarz', 'Weiss Schwarz Japan', 'WIXOSS', 'WONDRLND', 'World of Warcraft TCG', 'Yu Yu Hakusho TCG',
+    'Zatch Bell CCG', 'Zombie World Order TCG', 'tokidoki',
+]
+# Already a collection under another id: don't add twice.
+SAME_AS = {'Shadowverse: Evolve': 'shadowverse'}
+# Extra names TCGplayer may use.
+ALIASES = {
+    'Android: Netrunner': ['netrunner'],
+    'Arkham Horror: The Card Game': ['arkham horror lcg', 'arkham horror'],
+    'Cardfight!! Vanguard': ['cardfight vanguard'],
+    'Demon Slayer: Kimetsu no Yaiba': ['demon slayer'],
+    'Flesh and Blood': ['flesh and blood tcg'],
+    'Force of Will': ['force of will tcg'],
+    'Future Card Buddyfight': ['buddyfight'],
+    'Grand Archive': ['grand archive tcg'],
+    'hololive OFFICIAL CARD GAME': ['hololive official card game', 'hololive'],
+    'Legend of the Five Rings': ['l5r', 'legend of the five rings lcg', 'legend of five rings'],
+    'Star Wars: Unlimited': ['star wars unlimited'],
+    'Star Wars: Destiny': ['star wars destiny'],
+    'Star Wars CCG': ['star wars ccg decipher', 'star wars customizable card game'],
+    'Sorcery: Contested Realm': ['sorcery contested realm', 'sorcery'],
+    'Vampire: The Eternal Struggle': ['vampire the eternal struggle', 'vtes'],
+    'VS System': ['vs system 2pcg', 'vs system'],
+    'Warhammer Age of Sigmar: Champions': ['warhammer age of sigmar champions', 'age of sigmar champions'],
+    'Weiss Schwarz': ['weiss schwarz', 'weib schwarz'],
+    'The Lord of the Rings TCG': ['lord of the rings tcg', 'lord of the rings'],
+    'The Lord of the Rings: The Card Game': ['lord of the rings lcg', 'lord of the rings the card game'],
+    'World of Warcraft TCG': ['world of warcraft', 'wow tcg'],
+    'Dragon Ball Z TCG': ['dragon ball z', 'dragon ball z tcg panini'],
+    'My Little Pony CCG': ['my little pony', 'my little pony ccg'],
+    'Transformers TCG': ['transformers', 'transformers tcg'],
+    'Marvel Champions': ['marvel champions lcg'],
+    'Battle Spirits Saga': ['battle spirits saga'],
+    'Bakugan TCG': ['bakugan'],
+    'MetaZoo': ['metazoo'],
+}
+
+
+def slug(name):
+    return re.sub(r'[^a-z0-9]+', '', name.lower())[:40]
+
+
+def norm(name):
+    n = name.lower().replace('&', 'and').replace('!', '')
+    n = re.sub(r'\b(the|tcg|ccg|lcg|trading card game|card game|official|game)\b', ' ', n)
+    return re.sub(r'[^a-z0-9]+', '', n)
+
+
+def color_for(name):
+    h = 0
+    for ch in name:
+        h = (h * 31 + ord(ch)) & 0xffffffff
+    import colorsys
+    r, g, b = colorsys.hls_to_rgb((h % 360) / 360, 0.58, 0.7)
+    return '#%02x%02x%02x' % (int(r * 255), int(g * 255), int(b * 255))
+
+
+def find_categories():
+    cats = (get('https://tcgcsv.com/tcgplayer/categories') or {}).get('results') or []
+    by = {}
+    for c in cats:
+        for k in (c.get('name') or '', c.get('displayName') or ''):
+            if k:
+                by.setdefault(norm(k), c['categoryId'])
+    return by
+
+
+HS_IMG = 'https://art.hearthstonejson.com/v1/render/latest/enUS/256x/{id}.png'
+HS_TIER = {'FREE': 1, 'COMMON': 1, 'RARE': 3, 'EPIC': 4, 'LEGENDARY': 6}
+
+
+def hearthstone_game(gid, name, color):
+    data = get('https://api.hearthstonejson.com/v1/latest/enUS/cards.collectible.json') or []
+    sets, set_i, cards, rar = [], {}, [], {}
+    for c in data:
+        if c.get('type') not in ('MINION', 'SPELL', 'WEAPON', 'HERO', 'LOCATION'):
+            continue
+        s = c.get('set') or 'CORE'
+        if s not in set_i:
+            set_i[s] = len(sets)
+            sets.append([s, s.replace('_', ' ').title(), s, ''])
+        r = (c.get('rarity') or 'COMMON').title()
+        if r not in rar:
+            rar[r] = len(rar)
+        cards.append([c['id'], c.get('name') or 'Card', set_i[s], rar[r], str(c.get('dbfId') or '')])
+    rarities = [[k, HS_TIER.get(k.upper(), 2)] for k in sorted(rar, key=rar.get)]
+    return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': HS_IMG, 'thumb': HS_IMG, 'sets': sets, 'rarities': rarities, 'cards': cards}
+
+
+GU_IMG = 'https://card.godsunchained.com/?id={id}&q=4'
+GU_TIER = {'common': 1, 'rare': 3, 'epic': 4, 'legendary': 6, 'mythic': 6}
+
+
+def gods_unchained_game(gid, name, color):
+    sets, set_i, cards, rar = [], {}, [], {}
+    page = 1
+    while page < 40:
+        d = get(f'https://api.godsunchained.com/v0/proto?perPage=500&page={page}') or {}
+        rec = d.get('records') or []
+        if not rec:
+            break
+        for c in rec:
+            if not c.get('collectable', True):
+                continue
+            s = c.get('set') or 'core'
+            if s not in set_i:
+                set_i[s] = len(sets)
+                sets.append([s, s.replace('_', ' ').title(), s, ''])
+            r = (c.get('rarity') or 'common').title()
+            if r not in rar:
+                rar[r] = len(rar)
+            cards.append([c['id'], c.get('name') or 'Card', set_i[s], rar[r], str(c['id'])])
+        page += 1
+    rarities = [[k, GU_TIER.get(k.lower(), 2)] for k in sorted(rar, key=rar.get)]
+    return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': GU_IMG, 'thumb': GU_IMG, 'sets': sets, 'rarities': rarities, 'cards': cards}
+
+
+CUSTOM = {'Hearthstone': hearthstone_game, 'Gods Unchained': gods_unchained_game}
+
+
+def write_game(g, gid, name, color, now, index):
+    path = os.path.join(OUT, f'{gid}.json')
+    if g and g['cards']:
+        g['updated'] = now
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(g, f, ensure_ascii=False, separators=(',', ':'))
+        print(f"{gid}: {len(g['cards'])} cards in {len(g['sets'])} sets")
+    elif os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            g = json.load(f)
+        print(f'{gid}: kept the previous file')
+    else:
+        print(f'{gid}: no cards')
+        return False
+    index.append({'id': gid, 'name': name, 'color': color, 'cards': len(g['cards']), 'sets': len(g['sets']),
+                  'bytes': os.path.getsize(path), 'updated': g.get('updated', now)})
+    return True
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -172,23 +334,36 @@ def main():
         except Exception as e:  # keep the last good file for this game
             print(f'{gid}: failed ({e})')
             g = None
-        path = os.path.join(OUT, f'{gid}.json')
-        if g and g['cards']:
-            g['updated'] = now
-            with open(path, 'w', encoding='utf-8') as f:
-                json.dump(g, f, ensure_ascii=False, separators=(',', ':'))
-            print(f"{gid}: {len(g['cards'])} cards in {len(g['sets'])} sets")
-        elif os.path.exists(path):
-            with open(path, encoding='utf-8') as f:
-                g = json.load(f)
-            print(f'{gid}: kept the previous file')
-        else:
-            print(f'{gid}: no cards')
+        write_game(g, gid, name, color, now, index)
+    # 24.0: the new collections.
+    known = {c for _, _, cs, _ in GAMES for c in cs}
+    cats = find_categories()
+    missing = []
+    for name in NEW_GAMES:
+        if name in SAME_AS:
             continue
-        index.append({'id': gid, 'name': name, 'color': color, 'cards': len(g['cards']), 'sets': len(g['sets']),
-                      'bytes': os.path.getsize(path), 'updated': g.get('updated', now)})
+        gid = slug(name)
+        color = color_for(name)
+        g = None
+        try:
+            if name in CUSTOM:
+                g = CUSTOM[name](gid, name, color)
+            else:
+                cat = None
+                for k in [name] + ALIASES.get(name, []):
+                    cat = cats.get(norm(k))
+                    if cat:
+                        break
+                if cat and cat not in known:
+                    known.add(cat)
+                    g = tcgplayer_game(gid, name, [cat], color)
+        except Exception as e:
+            print(f'{gid}: failed ({e})')
+        if not write_game(g, gid, name, color, now, index):
+            missing.append(name)
+    print('No free card list found for:', ', '.join(missing) if missing else 'none')
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump({'v': 1, 'updated': now, 'games': index}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'v': 1, 'updated': now, 'games': index, 'missing': missing}, f, ensure_ascii=False, separators=(',', ':'))
 
 
 if __name__ == '__main__':
