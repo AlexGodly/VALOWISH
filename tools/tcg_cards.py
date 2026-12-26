@@ -102,10 +102,14 @@ def tcgplayer_game(gid, gname, cats, color):
             time.sleep(0.05)
             prods = (get(f"https://tcgcsv.com/tcgplayer/{cat}/{g['groupId']}/products") or {}).get('results') or []
             kept = []
+            loose = gid not in {x[0] for x in GAMES} and not any(ext(p, 'Rarity') or ext(p, 'Number') for p in prods)
             for p in prods:
                 rarity, number = ext(p, 'Rarity'), ext(p, 'Number')
                 if not rarity and not number:
-                    continue  # sealed product
+                    # 24.0: some games list cards without a rarity or number; skip
+                    # only the sealed products there.
+                    if not loose or re.search(r'booster|box|pack|deck|bundle|case|tin|kit|sleeve|display|starter', p.get('name') or '', re.I):
+                        continue  # sealed product
                 if not p.get('imageUrl') or rarity.lower() == 'code card':
                     continue  # no picture, or a code for the online game
                 kept.append((p, rarity, number))
@@ -303,6 +307,110 @@ def gods_unchained_game(gid, name, color):
 
 
 CUSTOM = {'Hearthstone': hearthstone_game, 'Gods Unchained': gods_unchained_game}
+
+
+def cdb_game(gid, name, color, base, tier_of, img_base=None):
+    """The open *DB card databases (ArkhamDB, MarvelCDB, RingsDB): public JSON with pictures."""
+    data = get(f'{base}/api/public/cards/') or []
+    sets, set_i, cards, rar = [], {}, [], {}
+    for c in data:
+        img = c.get('imagesrc') or ''
+        if not img or c.get('hidden'):
+            continue
+        s = c.get('pack_name') or c.get('pack_code') or 'Core'
+        if s not in set_i:
+            set_i[s] = len(sets)
+            sets.append([c.get('pack_code') or s, s, c.get('pack_code') or '', ''])
+        r, t = tier_of(c)
+        if r not in rar:
+            rar[r] = (len(rar), t)
+        cards.append([c['code'], c.get('name') or 'Card', set_i[s], rar[r][0], c['code'], (img_base or base) + img])
+    rarities = [[k, v[1]] for k, v in sorted(rar.items(), key=lambda e: e[1][0])]
+    return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': '', 'thumb': '', 'sets': sets, 'rarities': rarities, 'cards': cards}
+
+
+def arkham_tier(c):
+    if c.get('type_code') == 'investigator':
+        return 'Investigator', 6
+    xp = c.get('xp') or 0
+    if xp >= 5:
+        return 'Level 5', 5
+    if xp >= 3:
+        return 'Level 3-4', 4
+    if xp >= 1:
+        return 'Level 1-2', 3
+    return ('Weakness', 2) if 'weakness' in (c.get('subtype_code') or '') else ('Level 0', 1)
+
+
+def marvel_tier(c):
+    t = c.get('type_code') or ''
+    if t in ('hero', 'villain'):
+        return t.title(), 6
+    if t in ('alter_ego', 'main_scheme'):
+        return t.replace('_', ' ').title(), 5
+    if t in ('ally', 'minion'):
+        return t.title(), 3
+    return ('Upgrade' if t == 'upgrade' else 'Event and support'), 2
+
+
+def rings_tier(c):
+    t = c.get('type_code') or ''
+    if t == 'hero':
+        return 'Hero', 6
+    if t == 'ally':
+        return 'Ally', 3
+    if c.get('is_unique'):
+        return 'Unique', 4
+    return t.title() or 'Card', 1
+
+
+def netrunner_game(gid, name, color):
+    d = get('https://netrunnerdb.com/api/2.0/public/cards') or {}
+    packs = {p['code']: p['name'] for p in ((get('https://netrunnerdb.com/api/2.0/public/packs') or {}).get('data') or [])}
+    tpl = d.get('imageUrlTemplate') or 'https://card-images.netrunnerdb.com/v1/large/{code}.jpg'
+    sets, set_i, cards, rar = [], {}, [], {}
+    for c in d.get('data') or []:
+        s = c.get('pack_code') or 'core'
+        if s not in set_i:
+            set_i[s] = len(sets)
+            sets.append([s, packs.get(s, s), s, ''])
+        t = c.get('type_code') or ''
+        r, tr = ('Identity', 6) if t == 'identity' else ('Agenda', 4) if t == 'agenda' else (('Influence 3+', 3) if (c.get('faction_cost') or 0) >= 3 else ('Card', 1))
+        if r not in rar:
+            rar[r] = (len(rar), tr)
+        cards.append([c['code'], c.get('title') or 'Card', set_i[s], rar[r][0], c['code'], c.get('image_url') or tpl.replace('{code}', c['code'])])
+    rarities = [[k, v[1]] for k, v in sorted(rar.items(), key=lambda e: e[1][0])]
+    return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': '', 'thumb': '', 'sets': sets, 'rarities': rarities, 'cards': cards}
+
+
+def vtes_game(gid, name, color):
+    data = get('https://static.krcg.org/data/vtes.json') or []
+    sets, set_i, cards, rar = [], {}, [], {}
+    for c in data:
+        img = c.get('url') or ''
+        if not img:
+            continue
+        sets_of = list((c.get('sets') or {}).keys()) or ['Base']
+        s = sets_of[0]
+        if s not in set_i:
+            set_i[s] = len(sets)
+            sets.append([s, s, s, ''])
+        cap = c.get('capacity') or 0
+        r, tr = ('Crypt 10+', 6) if cap >= 10 else ('Crypt 7-9', 4) if cap >= 7 else ('Crypt', 3) if cap else ('Library', 1)
+        if r not in rar:
+            rar[r] = (len(rar), tr)
+        cards.append([str(c['id']), c.get('printed_name') or c.get('name') or 'Card', set_i[s], rar[r][0], str(c['id']), img])
+    rarities = [[k, v[1]] for k, v in sorted(rar.items(), key=lambda e: e[1][0])]
+    return {'v': 1, 'id': gid, 'name': name, 'color': color, 'img': '', 'thumb': '', 'sets': sets, 'rarities': rarities, 'cards': cards}
+
+
+CUSTOM.update({
+    'Arkham Horror: The Card Game': lambda gid, n, c: cdb_game(gid, n, c, 'https://arkhamdb.com', arkham_tier),
+    'Marvel Champions': lambda gid, n, c: cdb_game(gid, n, c, 'https://marvelcdb.com', marvel_tier),
+    'The Lord of the Rings: The Card Game': lambda gid, n, c: cdb_game(gid, n, c, 'https://ringsdb.com', rings_tier),
+    'Android: Netrunner': netrunner_game,
+    'Vampire: The Eternal Struggle': vtes_game,
+})
 
 
 def write_game(g, gid, name, color, now, index):
