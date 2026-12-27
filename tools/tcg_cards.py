@@ -181,7 +181,7 @@ NEW_GAMES = [
     'Akora TCG', 'Alpha Clash', 'Altered', 'Android: Netrunner', 'Aquarian Age', 'Argent Saga',
     'Arkham Horror: The Card Game', 'Avatar: The Last Airbender TCG', 'Azuki TCG', 'Bakugan Battle Brawlers',
     'Bakugan TCG', 'Battle Spirits', 'Battle Spirits Japan', 'Battle Spirits Saga', 'BattleTech CCG', 'Bleach TCG',
-    'Cardfight!! Vanguard', 'Cardfight!! Vanguard Japan', 'Cataclysm Arcade', 'Chaotic', 'Chronicles of Arcane',
+    'Cardfight!! Vanguard', 'Cardfight!! Vanguard Japan', 'CS2 Skins', 'DC Deck-Building Game', 'Cataclysm Arcade', 'Chaotic', 'Chronicles of Arcane',
     'Demon Slayer: Kimetsu no Yaiba', 'Dice Masters', 'Divine Cross', 'Divine Cross Japan', 'Doomtown', 'Dragoborne',
     'Dragon Ball CCG', 'Dragon Ball Z TCG', 'Duel Masters', 'Duel Masters Japan', 'Echoes of Astra', 'Elestrals',
     'Exodus TCG', 'Flesh and Blood', 'Force of Will', 'Future Card Buddyfight', 'Gate Ruler', 'Genshin Impact TCG', 'Godzilla Card Game',
@@ -650,6 +650,91 @@ def apitcg_game(gid, name, color):
 
 
 CUSTOM.update({'Genshin Impact TCG': genshin_game, 'Mitos y Leyendas': apitcg_game, 'My Little Pony TCG': apitcg_game})
+
+
+# 28.4: CS2 skins (github.com/ByMykel/CSGO-API), as a collection like VALORANT's.
+def cs2_game(gid, name, color):
+    d = get('https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json') or []
+    rows = []
+    for c in d:
+        img = c.get('image') or ''
+        if not img:
+            continue
+        w = (c.get('weapon') or {}).get('name') or (c.get('category') or {}).get('name') or 'Skins'
+        r = (c.get('rarity') or {}).get('name') or ''
+        rows.append((c.get('id'), c.get('name'), w, r, img))
+    order = {'consumer grade': 1, 'industrial grade': 1, 'mil-spec grade': 2, 'restricted': 3, 'classified': 4, 'covert': 5, 'extraordinary': 6, 'contraband': 6}
+    return simple_game(gid, name, color, rows, lambda r: order.get(r.lower(), 3))
+
+
+# 28.4: Chaotic (github.com/unitehenry/chaotic-api): its CSVs and card pictures.
+CHAOTIC_RAW = 'https://raw.githubusercontent.com/unitehenry/chaotic-api/master'
+CHAOTIC_SETS = {'DOP': 'Dawn of Perim', 'ZOTH': 'Zenith of the Hive', 'SS': 'Silent Sands', 'MI': "M'arrillian Invasion",
+                'ROTO': 'Rise of the Oligarch', 'TOTT': 'Turn of the Tide', 'FUN': 'Forged Unity', 'AU': 'Alliance Unraveled', 'OP1': 'Organized Play'}
+
+
+def chaotic_game(gid, name, color):
+    import csv, io
+    rows = []
+    tree = get('https://api.github.com/repos/unitehenry/chaotic-api/git/trees/master?recursive=1') or {}
+    have = {x.get('path') for x in tree.get('tree') or []}
+    for kind in ('creatures', 'attacks', 'battlegear', 'locations', 'mugic'):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f'{CHAOTIC_RAW}/db/csv/{kind}.csv', headers=dict(UA)), timeout=60) as r:
+                text = r.read().decode('utf-8', 'replace')
+        except Exception as e:
+            print(f'  chaotic {kind}: {e}')
+            continue
+        for c in csv.DictReader(io.StringIO(text)):
+            st, cid = (c.get('set') or '').strip(), (c.get('id') or '').strip()
+            if not st or not cid or (have and f'assets/{st}/{cid}.png' not in have):
+                continue
+            rows.append((f'{st}-{cid}', (c.get('name') or '').strip(), CHAOTIC_SETS.get(st, st), (c.get('rarity') or '').strip(), f'{CHAOTIC_RAW}/assets/{st}/{cid}.png'))
+    order = {'common': 1, 'uncommon': 2, 'rare': 3, 'super rare': 4, 'ultra rare': 5, 'promo': 4}
+    return simple_game(gid, name, color, rows, lambda r: order.get(r.lower(), 3))
+
+
+# 28.4: the DC Deck-Building Game (cerberusdeckbuilding.com).
+DCDB = 'https://cerberusdeckbuilding.com'
+DCDB_SETS = {'Base': 'Base Set', 'INJ': 'Injustice', 'MV': 'Multiverse', 'RB': 'Rebirth', 'AA': 'Arkham Asylum', 'AASX': 'Arkham Asylum Shadows',
+             'JLD': 'Justice League Dark', 'JLDX': 'Justice League Dark Expansion', 'TT': 'Teen Titans', 'TTG': 'Teen Titans Go!', 'TTGX': 'Teen Titans Go! Expansion',
+             'FE': 'Forever Evil', 'CON': 'Confrontations', 'HU': 'Heroes Unite', 'DNM': 'Dark Nights: Metal', 'SUPER': 'Super Friends', 'DOOM': 'Legion of Doom',
+             'SL': 'Supergirl and Lobo', 'XC1': 'Crossover Crisis 1', 'Promo': 'Promo', 'OS1': 'Rebirth One-Shot 1', 'OS2': 'Rebirth One-Shot 2', 'OS3': 'Rebirth One-Shot 3'}
+for _i in range(1, 6):
+    DCDB_SETS[f'C{_i}'] = f'Crisis {_i}'
+    DCDB_SETS[f'R{_i}'] = f'Rivals {_i}'
+for _i, _n in enumerate(['JSA', 'Arrow', 'Legion', 'Watchmen', 'Rogues', 'Birds of Prey', 'New Gods', 'Batman Ninja', 'Bombshells', 'Flashpoint', 'Dark Knights Rising', 'Batman Hush'], 1):
+    DCDB_SETS[f'X{_i}'] = f'Crossover {_i}: {_n}'
+
+
+def dcdb_game(gid, name, color):
+    rows = []
+    hdr = dict(UA, Accept='text/html', Referer=DCDB + '/cards')
+    pat = re.compile(r'<a\s+href="/(cards|characters|nemesis)/(\d+)"[^>]*title="([^"]*)".*?<img src="(/img/thumbs/([^/"]+)/[^"]+)"', re.S)
+    for page in range(1, 90):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f'{DCDB}/partials/grid-all?page={page}&q=&category=', headers=hdr), timeout=60) as r:
+                html = r.read().decode('utf-8', 'replace')
+        except Exception as e:
+            print(f'  dcdb page {page}: {e}')
+            break
+        found = pat.findall(html)
+        for kind, cid, title, thumb, code in found:
+            full = DCDB + re.sub(r'\.jpg$', '.webp', thumb.replace('/img/thumbs/', '/img/'))
+            rar = {'characters': 'Super Hero', 'nemesis': 'Super-Villain'}.get(kind, 'Card')
+            rows.append((f'{kind[0]}{cid}', html_unescape(title), DCDB_SETS.get(code, code), rar, full))
+        if len(found) < 60:
+            break
+        time.sleep(0.5)
+    return simple_game(gid, name, color, rows, lambda r: {'Super Hero': 5, 'Super-Villain': 4}.get(r, 2))
+
+
+def html_unescape(t):
+    import html
+    return html.unescape(t)
+
+
+CUSTOM.update({'CS2 Skins': cs2_game, 'Chaotic': chaotic_game, 'DC Deck-Building Game': dcdb_game})
 
 
 def write_game(g, gid, name, color, now, index):
