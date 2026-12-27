@@ -184,7 +184,7 @@ NEW_GAMES = [
     'Cardfight!! Vanguard', 'Cardfight!! Vanguard Japan', 'CS2 Skins', 'DC Deck-Building Game', 'Cataclysm Arcade', 'Chaotic', 'Chronicles of Arcane',
     'Demon Slayer: Kimetsu no Yaiba', 'Dice Masters', 'Divine Cross', 'Divine Cross Japan', 'Doomtown', 'Dragoborne',
     'Dragon Ball CCG', 'Dragon Ball Z TCG', 'Duel Masters', 'Duel Masters Japan', 'Echoes of Astra', 'Elestrals',
-    'Exodus TCG', 'Flesh and Blood', 'Force of Will', 'Future Card Buddyfight', 'Gate Ruler', 'Genshin Impact TCG', 'Godzilla Card Game',
+    'Exodus TCG', 'Flesh and Blood', 'Force of Will', 'Fortnite Cosmetics', 'Future Card Buddyfight', 'Gate Ruler', 'Genshin Impact TCG', 'Godzilla Card Game',
     'Gods Unchained', 'Grand Archive', 'Gundam War', 'GWENT', 'Harry Potter TCG', 'Hearthstone', 'Hellbreak',
     'hololive OFFICIAL CARD GAME', 'hololive OFFICIAL CARD GAME Japan', 'K-Pop Demon Hunters', 'Kaijudo', 'KeyForge',
     'Kryptik TCG', 'Legend of the Five Rings', 'Lightseekers TCG', 'The Lord of the Rings TCG',
@@ -735,6 +735,36 @@ def html_unescape(t):
 
 
 CUSTOM.update({'CS2 Skins': cs2_game, 'Chaotic': chaotic_game, 'DC Deck-Building Game': dcdb_game})
+
+
+# 28.4: Fortnite cosmetics (fortnite-api.com, free, no key): outfits, pickaxes,
+# back blings, gliders, sidekicks and kicks only.
+FN_TYPES = {'outfit': 'Outfits', 'pickaxe': 'Pickaxes', 'backpack': 'Back Blings', 'glider': 'Gliders',
+            'sidekick': 'Sidekicks', 'pet': 'Sidekicks', 'petcarrier': 'Sidekicks', 'shoe': 'Kicks', 'shoes': 'Kicks', 'kicks': 'Kicks'}
+
+
+def fortnite_game(gid, name, color):
+    d = get('https://fortnite-api.com/v2/cosmetics?language=en') or {}
+    data = d.get('data') or {}
+    items = data.get('br') if isinstance(data, dict) else data
+    rows, seen_types = [], {}
+    for c in items or []:
+        tv = ((c.get('type') or {}).get('value') or '').lower()
+        seen_types[tv] = seen_types.get(tv, 0) + 1
+        group = FN_TYPES.get(tv)
+        im = c.get('images') or {}
+        img = im.get('icon') or im.get('smallIcon') or ''
+        if not group or not img or (c.get('name') or '').strip() in ('', 'TBD', 'null'):
+            continue
+        r = ((c.get('series') or {}).get('value') or (c.get('rarity') or {}).get('displayValue') or '').strip()
+        rows.append((c.get('id'), c.get('name'), group, r, img))
+    print('  fortnite types:', sorted(seen_types.items(), key=lambda x: -x[1])[:25])
+    base = {'common': 1, 'uncommon': 2, 'rare': 3, 'epic': 4, 'legendary': 5, 'mythic': 6, 'exotic': 6, 'transcendent': 6}
+    # Series (Marvel, Icon, DC, Gaming Legends…) count as legendary.
+    return simple_game(gid, name, color, rows, lambda r: base.get(r.lower(), 5))
+
+
+CUSTOM.update({'Fortnite Cosmetics': fortnite_game})
 
 
 def write_game(g, gid, name, color, now, index):
