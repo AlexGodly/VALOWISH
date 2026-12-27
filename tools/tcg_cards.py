@@ -756,15 +756,62 @@ def fortnite_game(gid, name, color):
         seen_types[tv] = seen_types.get(tv, 0) + 1
         group = FN_TYPES.get(tv)
         im = c.get('images') or {}
-        img = im.get('icon') or im.get('smallIcon') or ''
+        # 31.0: the big render (1024) when there is one, else the 512 icon.
+        img = im.get('featured') or im.get('icon') or im.get('smallIcon') or ''
         if not group or not img or (c.get('name') or '').strip() in ('', 'TBD', 'null'):
             continue
         r = ((c.get('series') or {}).get('value') or (c.get('rarity') or {}).get('displayValue') or '').strip()
         rows.append((c.get('id'), c.get('name'), group, r, img))
     print('  fortnite types:', sorted(seen_types.items(), key=lambda x: -x[1])[:25])
+    # 31.0: outfits and sidekicks whose picture is cut off at the bottom (at the
+    # chest) are marked '#bottom' so the app sets them on the card's bottom edge.
+    rows = fortnite_mark_cropped(gid, rows)
     base = {'common': 1, 'uncommon': 2, 'rare': 3, 'epic': 4, 'legendary': 5, 'mythic': 6, 'exotic': 6, 'transcendent': 6}
     # Series (Marvel, Icon, DC, Gaming Legends…) count as legendary.
     return simple_game(gid, name, color, rows, lambda r: base.get(r.lower(), 5))
+
+
+def fortnite_mark_cropped(gid, rows):
+    import concurrent.futures, io
+    try:
+        from PIL import Image
+    except Exception:
+        print('  fortnite: no Pillow, crops not checked')
+        return rows
+    known = {}
+    try:
+        with open(os.path.join(OUT, f'{gid}.json'), encoding='utf-8') as f:
+            for c in json.load(f).get('cards') or []:
+                u = c[5] if len(c) > 5 else ''
+                known[u.split('#')[0]] = u.endswith('#bottom')
+    except Exception:
+        pass
+
+    def cropped(url):
+        # A small copy is enough to see whether the bottom row is filled.
+        q = 'https://wsrv.nl/?url=' + urllib.parse.quote(url, safe='') + '&w=64&output=png'
+        try:
+            with urllib.request.urlopen(urllib.request.Request(q, headers=dict(UA)), timeout=40) as r:
+                im = Image.open(io.BytesIO(r.read())).convert('RGBA')
+            w, h = im.size
+            row = [im.getpixel((x, h - 1))[3] for x in range(w)]
+            return sum(1 for a in row if a > 40) >= w * 0.15
+        except Exception:
+            return False
+
+    todo = sorted({r[4] for r in rows if r[2] in ('Outfits', 'Sidekicks') and r[4] not in known})
+    print(f'  fortnite: checking {len(todo)} new pictures for crops ({len(known)} known)')
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        for u, v in zip(todo, ex.map(cropped, todo)):
+            known[u] = v
+    out = []
+    for r in rows:
+        u = r[4]
+        if r[2] in ('Outfits', 'Sidekicks') and known.get(u):
+            u = u + '#bottom'
+        out.append((r[0], r[1], r[2], r[3], u))
+    print(f"  fortnite: {sum(1 for r in out if r[4].endswith('#bottom'))} cropped")
+    return out
 
 
 CUSTOM.update({'Fortnite Cosmetics': fortnite_game})

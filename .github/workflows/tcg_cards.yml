@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: pip install pillow
       - run: python tools/tcg_cards.py
         env:
           APITCG_KEY: ${{ secrets.APITCG_KEY }}
