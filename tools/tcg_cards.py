@@ -807,7 +807,8 @@ def fortnite_mark_cropped(gid, rows):
     out = []
     for r in rows:
         u = r[4]
-        if r[2] in ('Outfits', 'Sidekicks') and known.get(u):
+        # Outfit icons are always chest-up portraits.
+        if r[2] in ('Outfits', 'Sidekicks') and (known.get(u) or (r[2] == 'Outfits' and u.endswith('/icon.png'))):
             u = u + '#bottom'
         out.append((r[0], r[1], r[2], r[3], u))
     print(f"  fortnite: {sum(1 for r in out if r[4].endswith('#bottom'))} cropped")
