@@ -21,6 +21,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/tcg_cards.py
+        env:
+          APITCG_KEY: ${{ secrets.APITCG_KEY }}
       - name: Save when changed
         run: |
           git add -A data/tcg

@@ -184,7 +184,7 @@ NEW_GAMES = [
     'Cardfight!! Vanguard', 'Cardfight!! Vanguard Japan', 'Cataclysm Arcade', 'Chaotic', 'Chronicles of Arcane',
     'Demon Slayer: Kimetsu no Yaiba', 'Dice Masters', 'Divine Cross', 'Divine Cross Japan', 'Doomtown', 'Dragoborne',
     'Dragon Ball CCG', 'Dragon Ball Z TCG', 'Duel Masters', 'Duel Masters Japan', 'Echoes of Astra', 'Elestrals',
-    'Exodus TCG', 'Flesh and Blood', 'Force of Will', 'Future Card Buddyfight', 'Gate Ruler', 'Godzilla Card Game',
+    'Exodus TCG', 'Flesh and Blood', 'Force of Will', 'Future Card Buddyfight', 'Gate Ruler', 'Genshin Impact TCG', 'Godzilla Card Game',
     'Gods Unchained', 'Grand Archive', 'Gundam War', 'GWENT', 'Harry Potter TCG', 'Hearthstone', 'Hellbreak',
     'hololive OFFICIAL CARD GAME', 'hololive OFFICIAL CARD GAME Japan', 'K-Pop Demon Hunters', 'Kaijudo', 'KeyForge',
     'Kryptik TCG', 'Legend of the Five Rings', 'Lightseekers TCG', 'The Lord of the Rings TCG',
@@ -548,6 +548,108 @@ def l5r_game(gid, name, color):
 
 
 CUSTOM.update({'Legend of the Five Rings': l5r_game})
+
+
+# 28.4: Genshin Impact's Genius Invokation TCG (character cards). The list comes
+# from github.com/Ronen6999/Genshin-TCG-Card-API, newer cards from the Genshin
+# wiki's category, and the still card art from the wiki (not the heavy GIFs).
+GENSHIN_JSON = 'https://raw.githubusercontent.com/Ronen6999/Genshin-TCG-Card-API/main/genshin-tcg.json'
+GENSHIN_IMG = 'https://static.wikia.nocookie.net/gensin-impact/images/{a}/{ab}/{f}/revision/latest/scale-to-width-down/600'
+
+
+def wiki_file_url(fname):
+    import hashlib
+    fname = fname.replace(' ', '_')
+    h = hashlib.md5(fname.encode('utf-8')).hexdigest()
+    return GENSHIN_IMG.format(a=h[0], ab=h[:2], f=urllib.parse.quote(fname))
+
+
+def url_ok(url):
+    try:
+        req = urllib.request.Request(url, headers=dict(UA), method='HEAD')
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200 and 'image' in (r.headers.get('Content-Type') or '')
+    except Exception:
+        return False
+
+
+def genshin_game(gid, name, color):
+    base = get(GENSHIN_JSON) or []
+    seen, rows = set(), []
+    monsters = ('monster', 'hilichurl', 'fatui', 'ronin', 'abyss', 'eremite', 'treasure hoarder')
+
+    def add(cname, faction, fallback=''):
+        key = cname.lower()
+        if not cname or key in seen:
+            return
+        clean = re.sub(r'[:"?]', '', cname).strip()
+        img = wiki_file_url(f'{clean} Character Card.png')
+        if not url_ok(img):
+            img = fallback
+        if not img:
+            return
+        seen.add(key)
+        faction = (faction or 'Genshin Impact').replace('Monstad', 'Mondstadt')
+        rar = 'Monster Card' if any(m in faction.lower() or m in key for m in monsters) else 'Character Card'
+        rows.append((re.sub(r'[^a-z0-9]+', '-', key).strip('-'), cname, faction, rar, img))
+
+    for c in base:
+        add((c.get('Name') or '').strip(), c.get('Faction'), c.get('ImgLink') or '')
+    # Newer character cards from the wiki's category.
+    api = 'https://genshin-impact.fandom.com/api.php?action=query&list=categorymembers&cmtitle=Category:Character_Cards&cmlimit=500&cmnamespace=0&format=json'
+    for m in ((get(api) or {}).get('query') or {}).get('categorymembers') or []:
+        t = (m.get('title') or '').replace(' (Character Card)', '').strip()
+        add(t, 'New cards')
+
+    def t(r):
+        return 2 if r == 'Monster Card' else 4
+    return simple_game(gid, name, color, rows, t)
+
+
+# 28.4: apitcg.com, for the games TCGplayer doesn't carry. Needs Alex's own
+# free key (1,000 calls a month) as the APITCG_KEY secret; without it, skipped.
+APITCG = {'Mitos y Leyendas': ['mitos-y-leyendas', 'mitosyleyendas', 'myl'], 'My Little Pony TCG': ['my-little-pony', 'mylittlepony', 'mlp']}
+
+
+def apitcg_game(gid, name, color):
+    key = os.environ.get('APITCG_KEY', '').strip()
+    if not key:
+        print(f'{gid}: no APITCG_KEY, skipped')
+        return None
+    hdr = {'x-api-key': key}
+    for slug in APITCG[name]:
+        rows, page = [], 1
+        while page <= 40:  # at most 40 calls a game a run
+            d = get(f'https://api.apitcg.com/api/products?tcg={slug}&limit=100&page={page}', tries=2, headers=hdr)
+            if d is None:
+                break
+            items = d.get('data') if isinstance(d, dict) else d
+            if isinstance(items, dict):
+                items = items.get('products') or items.get('cards') or []
+            if page == 1:
+                print(f'  apitcg {slug}: keys {list(d.keys())[:8] if isinstance(d, dict) else "list"}; first {json.dumps((items or [None])[0])[:300]}')
+            if not items:
+                break
+            for c in items:
+                if not isinstance(c, dict):
+                    continue
+                im = c.get('images') or c.get('image') or ''
+                if isinstance(im, dict):
+                    im = im.get('large') or im.get('medium') or im.get('small') or ''
+                elif isinstance(im, list):
+                    im = (im[0] if im and isinstance(im[0], str) else '')
+                st = c.get('set')
+                st = (st.get('name') if isinstance(st, dict) else st) or c.get('setName') or ''
+                rows.append((c.get('id') or c.get('code') or c.get('name'), c.get('name'), st, c.get('rarity') or '', im))
+            if len(items) < 100:
+                break
+            page += 1
+        if rows:
+            return simple_game(gid, name, color, rows, tier)
+    return None
+
+
+CUSTOM.update({'Genshin Impact TCG': genshin_game, 'Mitos y Leyendas': apitcg_game, 'My Little Pony TCG': apitcg_game})
 
 
 def write_game(g, gid, name, color, now, index):
