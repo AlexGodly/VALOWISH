@@ -45308,6 +45308,7 @@ _.b=a
 _.c=b
 _.d=""
 _.e=null
+_.f=!1
 _.cx$=0
 _.cy$=c
 _.dx$=_.db$=0},
@@ -183564,7 +183565,7 @@ h=t.g.a(J.H(m,"trail"))
 h=J.Q(h==null?B.G:h)
 while(h.l()){k=h.gu()
 J.bl(l,A.b(k))}h=J.H(m,"version")
-h=A.b(h==null?"30.0.0.139":h)
+h=A.b(h==null?"30.0.1.140":h)
 g=J.H(m,"platform")
 j=new A.x7(p,"closed","VALOWISH closed while it was open (a crash, or the system ended it).","",i,h,A.b(g==null?"web":g),l)
 q.aiN(j)
@@ -183579,10 +183580,11 @@ this.Tb(!0)},
 aez(a){if(this.d===a)return
 this.d=a
 this.VG("opened "+a)},
-Tb(a){var s="valowish_open_session_v1",r=this.a
-if(r==null)return
-if(a)r.bT("String",s,B.al.bJ(A.Z(["at",new A.ad(Date.now(),0,!1).c7(),"screen",this.d,"trail",this.c,"version","30.0.0.139","platform","web"],t.N,t.K),null))
-else r.F(0,s)},
+Tb(a){var s=this,r="valowish_open_session_v1",q=s.a
+if(q==null)return
+if(s.f&&a)return
+if(a)q.bT("String",r,B.al.bJ(A.Z(["at",new A.ad(Date.now(),0,!1).c7(),"screen",s.d,"trail",s.c,"version","30.0.1.140","platform","web"],t.N,t.K),null))
+else q.F(0,r)},
 vZ(){var s=0,r=A.q(t.s1),q,p=this
 var $async$vZ=A.r(function(a,b){if(a===1)return A.n(b,r)
 for(;;)switch(s){case 0:p.VG("closed the app")
@@ -183602,7 +183604,7 @@ r=c==null?n:c+": "+n
 q=A.dxV(b)
 p=this.d
 o=A.x(this.c,t.N)
-this.aiN(new A.x7(new A.ad(s,0,!1),"error",r,q,p,"30.0.0.139","web",o))},
+this.aiN(new A.x7(new A.ad(s,0,!1),"error",r,q,p,"30.0.1.140","web",o))},
 aiN(a){var s,r,q,p,o=this,n=o.b
 if(n.length!==0&&B.d.gN(n).c===a.c&&Math.abs(B.k.ag(a.a.bI(B.d.gN(o.b).a).a,1e6))<30)return
 n=A.a([a],t.Sk)
@@ -184018,7 +184020,7 @@ if(r!=null)r.az()
 s.as=A.k1(A.dt(0,0,0,s.gFV(0)===0?15:s.gFV(0),0),new A.bmQ(s))},
 re(a){if(a===B.eK&&this.y!=null&&this.gajO())this.lX(!0)},
 a4w(){var s=this.a
-if(s.length!==0&&A.SF(s,"30.0.0.139"))this.gav4()
+if(s.length!==0&&A.SF(s,"30.0.1.140"))this.gav4()
 return},
 Iz(){var s=0,r=A.q(t.H),q=this,p
 var $async$Iz=A.r(function(a,b){if(a===1)return A.n(b,r)
@@ -184092,12 +184094,12 @@ l.toString
 s=15
 return A.h(l.bT("Int","update.checked",Date.now()),$async$lX)
 case 15:l=o.a
-o.f=l.length!==0&&A.SF(l,"30.0.0.139")?"Newer version available: "+o.b:"You have the latest version (30.0.0.139)."
+o.f=l.length!==0&&A.SF(l,"30.0.1.140")?"Newer version available: "+o.b:"You have the latest version (30.0.1.140)."
 l=o.a
-if(l.length!==0&&A.SF(l,"30.0.0.139"))o.z=!1
+if(l.length!==0&&A.SF(l,"30.0.1.140"))o.z=!1
 o.a4w()
 l=o.a
-s=l.length!==0&&A.SF(l,"30.0.0.139")&&A.bF(o.y.a.h(0,"update.notified"))!==o.a?16:17
+s=l.length!==0&&A.SF(l,"30.0.1.140")&&A.bF(o.y.a.h(0,"update.notified"))!==o.a?16:17
 break
 case 16:s=18
 return A.h(o.y.bT("String","update.notified",o.a),$async$lX)
@@ -208572,7 +208574,7 @@ A.bUH.prototype={
 $2(a,b){return B.cYZ},
 $S:454}
 A.bUK.prototype={
-$2(a,b){var s=null,r="30.0.0.139",q="Barlow Condensed",p=b.as,o=p.a
+$2(a,b){var s=null,r="30.0.1.140",q="Barlow Condensed",p=b.as,o=p.a
 if(o.length!==0&&A.SF(o,r)&&p.gaB2()&&!p.z&&!p.Q){p.z=!0
 $.aE.aN$.push(new A.bUy(this.a,a))}o=p.a
 if(o.length!==0&&A.SF(o,r)){o=p.y
@@ -210091,7 +210093,7 @@ A.ajk.prototype={
 A(a){var s=null,r=$.DT(),q=A.c("LIVE KDA, CREDITS AND GUNS (OPTIONAL)",s,s,s,s,s,A.e(s,s,B.n,s,s,s,s,s,"Barlow Condensed",s,s,18,s,s,B.z,s,1,!0,s,0.6,s,s,s,s,s,s),s,s,s),p=r.gbho()?"The VALOWISH Overwolf add-on is connected. The numbers appear as soon as the round starts.":"Riot keeps kills, deaths, credits, guns and shields inside the game while you play; the full scoreboard comes the moment the match ends. To see them live, install the free VALOWISH add-on for Overwolf on your Windows PC: it fills this board here and on your PC.",o=t.p
 return new A.ar(A.w(A.a([q,B.az,new A.Y(p,12,s),B.S,A.aB(B.a3,A.a([A.d0(B.RK,B.cP0,new A.b5f(),s),A.cd(B.QC,B.cQW,new A.b5g(),s)],o),B.a8,8,8)],o),B.L,s,B.h,B.i,0,B.t),B.a6,B.aS,s,12,s)}}
 A.b5f.prototype={
-$0(){return A.j1(A.cp("https://github.com/AlexGodly/VALOWISH-APP/releases/download/valowish-app-v30.0.0.139/VALOWISH-30.0.0.139-Overwolf-addon.zip",0,null),B.dO,null)},
+$0(){return A.j1(A.cp("https://github.com/AlexGodly/VALOWISH-APP/releases/download/valowish-app-v30.0.1.140/VALOWISH-30.0.1.140-Overwolf-addon.zip",0,null),B.dO,null)},
 $S:0}
 A.b5g.prototype={
 $0(){return A.j1(A.cp("https://alexgodly.github.io/VALOWISH/#overwolf",0,null),B.dO,null)},
@@ -233622,13 +233624,13 @@ c=A.c(""+J.aF(d.cX(a6))+" skins loaded",a3,a3,a3,a3,a3,B.fB,a3,a3,a3)
 d=d.d
 b=d.k(0,a6)?a3:new A.cu9(b0,a9)
 c=A.a([new A.ar(A.w(A.a([c,B.cbG,B.O,A.em(A.c(d.k(0,a6)?"REFRESHING\u2026":"REFRESH NOW",a3,a3,a3,a3,a3,a3,a3,a3,a3),b,a3)],n),B.L,a3,B.h,B.i,0,B.t),B.a6,a3,a3,12,a3)],n)
-b=A.M(A.c("Version 30.0.0.139",a3,a3,a3,a3,a3,B.fB,a3,a3,a3),1)
+b=A.M(A.c("Version 30.0.1.140",a3,a3,a3,a3,a3,B.fB,a3,a3,a3),1)
 d=b0.as
 b=A.a([A.u(A.a([b,d.r?B.abD:A.em(B.cTD,new A.cua(b0),a3)],n),B.m,B.h,B.i,0,a3)],n)
 a=d.f
 if(a!=null)b.push(new A.v(B.cv,new A.Y(a,12,a3),a3))
 a=d.a
-if(a.length!==0&&A.SF(a,"30.0.0.139"))b.push(new A.v(B.dp,A.d0(B.DW,A.c("DOWNLOAD "+d.b.toUpperCase(),a3,a3,a3,a3,a3,a3,a3,a3,a3),new A.cub(b0),a3),a3))
+if(a.length!==0&&A.SF(a,"30.0.1.140"))b.push(new A.v(B.dp,A.d0(B.DW,A.c("DOWNLOAD "+d.b.toUpperCase(),a3,a3,a3,a3,a3,a3,a3,a3,a3),new A.cub(b0),a3),a3))
 b.push(B.W)
 b.push(A.f2(B.a9,a3,a3,new A.cud(b0),a3,B.cV3,B.cTu,d.gaB2()))
 a=d.gav4()
@@ -233650,7 +233652,7 @@ c=A.aB(B.a3,A.a([A.em(B.Ik,new A.cug(),a3),A.em(B.cR7,new A.cuh(),a3)],n),B.a8,8
 e=$.ack()
 f=A.at(12,new A.aa(B.tI.D(0.6),1,B.P,-1))
 p=A.a([B.tI.D(0.18),B.aU],t.O)
-return A.dl8(A.a([q,o,j,k,l,b,s.$1(A.a([new A.iu("about","ABOUT",B.iu,A.a([new A.ar(A.w(A.a([B.cVa,new A.Y("Version 30.0.0.139 \xb7 matches website v139",12,a3),B.az,B.c80,B.S,c,new A.c_(new A.cui(),a3,e,a3),B.aC,A.S(a3,A.u(A.a([B.aMK,B.bQ,A.M(A.w(A.a([A.c("SUPPORT VALOWISH",a3,a3,a3,a3,a3,A.e(a3,a3,B.n,a3,a3,a3,a3,a3,"Barlow Condensed",a3,a3,18,a3,a3,B.z,a3,1,!0,a3,0.6,a3,a3,a3,a3,a3,a3),a3,a3,a3),B.c8m],n),B.L,a3,B.h,B.i,0,B.t),1),B.ae,A.d0(B.aIH,B.cQd,new A.cuj(),A.d5(B.tI,a3,a3,a3,a3,a3,a3,a3,a3))],n),B.m,B.h,B.i,0,a3),B.x,a3,a3,new A.aM(a3,new A.b1(B.aF,B.b6,B.ab,p,a3,a3),a3,a3,f),a3,a3,a3,B.dW,a3,a3,a3)],n),B.L,a3,B.h,B.i,0,B.t),B.a6,a3,a3,12,a3)],n),!0,a3),new A.iu("servers","VALORANT SERVERS",B.q0,A.a([new A.ar(A.cP(!1,a3,a3,a3,!0,a3,a3,a3,!0,a3,a3,B.aKP,a3,a3,a3,a3,a3,new A.cuk(a9),!1,a3,a3,a3,a3,a3,B.cUL,a3,B.cOT,a3,a3,B.cA,a3),B.a9,a3,a3,12,a3)],n),!1,a3),new A.iu("crashes","CRASH REPORTS",B.aGE,A.a([new A.c_(new A.cul(),a3,$.wC(),a3)],n),!1,a3),B.bE,B.chZ,B.O,B.alY],n))],n),r)},
+return A.dl8(A.a([q,o,j,k,l,b,s.$1(A.a([new A.iu("about","ABOUT",B.iu,A.a([new A.ar(A.w(A.a([B.cVa,new A.Y("Version 30.0.1.140 \xb7 matches website v140",12,a3),B.az,B.c80,B.S,c,new A.c_(new A.cui(),a3,e,a3),B.aC,A.S(a3,A.u(A.a([B.aMK,B.bQ,A.M(A.w(A.a([A.c("SUPPORT VALOWISH",a3,a3,a3,a3,a3,A.e(a3,a3,B.n,a3,a3,a3,a3,a3,"Barlow Condensed",a3,a3,18,a3,a3,B.z,a3,1,!0,a3,0.6,a3,a3,a3,a3,a3,a3),a3,a3,a3),B.c8m],n),B.L,a3,B.h,B.i,0,B.t),1),B.ae,A.d0(B.aIH,B.cQd,new A.cuj(),A.d5(B.tI,a3,a3,a3,a3,a3,a3,a3,a3))],n),B.m,B.h,B.i,0,a3),B.x,a3,a3,new A.aM(a3,new A.b1(B.aF,B.b6,B.ab,p,a3,a3),a3,a3,f),a3,a3,a3,B.dW,a3,a3,a3)],n),B.L,a3,B.h,B.i,0,B.t),B.a6,a3,a3,12,a3)],n),!0,a3),new A.iu("servers","VALORANT SERVERS",B.q0,A.a([new A.ar(A.cP(!1,a3,a3,a3,!0,a3,a3,a3,!0,a3,a3,B.aKP,a3,a3,a3,a3,a3,new A.cuk(a9),!1,a3,a3,a3,a3,a3,B.cUL,a3,B.cOT,a3,a3,B.cA,a3),B.a9,a3,a3,12,a3)],n),!1,a3),new A.iu("crashes","CRASH REPORTS",B.aGE,A.a([new A.c_(new A.cul(),a3,$.wC(),a3)],n),!1,a3),B.bE,B.chZ,B.O,B.alY],n))],n),r)},
 $S:669}
 A.cuA.prototype={
 $1(a){var s=null,r=this.a.a++
@@ -244272,7 +244274,7 @@ l=A.c("UPDATE AVAILABLE",p,p,p,p,p,A.e(p,p,B.y,p,p,p,p,p,"Share Tech Mono",p,p,1
 s=o.b
 s=s.length===0?"New version":s.toUpperCase()
 r=t.p
-r=A.a([A.S(p,A.u(A.a([j,B.eE,A.M(A.w(A.a([l,A.c(s,p,p,p,p,p,A.e(p,p,B.n,p,p,p,p,p,"Barlow Condensed",p,p,24,p,p,B.z,p,1,!0,p,0.6,p,p,p,p,p,p),p,p,p),B.az,A.u(A.a([new A.eh("30.0.0.139",B.u,!0,p),B.chv,new A.eh(B.j.eZ(o.a,"valowish-app-v",""),B.J,!0,p)],r),B.m,B.h,B.i,0,p)],r),B.L,p,B.h,B.i,0,B.t),1)],r),B.m,B.h,B.i,0,p),B.x,p,p,B.ahH,p,p,p,B.awF,p,p,p)],r)
+r=A.a([A.S(p,A.u(A.a([j,B.eE,A.M(A.w(A.a([l,A.c(s,p,p,p,p,p,A.e(p,p,B.n,p,p,p,p,p,"Barlow Condensed",p,p,24,p,p,B.z,p,1,!0,p,0.6,p,p,p,p,p,p),p,p,p),B.az,A.u(A.a([new A.eh("30.0.1.140",B.u,!0,p),B.chv,new A.eh(B.j.eZ(o.a,"valowish-app-v",""),B.J,!0,p)],r),B.m,B.h,B.i,0,p)],r),B.L,p,B.h,B.i,0,B.t),1)],r),B.m,B.h,B.i,0,p),B.x,p,p,B.ahH,p,p,p,B.awF,p,p,p)],r)
 l=q.gXS().length
 if(l!==0)r.push(new A.e7(1,B.bP,new A.f8(A.dav(A.aZJ(p,new A.cLc(q),l,B.awH,p,!1,B.a0,!0),p,p),p),p))
 r.push(new A.v(B.awI,new A.c_(new A.cLd(q,o,a),p,o,p),p))
