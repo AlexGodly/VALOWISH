@@ -263,7 +263,7 @@ def find_categories():
     return by
 
 
-HS_IMG = 'https://art.hearthstonejson.com/v1/render/latest/enUS/256x/{id}.png'
+HS_IMG = 'https://art.hearthstonejson.com/v1/render/latest/enUS/512x/{id}.png'  # 28.5: sharper
 HS_TIER = {'FREE': 1, 'COMMON': 1, 'RARE': 3, 'EPIC': 4, 'LEGENDARY': 6}
 
 
@@ -554,7 +554,7 @@ CUSTOM.update({'Legend of the Five Rings': l5r_game})
 # from github.com/Ronen6999/Genshin-TCG-Card-API, newer cards from the Genshin
 # wiki's category, and the still card art from the wiki (not the heavy GIFs).
 GENSHIN_JSON = 'https://raw.githubusercontent.com/Ronen6999/Genshin-TCG-Card-API/main/genshin-tcg.json'
-GENSHIN_IMG = 'https://static.wikia.nocookie.net/gensin-impact/images/{a}/{ab}/{f}/revision/latest/scale-to-width-down/600'
+GENSHIN_IMG = 'https://static.wikia.nocookie.net/gensin-impact/images/{a}/{ab}/{f}/revision/latest'
 
 
 def wiki_file_url(fname):
@@ -660,6 +660,9 @@ def cs2_game(gid, name, color):
         img = c.get('image') or ''
         if not img:
             continue
+        # 28.5: Steam's largest render of the skin.
+        if 'steamstatic.com/economy/image/' in img and not img.rstrip('/').endswith('f'):
+            img = img.rstrip('/') + '/512fx384f'
         w = (c.get('weapon') or {}).get('name') or (c.get('category') or {}).get('name') or 'Skins'
         r = (c.get('rarity') or {}).get('name') or ''
         rows.append((c.get('id'), c.get('name'), w, r, img))
