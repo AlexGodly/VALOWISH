@@ -4,7 +4,7 @@ on:
     - cron: '41 3 * * 1'
   push:
     branches: [main]
-    paths: [tools/tcg_cards.py, .github/workflows/tcg_cards.yml]
+    paths: [tools/tcg_cards.py]
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,9 +24,10 @@ jobs:
       - run: python tools/tcg_cards.py
         env:
           APITCG_KEY: ${{ secrets.APITCG_KEY }}
+      - run: python tools/tcg_pics.py
       - name: Save when changed
         run: |
-          git add -A data/tcg
+          git add -A data/tcg data/tcg_pics.json
           git diff --cached --quiet && { echo "No card list changes"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
