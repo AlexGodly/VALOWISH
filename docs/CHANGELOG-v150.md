@@ -31,14 +31,21 @@
 - Each purchase says what it is and which store it came from. Search uses the real names.
 - Titles and player cards also look right in the stores and lists of a profile.
 
+## Badges
+- Tap the badge on someone's profile to see all their badges, with what each one is for.
+- In Edit profile, drag your badges into your order and switch off the ones nobody should see. The first one shows next to your name.
+
 ## The dock
 - New usual order: Store, Live, Battle Pass, Riot, VALOWISH, Minigames, Plan, Discover, Collection.
-- With VALOWISH in the middle, it becomes a big emblem that stands out above the dock, with light running around it. The sidebar on computers has it too.
 - My Gear is the first tab in Collection.
 - If you arranged your own tabs, they stay the way they are. The VALOWISH preset in the tab editor gives you the new order.
 
 ## Loading screen
 - Random lines from a match go by while VALOWISH starts, a few each time and different at every start, instead of what is being loaded.
+
+## Crashes
+- On Android, VALOWISH no longer closes when the Riot sign-in page (or a tracker.gg page) runs out of memory. The page says so and opens again with one tap.
+- Crash reports say how much memory VALOWISH used and whether the phone was running low.
 
 ## Also
 - The question about your older lists only comes up when you made lists first and add your first Riot account later. Lists nobody uses are in Edit profile, Privacy.
