@@ -32,10 +32,9 @@ This repository is the VALOWISH website at **[alexgodly.github.io/VALOWISH](http
 |:--|:--|
 | [`/`](https://alexgodly.github.io/VALOWISH/) | The home page: features, the newest bundles from the game, downloads for your platform (straight from the latest app release), the live board add-on and how to install it. |
 | [`/app/`](https://alexgodly.github.io/VALOWISH/app/) | The web app: the same VALOWISH as on phones and computers, in the browser. Sign in with your VALOWISH account to see your lists. Riot sign-in needs the app, because browsers can't reach Riot. |
-| [`/legacy/`](https://alexgodly.github.io/VALOWISH/legacy/) | The classic VALOWISH website: the catalog, wishlist, locker, priority lists, loadouts and buying plans. |
 | `/#overwolf` | The Overwolf add-on section, hidden for now. |
 
-Shared profile links (`gamer/<username>`) open anyone's public VALOWISH page.
+Profile links (`gamer/<username>`) open anyone's VALOWISH profile in the web app. `404.html` sends them there, and older links too.
 
 ## What VALOWISH does
 
@@ -57,11 +56,10 @@ The site is plain HTML, CSS and JavaScript on GitHub Pages, with no build step. 
 |:--|:--|
 | `index.html`, `assets/site.css`, `assets/site.js` | The home page. Downloads come from the GitHub API's latest app release. |
 | `app/` | The web app (Flutter web build from VALOWISH-APP). |
-| `legacy/`, `assets/app.js`, `assets/engine.js`, `assets/main.css` | The classic website and its store decision engine, which the app shares and is tested against. |
 | `supabase/` | The database setup for accounts, sync, friends and shared profiles, kept here as SQL. |
 | `sw.js`, `manifest.webmanifest` | Offline support and installing the site like an app. |
 | `docs/` | The changelog of every website version. |
-| `tools/`, `tests/` | Small scripts (the 404 page, prices) and the tests. |
+| `tools/` | Small scripts for prices, cards and patch notes. |
 
 Run it locally with any static server:
 

@@ -1,9 +1,9 @@
 // VALOWISH service worker: offline support without ever pinning users to an old version.
 // App files are network-first (always fresh when online, cached copy when offline);
 // cosmetic images are cache-first; Supabase and other APIs are never cached here.
-const VERSION = 'valowish-v147';
+const VERSION = 'valowish-v148';
 const APP_CACHE = VERSION + '-app', IMG_CACHE = 'valowish-images-v1', API_CACHE = 'valowish-api-v1';
-const SHELL = ['./', './index.html', './legacy/', './assets/site.css', './assets/site.js', './manifest.webmanifest', './assets/favicon-32.png', './assets/icon-192.png', './assets/valowish-mark.svg'];
+const SHELL = ['./', './index.html', './assets/site.css', './assets/site.js', './manifest.webmanifest', './assets/favicon-32.png', './assets/icon-192.png', './assets/valowish-mark.svg'];
 const MAX_IMAGES = 600;
 
 self.addEventListener('install', e => {
@@ -43,10 +43,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
-    // v65: each page (home, /legacy/, /app/, profile links) is cached as itself.
+    // v65: each page (home, /app/) is cached as itself.
     if (req.mode === 'navigate') {
       const path = url.pathname.replace(/\/VALOWISH\//, '/');
-      const fallback = path.startsWith('/legacy') || path.startsWith('/gamer') ? './legacy/' : path.startsWith('/app') ? './app/' : './index.html';
+      const fallback = /^\/(app|gamer|riot|collector|legacy)/.test(path) ? './app/' : './index.html';
       e.respondWith(networkFirst(req, APP_CACHE).catch(() => caches.open(APP_CACHE).then(c => c.match(fallback)).then(r => r || Response.error())));
       return;
     }

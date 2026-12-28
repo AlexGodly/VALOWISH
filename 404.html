@@ -1,2 +1,45 @@
 <!doctype html>
-<html lang="en"><head><script>(function(){var m=location.pathname.match(/\/collector\/([A-Za-z0-9_.]{3,20})\/?$/);if(m)location.replace('/VALOWISH/app/?collector='+encodeURIComponent(m[1].toLowerCase()));var k=location.pathname.match(/\/(?:priority|list|tierlist)\/([A-Za-z0-9]{6,16})\/?$/);if(k)location.replace('/VALOWISH/app/?share='+k[1])})()</script><base href="/VALOWISH/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080b10"><meta name="description" content="VALOWISH REBORN — Your VALORANT cosmetics command center"><title>VALOWISH by Alex Godly</title><link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?brand=18"><link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VALOWISH"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="./assets/main.css?v=147"><script src="./assets/engine.js?v=147" defer></script><script src="./assets/app.js?v=147" defer></script></head><body><div id="root"><div class="startup"><img src="./assets/valowish-mark.svg" width="110" height="110" alt="VALOWISH logo"><p class="startup-message">Loading VALOWISH</p><noscript>Enable JavaScript to use VALOWISH.</noscript></div></div><a href="/VALOWISH/" style="position:fixed;right:12px;bottom:12px;z-index:99999;padding:7px 12px;background:#ff4655;color:#fff;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:2px;text-decoration:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)">NEW WEBSITE ↗</a></body></html>
+<html lang="en">
+<head>
+<script>
+/* Links to profiles, lists and older addresses open in the web app. */
+(function () {
+  var app = '/VALOWISH/app/', p = location.pathname.replace(/^\/VALOWISH/, ''), q = location.search.replace(/^\?/, ''), m, to;
+  var more = q ? '&' + q : '';
+  if ((m = p.match(/^\/(?:gamer|riot)\/([^/]+)\/?$/))) to = app + '?gamer=' + m[1] + more;
+  else if ((m = p.match(/^\/collector\/([A-Za-z0-9_.]{3,20})\/?$/))) to = app + '?gamer=' + m[1].toLowerCase() + '&tab=cards';
+  else if ((m = p.match(/^\/(?:priority|list|tierlist)\/([A-Za-z0-9]{6,16})\/?$/))) to = app + '?share=' + m[1];
+  else if (/^\/legacy(\/|$)/.test(p)) to = app + location.search;
+  if (to) location.replace(to);
+  else document.documentElement.className = 'lost';
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1218">
+<meta name="description" content="VALOWISH by Alex Godly">
+<title>VALOWISH</title>
+<link rel="icon" type="image/svg+xml" href="/VALOWISH/assets/favicon.svg?brand=18">
+<style>
+html,body{height:100%;margin:0;background:#0b0f15;color:#ece8e1;font:16px/1.5 system-ui,sans-serif}
+body{display:grid;place-items:center;text-align:center}
+main{padding:24px}
+h1{font-size:30px;margin:18px 0 4px}
+p{margin:0 0 22px;color:#9aa4b2}
+a{display:inline-block;padding:13px 24px;background:#ff4655;color:#fff;font-weight:700;text-decoration:none}
+.text{display:none}
+.lost .text{display:block}
+</style>
+</head>
+<body>
+<main>
+  <img src="/VALOWISH/assets/valowish-mark.svg" width="92" height="92" alt="VALOWISH">
+  <div class="text">
+    <h1>There's nothing here</h1>
+    <p>This page doesn't exist, or the link is incomplete.</p>
+    <a href="/VALOWISH/">Go to VALOWISH</a>
+  </div>
+  <noscript><p>Turn on JavaScript to open this link.</p></noscript>
+</main>
+</body>
+</html>
