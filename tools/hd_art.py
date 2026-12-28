@@ -11,6 +11,7 @@ them in the website repo, served by GitHub Pages:
   data/hd/playercards/<uuid>.webp  536 x 1280 (2x)
   data/hd/playercards-wide/<uuid>.webp   904 x 256 (2x, the profile banner)
   data/hd/playercards-small/<uuid>.webp  512 x 512 (4x, the square picture)
+  data/hd/skins/<chroma uuid>.webp       3x (1536 wide), every gun skin variant
 
 Only new items are processed, so later runs take seconds. Run with
 SHARD=i TOTAL=n to split the work between jobs.
@@ -97,7 +98,7 @@ def load_model(path):
 
 
 @torch.inference_mode()
-def tiled(net, x, tile=128, pad=12):
+def tiled(net, x, tile=128, pad=12, al=None):
     """Runs the model tile by tile (with overlap) so big pictures fit in memory."""
     _, _, h, w = x.shape
     out = torch.zeros((1, 3, h * 4, w * 4))
@@ -105,6 +106,8 @@ def tiled(net, x, tile=128, pad=12):
         for left in range(0, w, tile):
             b, r = min(top + tile, h), min(left + tile, w)
             t0, l0, b0, r0 = max(top - pad, 0), max(left - pad, 0), min(b + pad, h), min(r + pad, w)
+            if al is not None and al[t0:b0, l0:r0].max() <= 0:
+                continue  # nothing to see here
             part = x[:, :, t0:b0, l0:r0]
             # Small edge tiles get reflected padding so the model sees context.
             ph, pw = max(0, 16 - part.shape[2]), max(0, 16 - part.shape[3])
@@ -135,7 +138,7 @@ def upscale4(net, img):
         fill = acc[..., :3] / np.maximum(acc[..., 3:4], 1e-4)
         rgb = np.where(al > 0, rgb, fill)
     x = torch.from_numpy(np.ascontiguousarray(rgb, dtype=np.float32)).permute(2, 0, 1)[None]
-    y = tiled(net, x)
+    y = tiled(net, x, al=al[..., 0])
     out = Image.fromarray((y[0].permute(1, 2, 0).numpy() * 255.0).round().astype(np.uint8), 'RGB')
     big_a = a.resize(out.size, Image.LANCZOS)
     out.putalpha(big_a)
@@ -165,6 +168,11 @@ def items():
             out.append(('playercards-wide', x['uuid'], x['wideArt']))
         if x.get('smallArt'):
             out.append(('playercards-small', x['uuid'], x['smallArt']))
+    for x in json.loads(get(API + 'weapons/skins'))['data']:
+        for c in x.get('chromas') or []:
+            u = c.get('fullRender') or c.get('displayIcon')
+            if u:
+                out.append(('skins', c['uuid'], u))
     return out
 
 
@@ -186,8 +194,10 @@ def main():
             big = upscale4(net, src)
             if kind in ('playercards', 'playercards-wide'):
                 big = big.resize((src.width * 2, src.height * 2), Image.LANCZOS)
+            if kind == 'skins':
+                big = big.resize((src.width * 3, src.height * 3), Image.LANCZOS)
             os.makedirs(os.path.join(OUT, kind), exist_ok=True)
-            big.save(os.path.join(OUT, kind, uuid + '.webp'), 'WEBP', quality=88, method=6, exact=False)
+            big.save(os.path.join(OUT, kind, uuid + '.webp'), 'WEBP', quality=80 if kind == 'skins' else 88, method=6, exact=False)
             done += 1
             if done % 25 == 0:
                 print(f'{done}/{len(todo)} in {time.time() - t0:.0f}s', flush=True)

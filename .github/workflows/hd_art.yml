@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +29,7 @@ jobs:
       - name: Upscale new pictures
         env:
           SHARD: ${{ matrix.shard }}
-          TOTAL: 6
+          TOTAL: 12
           BUDGET_MIN: 300
         run: python tools/hd_art.py
       - uses: actions/upload-artifact@v4
