@@ -553,4 +553,28 @@ begin
 end;
 $$;
 
+-- 3) Badges: the ones you switched off never leave the server, the rest come in
+--    your order. You still see all of yours where you choose them.
+create or replace function public.vw_badges(uid uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  with me as (
+    select nullif(v.data->>'badge', '') as p,
+           case when jsonb_typeof(v.data->'badgesOff') = 'array' then v.data->'badgesOff' else '[]'::jsonb end as off,
+           case when jsonb_typeof(v.data->'badgeOrder') = 'array' then v.data->'badgeOrder' else '[]'::jsonb end as ord
+      from public.valowish_data v where v.user_id = uid)
+  select coalesce(jsonb_agg(ub.badge order by (ub.badge = (select p from me)) desc nulls last,
+                            (select o.n from me, jsonb_array_elements_text(me.ord) with ordinality as o(b, n) where o.b = ub.badge limit 1) nulls last,
+                            ub.given_at, ub.badge), '[]'::jsonb)
+    from public.vw_user_badges ub
+   where ub.user_id = uid and not coalesce((select me.off ? ub.badge from me), false);
+$$;
+revoke all on function public.vw_badges(uuid) from public, anon, authenticated;
+
+create or replace function public.vw_my_badges()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(ub.badge order by ub.given_at, ub.badge), '[]'::jsonb) from public.vw_user_badges ub where ub.user_id = auth.uid();
+$$;
+revoke all on function public.vw_my_badges() from public, anon;
+grant execute on function public.vw_my_badges() to authenticated;
+
 select 'ok' as v38;
