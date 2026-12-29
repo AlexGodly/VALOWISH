@@ -191,6 +191,13 @@ def main():
             break
         try:
             src = Image.open(io.BytesIO(get(url)))
+            if src.width * src.height > 700_000:
+                # Riot made this one large already: the model would run out of memory.
+                print(f'large already: {kind} {uuid} {src.size}', flush=True)
+                src.thumbnail((2048, 2048), Image.LANCZOS)
+                os.makedirs(os.path.join(OUT, kind), exist_ok=True)
+                src.save(os.path.join(OUT, kind, uuid + '.webp'), 'WEBP', quality=88, method=4, exact=False)
+                continue
             big = upscale4(net, src)
             if kind in ('playercards', 'playercards-wide'):
                 big = big.resize((src.width * 2, src.height * 2), Image.LANCZOS)
