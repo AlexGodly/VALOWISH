@@ -248248,8 +248248,9 @@ A.cHg.prototype={
 $2(a,b){var s,r,q,p,o,n,m,l,k,j=this,i=null,h=j.a,g=!1
 if(h.a.r){s=j.b.length
 if(s!==0){r=b.b
-if(isFinite(r)){s=r/s
-s=s>=(j.c?118:128)&&s<=420}else s=g
+if(isFinite(r)){q=j.c?118:128
+q=r/s>=q
+s=q}else s=g
 g=s}}s=t.p
 r=A.a([],s)
 if(h.r!=null){q=h.w&&!A.an(a,B.LZ,t.w).w.ax?B.w_:B.bO
