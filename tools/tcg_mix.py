@@ -6,10 +6,15 @@ phone to download every full list for that would be 22 MB, so this writes 6 smal
 files (data/tcg/mix/0.json to 5.json) with a random handful of every game. The
 shop uses the next file every 2 months. Cards are picked by a hash, so adding new
 cards to a game barely changes a file.
+
+The Vault, its bundles and the daily drops deal from the same file for everyone,
+so a card game added in the middle of a file's 2 months is written under "later":
+apps use it in your own shop at once, and in the shared places from the next file.
 """
 import hashlib
 import json
 import pathlib
+from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'tcg'
 SLOTS, RANDOM, RARE = 6, 112, 24
@@ -29,7 +34,13 @@ def main():
         j = json.loads(f.read_text())
         if len(j.get('cards') or []) >= 20:
             games[j.get('id') or f.stem] = j
+    t = datetime.now(timezone.utc)
+    period = (t.year * 12 + t.month - 1) // 2
     for slot in range(SLOTS):
+        f = out / f'{slot}.json'
+        was = json.loads(f.read_text()) if f.exists() else {}
+        # The file in use now keeps the games it started with.
+        start = set(was.get('games') or {}) if slot == period % SLOTS and was.get('period', period) == period else set()
         mix = {}
         for gid, j in games.items():
             img = j.get('img') or ''
@@ -53,9 +64,10 @@ def main():
                     r[2] = seen[s]
                 cards.append(r)
             mix[gid] = {'img': img, 'thumb': j.get('thumb') or '', 'sets': sets, 'rarities': j.get('rarities') or [], 'cards': cards}
-        text = json.dumps({'v': 1, 'games': mix}, ensure_ascii=False, separators=(',', ':'))
-        (out / f'{slot}.json').write_text(text)
-        print(slot, len(mix), 'games', sum(len(g['cards']) for g in mix.values()), 'cards', len(text) // 1024, 'KB')
+        later = {g: mix.pop(g) for g in list(mix) if start and g not in start}
+        text = json.dumps({'v': 1, **({'period': period} if slot == period % SLOTS else {}), 'games': mix, **({'later': later} if later else {})}, ensure_ascii=False, separators=(',', ':'))
+        f.write_text(text)
+        print(slot, len(mix), 'games,', len(later), 'later,', sum(len(g['cards']) for g in mix.values()), 'cards', len(text) // 1024, 'KB')
 
 
 if __name__ == '__main__':

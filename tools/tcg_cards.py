@@ -818,6 +818,128 @@ def fortnite_mark_cropped(gid, rows):
 CUSTOM.update({'Fortnite Cosmetics': fortnite_game})
 
 
+# 43.1: fan-made card games (Gaichu's open database) and four older ones from fan
+# databases for Cockatrice. Their pictures come through the free wsrv.nl image
+# service: some of those servers are http only or don't let websites load them.
+GAICHU = 'https://raw.githubusercontent.com/Gaichuuu/gaichu-tcg-database/main/data'
+GAICHU_GAMES = {'WrennyMoo': 'wm', 'Tygadu': 'tygadu', 'After Skool Hobby': 'ash', 'OpenZoo': 'oz', 'Somethingmon': 'sm', 'Disgruntled Games': 'disgruntled'}
+XML_GAMES = {
+    'Fire Emblem Cipher': 'https://raw.githubusercontent.com/LunyaticCat/cipher-cockatrice-converter/main/cipher.xml',
+    'Vs. System 2PCG': 'https://raw.githubusercontent.com/peterjschroeder/cockatrice-custom-sets/main/customsets/Vs.%20System%202PCG.xml',
+    'The Simpsons TCG': 'https://raw.githubusercontent.com/peterjschroeder/cockatrice-custom-sets/main/customsets/The%20Simpsons%20TCG.xml',
+    'Saint Seiya CCG': 'https://raw.githubusercontent.com/ARKMe/Cockatrice_CDZ/main/I%20Cavalieri%20Dello%20Zodiaco.xml',
+}
+
+
+def via(url, w=800):
+    """A picture through wsrv.nl, as a light webp."""
+    return f"https://wsrv.nl/?url={urllib.parse.quote(url.split('?')[0], safe='')}&w={w}&output=webp"
+
+
+def pictures_open(rows, gid, need=0.7):
+    """Whether most of a few pictures open, before a game is added."""
+    pick = rows[::max(1, len(rows) // 12)][:12]
+    ok = 0
+    for r in pick:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(r[4], headers={'User-Agent': 'Mozilla/5.0 VALOWISH'}), timeout=40) as x:
+                ok += x.status == 200 and x.headers.get('Content-Type', '').startswith('image/')
+        except Exception as e:
+            print(f'  {gid}: {r[4][:120]} {str(e)[:60]}')
+        time.sleep(0.4)
+    print(f'  {gid}: {ok} of {len(pick)} pictures open')
+    return pick and ok >= len(pick) * need
+
+
+def _plain(v):
+    return (v.get('en') or next(iter(v.values()), '')) if isinstance(v, dict) else (v or '')
+
+
+def gaichu_game(gid, name, color):
+    base = GAICHU_GAMES[name]
+    l = get(f'{GAICHU}/{base}/cards.json') or []
+    sets = {x['id']: _plain(x.get('name')) for x in get(f'{GAICHU}/sets.json') or []}
+    rows, number = [], {}
+    for c in l:
+        img = c.get('image') or ''
+        if not img or '*' in img:  # no picture yet
+            continue
+        sid = (c.get('set_ids') or [''])[0]
+        cid = re.sub(r'[^a-z0-9-]', '', str(c['id']).lower())[:13]
+        rar = c.get('rarity') or 'Common'
+        if c.get('variant') and c['variant'] != 'Normal':
+            rar += f" {c['variant']}"
+        title = _plain(c.get('name'))
+        if c.get('parody') and c['parody'] != title:
+            title += f" ({_plain(c['parody'])})"
+        rows.append((cid, title, sets.get(sid, 'Set One'), rar, via(img)))
+        by = ', '.join(c.get('illustrators') or [])
+        number[cid] = f"{c.get('number') or ''}" + (f', art by {by}' if by else '')
+    if not pictures_open(rows, gid):
+        return None
+
+    def t(r):
+        r = r.lower()
+        return 6 if r.startswith('ssr') or 'secret' in r else 5 if r.startswith('sr') or 'gold' in r or 'reverse' in r else 4 if 'promo' in r or 'rare holo' in r else 3 if 'rare' in r or 'silver' in r or 'holo' in r else 2 if 'bronze' in r else 1
+    g = simple_game(gid, name, color, rows, t)
+    for r in g['cards']:
+        r[4] = number.get(r[0], '')
+    return g
+
+
+XML_TIERS = {
+    'Fire Emblem Cipher': {'N': 1, 'HN': 2, 'ST': 2, 'PR': 3, 'R': 3, 'ST+': 4, 'N+X': 4, 'HNX': 4, 'SR': 4, 'PRr': 4, 'R+': 5, 'R+X': 5, 'PR+': 5, 'HR': 6, 'SR+': 6},
+    'The Simpsons TCG': {'common': 1, 'rare': 4, 'P': 5},
+}
+
+
+def xml_game(gid, name, color):
+    import xml.etree.ElementTree as E
+    with urllib.request.urlopen(urllib.request.Request(XML_GAMES[name], headers=dict(UA)), timeout=90) as r:
+        root = E.fromstring(r.read())
+    long = {s.findtext('name'): s.findtext('longname') for s in root.findall('.//sets/set')}
+    rows, seen = [], set()
+    for c in root.findall('.//cards/card'):
+        title = re.sub(r'^\[CDZ\]\s*|\s*\([a-z0-9]+-[0-9a-z]+\)$', '', c.findtext('name') or '')
+        kind = c.findtext('prop/maintype') or ''
+        for st in c.findall('set'):
+            url = st.get('picURL') or st.get('picurl') or ''
+            if not url:
+                continue
+            cid = re.sub(r'[^a-zA-Z0-9]+', '-', urllib.parse.unquote('/'.join(url.split('/')[-2:] if name == 'Saint Seiya CCG' else url.split('/')[-1:])).rsplit('.', 1)[0] if '.' in url.split('/')[-1] else url.split('/')[-1]).strip('-').lower()
+            cid = cid.replace('-sample', '')
+            if cid in seen:
+                continue
+            seen.add(cid)
+            code = (st.text or '').strip()
+            rar = (st.get('rarity') or '').strip()
+            if not rar:
+                rar = 'Gold Saints' if code == 'oro' else kind or 'Card'
+            rows.append((cid, title, long.get(code) or code, rar, via(url)))
+    if not pictures_open(rows, gid):
+        return None
+    fixed = XML_TIERS.get(name)
+
+    def t(r):
+        if fixed:
+            return fixed.get(r, 3)
+        low = r.lower()
+        return 5 if 'main character' in low or 'gold saints' in low else 4 if 'cavalier' in low else 3 if 'supporting' in low or 'tecnica' in low else 2 if 'plot' in low or 'fato' in low else 1
+    g = simple_game(gid, name, color, rows, t)
+    names = {'common': 'Common', 'rare': 'Rare', 'P': 'Promo'}
+    for r in g['rarities']:
+        r[0] = names.get(r[0], r[0])
+    for r in g['cards']:
+        # These two have no numbers of their own.
+        r[4] = '' if name in ('The Simpsons TCG', 'Saint Seiya CCG') else r[0].upper()
+    return g
+
+
+CUSTOM.update({n: gaichu_game for n in GAICHU_GAMES})
+CUSTOM.update({n: xml_game for n in XML_GAMES})
+NEW_GAMES += [*GAICHU_GAMES, *XML_GAMES]
+
+
 def write_game(g, gid, name, color, now, index):
     path = os.path.join(OUT, f'{gid}.json')
     if g and g['cards']:
