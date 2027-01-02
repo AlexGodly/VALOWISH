@@ -91,6 +91,9 @@ h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line
 .a-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 8px; }
 .wide .a-top { grid-column: 1 / -1; border-bottom: 1px solid #1c2833; padding: 10px 14px 10px 40px; }
 .a-plates { display: flex; flex-wrap: wrap; flex: 1; }
+.app:not(.wide) .a-top { position: relative; }
+.app:not(.wide) .pl.riot { margin-right: 36px; }
+.app:not(.wide) .a-bell { position: absolute; right: 12px; top: 12px; }
 .pl { display: flex; align-items: center; height: 30px; padding: 0 14px 0 16px; font: 900 15px/1 'Barlow Condensed', sans-serif; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); margin-right: -4px; }
 .pl i { font-style: normal; color: #c3cbd5; font-size: 12px; margin-left: 4px; }
 .pl.me { background: linear-gradient(90deg, #6a5735, #8f7746); }
@@ -98,7 +101,7 @@ h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line
 .pl.coin { gap: 10px; background: #253341; }
 .pl.coin b:first-child { color: var(--gold); }
 .app:not(.wide) .pl.riot { flex: 1; }
-.app:not(.wide) .pl.coin { flex-basis: 100%; height: 24px; justify-content: space-around; margin-top: 3px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px)); }
+.app:not(.wide) .pl.coin { flex-basis: 100%; height: 27px; justify-content: space-around; margin: 6px 0 0; clip-path: none; background: rgba(230, 197, 153, .1); border: 1px solid #4a3a28; }
 .a-bell { width: 30px; height: 30px; background: #253341; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
 .a-nav { display: flex; }
 .app:not(.wide) .a-nav { order: 3; margin: 6px 12px 14px; background: #16212c; justify-content: space-between; padding: 5px; }
@@ -299,6 +302,7 @@ h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line
 @media (max-width: 900px) {
   .top nav { display: none; }
   .top { gap: 12px; justify-content: space-between; }
+  .top .btn { white-space: nowrap; font-size: 15px; padding: 0 13px; }
   .hero { align-items: end; }
   .hero::before { right: -30%; width: 120%; bottom: 46%; opacity: .92; }
   .hero-art::after { background: linear-gradient(0deg, var(--ink) 46%, rgba(15, 25, 35, .3)); }
