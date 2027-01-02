@@ -91,7 +91,7 @@
     for (const el of shells) {
       const f = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset : null;
       const key = f && f.do ? '[data-do="' + f.do + '"]' + (f.i != null ? '[data-i="' + f.i + '"]' : '') + (f.a != null ? '[data-a="' + f.a + '"]' : '') : null;
-      el.innerHTML = '<div class="a-top"><div class="a-plates"><span class="pl me">Alex</span><span class="pl riot">ALEX <i>#Godly</i></span><span class="pl coin"><b>' + fmt(S.vp) + '</b><b>200</b><b>2,405</b></span></div><span class="a-bell" aria-hidden="true"></span></div>' +
+      el.innerHTML = '<div class="a-top"><div class="a-plates"><span class="pl me">Alex</span><span class="pl riot">ALEX <i>#Godly</i></span><span class="pl coin"><b>' + fmt(S.vp) + '</b><b>200</b><b>2,405</b></span><span class="pl ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17Zm4 4h4"/></svg></span><span class="pl ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h12v9H8l-4 3V5Zm15 4v11l-4-3H9"/></svg></span><span class="pl ic end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><circle cx="12" cy="12" r="2.5"/></svg></span></div></div>' +
         '<nav class="a-nav" aria-label="Demo pages">' + PAGES.map(p => '<button data-do="page" data-i="' + p[0] + '" aria-current="' + (S.page === p[0] ? 'page' : 'false') + '" aria-label="' + p[1] + '">' + svg(p[0]) + '</button>').join('') + '</nav><div class="a-page a-' + S.page + '">' + views[S.page]() + '</div>';
       if (key) { const b = el.querySelector(key); if (b) b.focus({ preventScroll: true }); }
     }
