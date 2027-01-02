@@ -15,7 +15,10 @@ BAD = {'Nudity', 'Ahegao', 'Incest', 'Prostitution', 'Rape', 'Sexual Abuse', 'Bo
 NEVER = {'Loli', 'Shota', 'Twincest'}
 SAME = {'SEQUEL', 'PREQUEL', 'PARENT', 'SIDE_STORY', 'ALTERNATIVE', 'SPIN_OFF', 'SUMMARY', 'COMPILATION', 'CONTAINS'}
 # Later parts of a show that isn't in the list itself, and shows left out by hand.
-SKIP = {101291, 98291, 195539, 98251, 98320, 97996, 8675, 105914, 15225, 99540, 21509, 131548, 20047, 6573, 20767, 151380, 111852, 21104, 8888, 10495, 21088, 114195, 488, 98439, 101371, 5030, 11179, 5177, 21472, 189987, 199588, 20677, 154214, 10155, 97857, 156023, 10456, 11761, 201514}
+SKIP = {101291, 21875, 195539, 98251, 98320, 97996, 8675, 105914, 15225, 99540, 21509, 131548, 20047, 6573, 20767, 151380, 111852, 21104, 8888, 10495, 21088, 114195, 488, 98439, 101371, 5030, 11179, 5177, 21472, 189987, 199588, 20677, 154214, 10155, 97857, 156023, 10456, 11761, 201514}
+
+# The same show under another name.
+PARTS = ('Free! -Dive', 'ARIA The ORIGINATION', 'Seitokai Yakuindomo', 'YuruYuri', 'Love, Election and Chocolate')
 
 
 def ask(query):
@@ -33,7 +36,7 @@ def name(m):
     t = (m['title']['english'] or m['title']['romaji']).strip()
     t = re.sub(r'\s*\((TV|\d{4})\)(\s*Seasons? .*)?$', '', t)
     t = re.sub(r'\s+Part I$|\s+The Animation$|\s+the Animation$', '', t) if len(t) > 24 else t
-    return t.replace('’', "'").replace('：', ': ')
+    return t.rstrip(' :').replace('’', "'").replace('：', ': ')
 
 
 book = json.load(open(FILE, encoding='utf8'))
@@ -66,7 +69,10 @@ period = (now.year * 12 + now.month - 1) // 2
 new = []
 for m in found:
     g = top(m['id'])
-    if g in have or m['id'] in SKIP:
+    if g in have:
+        continue
+    if m['id'] in SKIP or any(x in str(m['title']) for x in PARTS):
+        have.add(g)
         continue
     if any(t['name'] in NEVER or (t['name'] in BAD and t['rank'] >= 20) for t in m['tags']):
         have.add(g)
