@@ -2,7 +2,7 @@ name: More anime shows
 on:
   push:
     branches: [more-shows]
-    paths: [tools/anime_shows.py]
+    paths: [tools/anime_casts.py]
   workflow_dispatch:
     inputs:
       add:
@@ -13,16 +13,17 @@ permissions:
 jobs:
   shows:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python tools/anime_shows.py ${{ inputs.add || '500' }}
+      - run: python tools/anime_shows.py ${{ inputs.add || '300' }}
+      - run: python tools/anime_casts.py
       - name: Save the list
         run: |
-          git add data/tcg/anime.json
+          git add data/tcg/anime.json data/tcg/ani
           git diff --cached --quiet && { echo "No new shows"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

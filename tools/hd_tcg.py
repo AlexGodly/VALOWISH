@@ -61,6 +61,8 @@ def link():
             else:
                 row.append(TCG.format(s))
         j['img'] = f'{SITE}/{game}/{{id}}.webp'
+        # Small cards use it too: the shop's own small picture is the blurry scan.
+        j['thumb'] = ''
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(j, f, ensure_ascii=False, separators=(',', ':'))
         print(f'{game}: {n} cards with a sharp picture')
