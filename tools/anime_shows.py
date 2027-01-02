@@ -4,7 +4,7 @@ Only the list of shows is kept (number, name, colour, poster). Every season,
 film and special of a show counts as the same show. Left out: anything AniList
 marks as adult or with sexual tags, and the ones in SKIP.
 
-    python3 tools/anime_shows.py 500
+    python3 tools/anime_shows.py 100
 """
 import json, re, sys, time, urllib.request
 from datetime import datetime, timezone

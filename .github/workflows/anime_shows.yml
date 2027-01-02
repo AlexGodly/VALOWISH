@@ -1,6 +1,7 @@
 name: More anime shows
 on:
   push:
+    branches: [shows45]
     paths: [tools/anime_shows.py]
   workflow_dispatch:
     inputs:
@@ -8,7 +9,7 @@ on:
         description: How many new shows
         default: '100'
 permissions:
-  contents: read
+  contents: write
 jobs:
   shows:
     runs-on: ubuntu-latest
@@ -19,8 +20,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/anime_shows.py ${{ inputs.add || '500' }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: anime
-          path: data/tcg/anime.json
-          retention-days: 3
+      - name: Save the list
+        run: |
+          git add data/tcg/anime.json
+          git diff --cached --quiet && { echo "No new shows"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "More anime shows"
+          git pull --rebase -q
+          git push
