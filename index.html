@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0e1218">
+<meta name="theme-color" content="#0f1923">
 <meta name="description" content="VALOWISH by Alex Godly: your VALORANT store, collection, live games, friends and every Riot account in one app for Android, iPhone, Windows, Mac, Linux and the web.">
-<title>VALOWISH — Your VALORANT, every account, one app</title>
+<title>VALOWISH: your VALORANT, every account, one app</title>
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?brand=18">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -13,92 +13,112 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/site.css?v=158">
-<script src="./assets/site.js?v=158" defer></script>
+<link rel="stylesheet" href="./assets/site.css?v=159">
+<script src="./assets/site.js?v=159" defer></script>
+<script src="./assets/demo.js?v=159" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="./" aria-label="VALOWISH home"><img src="./assets/valowish-mark.svg" width="30" height="30" alt=""><span>VALOWISH</span></a>
   <nav aria-label="Main">
+    <a href="#try">Try it</a>
     <a href="#features">Features</a>
     <a href="#download">Download</a>
     <!-- Live add-on hidden for now: <a href="#overwolf">Live add-on</a> -->
-    <a href="#web">Web app</a>
   </nav>
-  <a class="btn small" href="./app/">Sign in</a>
+  <a class="btn small" href="./app/">Open the web app</a>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-art" id="heroArt" aria-hidden="true"></div>
-    <div class="hero-copy">
-      <h1 id="hero-title">Your VALORANT.<br>Every account.<br>One app.</h1>
-      <p class="lede">Today's store and Night Market, your collection and wishlist, live games with every player's rank, your friends and chats from all your Riot accounts — on your phone, your PC and the web.</p>
-      <div class="cta">
-        <a class="btn" id="mainDownload" href="#download">Download VALOWISH</a>
-        <a class="btn ghost" href="./app/">Open in your browser</a>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <h1 id="hero-title">Your VALORANT.<br>Every account.<br>One app.</h1>
+        <p class="lede">See today's store and Night Market for every Riot account, who you're up against in a live game, and everything you own. On your phone, your computer and the web.</p>
+        <div class="cta">
+          <a class="btn" id="mainDownload" href="#download">Download VALOWISH</a>
+          <a class="btn ghost" href="#try">Try it here</a>
+        </div>
+        <p class="release" id="releaseLine">Checking the latest version…</p>
       </div>
-      <p class="release" id="releaseLine">Checking the latest version…</p>
+      <figure class="hero-skin" id="heroSkin" aria-hidden="true"><img alt="" id="heroGun"></figure>
     </div>
     <p class="art-credit" id="artCredit" aria-live="polite"></p>
   </section>
 
+  <section class="try" id="try" aria-labelledby="try-title">
+    <div class="try-head">
+      <h2 id="try-title">Tap around</h2>
+      <p>This is a small copy of the app with sample data. What you tap on the phone shows on the computer too, like it does with your account.</p>
+      <div class="shells" role="group" aria-label="Which screen to show">
+        <button data-shell="phone" aria-pressed="true">Phone</button><button data-shell="computer" aria-pressed="false">Computer</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <div class="tour" role="tablist" aria-label="Parts of the app" aria-orientation="vertical">
+        <button role="tab" data-tour="store" aria-selected="true"><b>Store</b><span data-about="store">Your real daily offers and Night Market for every account, face down until you turn them. Mark what you want, and you hear about it the day it shows up.</span></button>
+        <button role="tab" data-tour="live" aria-selected="false"><b>Live games</b><span data-about="live" hidden>Everyone's rank, peak, level, party and skins, from agent select to the last round.</span></button>
+        <button role="tab" data-tour="cards" aria-selected="false"><b>Cards</b><span data-about="cards" hidden>Open packs of every VALORANT skin and accessory, 78 card games and the characters of 900 anime shows. Trade and sell them to other players.</span></button>
+        <button role="tab" data-tour="play" aria-selected="false"><b>Play together</b><span data-about="play" hidden>Minigames and gambling tables for 2 to 8 players, in the same round, for WishCoins that are only for fun.</span></button>
+        <button role="tab" data-tour="profile" aria-selected="false"><b>Profile</b><span data-about="profile" hidden>One page with your store, collection, rank, cards and stats. You choose every part that shows, and its order.</span></button>
+      </div>
+      <div class="stage" data-show="phone">
+        <div class="slab" aria-hidden="true"></div>
+        <div class="computer"><div class="c-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="app wide" data-app></div></div>
+        <div class="phone"><div class="app" data-app></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="features" id="features" aria-labelledby="features-title">
-    <h2 id="features-title">What VALOWISH does</h2>
+    <h2 id="features-title">Everything in it</h2>
     <div class="areas">
-      <article class="area">
-        <h3>Store</h3>
+      <details class="area" open>
+        <summary><h3>Store and collection</h3></summary>
         <dl>
-          <dt>Daily store and Night Market</dt><dd>Your real offers for every Riot account, with prices, editions and what's on your wishlist.</dd>
-          <dt>Store history</dt><dd>Every day you've seen, swipe through them, and see when a skin you want last showed up.</dd>
-          <dt>Alerts</dt><dd>A notification when something from your wishlist is in your store or the Night Market opens.</dd>
-        </dl>
-      </article>
-      <article class="area">
-        <h3>Collection and plans</h3>
-        <dl>
+          <dt>Store history</dt><dd>Every day you've seen, and when a skin you want last showed up.</dd>
+          <dt>Alerts</dt><dd>A notification when something from your wishlist is in your store, or the Night Market opens.</dd>
           <dt>Collection and wishlist</dt><dd>Every skin, buddy, card, spray, title and flex, owned or wanted, with priority lists and tiers.</dd>
-          <dt>Loadouts</dt><dd>Your current loadout from the game, saved presets and variants for every weapon.</dd>
-          <dt>Money spent</dt><dd>Purchases by week, month and year, with what each VP actually cost you.</dd>
+          <dt>Loadouts</dt><dd>Your loadout from the game, saved presets, and variants for every weapon.</dd>
+          <dt>Money spent</dt><dd>Purchases by week, month and year, in your own currency.</dd>
         </dl>
-      </article>
-      <article class="area">
-        <h3>Live and social</h3>
+      </details>
+      <details class="area">
+        <summary><h3>Games, friends and stats</h3></summary>
         <dl>
-          <dt>Live games</dt><dd>Every player's rank, peak, level, party and skins in agent select and in the match, hidden names included.</dd>
-          <dt>Friends and chat</dt><dd>Riot friends, messages and Riot Mail, with notifications from all your accounts, even the ones you're not on.</dd>
-          <dt>Advanced stats</dt><dd>Your numbers like tracker.gg: damage per round, K/D, headshot %, KAST, clutches, agents, maps and weapons, from Riot or from your tracker.gg profile.</dd>
-          <dt>Find any player</dt><dd>Type a Riot ID to see their rank, matches and agents, from the Riot tab.</dd>
-          <dt>Discord status</dt><dd>Playing VALORANT on your Discord profile with the map, mode, agent or rank, live score and party, in place of the game's plain status.</dd>
+          <dt>Friends and chat</dt><dd>Riot friends and messages from all your accounts, even the ones you're not on.</dd>
+          <dt>Stats</dt><dd>Damage per round, K/D, headshots, clutches, agents, maps and weapons, from Riot or your tracker.gg profile.</dd>
+          <dt>Find any player</dt><dd>Type a Riot ID to see their rank, matches and agents.</dd>
+          <dt>Discord status</dt><dd>The map, mode, agent or rank, live score and party on your Discord profile.</dd>
         </dl>
-      </article>
-      <article class="area">
-        <h3>Profile and sharing</h3>
+      </details>
+      <details class="area">
+        <summary><h3>Cards and minigames</h3></summary>
         <dl>
-          <dt>Your page</dt><dd>A link anyone can open with your collection, store, loadouts and lists — only what you choose to share.</dd>
-          <dt>VALOWISH friends</dt><dd>Add people who use VALOWISH and see each other's pages.</dd>
+          <dt>Minigames</dt><dd>Quizzes, a Shooting Range, a Spike timer and a Daily five pay WishCoins and XP. So do your real matches.</dd>
+          <dt>Card shop</dt><dd>A daily store, a Night Market, packs, cases, a Vault, and a market where players sell to each other.</dd>
+          <dt>Multiplayer</dt><dd>Play with friends, find players, or start right away with bots.</dd>
+          <dt>Skin World Cup</dt><dd>Put up to 64 skins head to head until one is left, and share the link.</dd>
+        </dl>
+      </details>
+      <details class="area">
+        <summary><h3>Tools for the game</h3></summary>
+        <dl>
+          <dt>Crosshairs</dt><dd>A full editor and a library of 300+ pro and fun ones. Copy any code straight into VALORANT.</dd>
+          <dt>Playbook</dt><dd>Draw strats step by step on any map, then share them as GIFs or links.</dd>
+          <dt>Know the game</dt><dd>Weapon stats side by side, a glossary, and every error code with its fix.</dd>
           <dt>Battle passes</dt><dd>Every pass and reward the way the game shows them, with your progress.</dd>
         </dl>
-      </article>
-      <article class="area">
-        <h3>Play and strats</h3>
-        <dl>
-          <dt>Minigames and WishCoins</dt><dd>13 games, a Daily five and Quiz Show earn WishCoins and XP, along with daily check-ins and your VALORANT matches, checkpoints, weekly missions and battle pass. Spend them on collectible cards of every skin and accessory, plus 17 other card games if you want, like Pokémon, Magic, Yu-Gi-Oh! and One Piece, in a daily store, a weekly Night Market, packs and monthly packages, and compare collections with friends.</dd>
-          <dt>Store draws</dt><dd>Roll your own Daily Store or Night Market from all skins, your wishlist or what you don't own, with the real reveal.</dd>
-          <dt>Crosshairs</dt><dd>A full editor and a library of 300+ pro and fun ones, no Riot account needed. Copy any code straight into VALORANT.</dd>
-          <dt>Playbook</dt><dd>Draw strats step by step on any map, then share them as GIFs or links.</dd>
-          <dt>Know the game</dt><dd>Full weapon stats with compare, a glossary of 165 terms, every error code with its fix, and chat commands.</dd>
-          <dt>Skin World Cup</dt><dd>Put 4 to 64 skins head to head and pick until one is left. Share it with friends as a link that never expires.</dd>
-        </dl>
-      </article>
+      </details>
     </div>
   </section>
 
   <section class="download" id="download" aria-labelledby="download-title">
     <div class="download-head">
       <h2 id="download-title">Download</h2>
-      <p id="downloadNote">Free, for every platform. Each download comes straight from the latest release.</p>
+      <p id="downloadNote">Free on every platform, always the latest version.</p>
     </div>
     <ul class="platforms" id="platforms">
       <li class="platform" data-os="android"><h3>Android</h3><p>Phones and tablets, Android 7 and newer.</p><div class="files"></div></li>

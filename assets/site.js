@@ -114,11 +114,18 @@
     for (const box of document.querySelectorAll('.files')) box.innerHTML = '<a class="file" href="https://github.com/' + REPO + '/releases/latest"><b>Releases</b><small>Open on GitHub</small></a>';
   });
 
-  // Hero art: a real bundle from the game, a different one each visit.
+  // Hero art: a real bundle and one of its guns, a different one each visit.
+  const M = 'https://media.valorant-api.com/';
+  const HERO = [
+    ['Reaver', '2bd28382-48c6-8579-83e8-e9b64b783de3'], ['Prime', 'a26e0d1d-4886-7d62-6b4f-1996e706463d'],
+    ['Glitchpop', '7dd3f7d8-455b-bc3a-94b8-af9fba0bebed'], ['Elderflame', '61583c81-4332-ff81-2ede-2a8248863c80'],
+    ['Singularity', '36d14ec2-4376-a355-ad98-bdbc9b4b9e9a'], ['Oni', '6096a66f-43d2-d4ad-6421-84aee3386921'],
+  ];
+  const hero = HERO[Math.floor(Math.random() * HERO.length)];
+  $('#heroGun').src = M + 'weaponskinchromas/' + hero[1] + '/fullrender.png';
   fetch('https://valorant-api.com/v1/bundles').then(r => r.json()).then(j => {
-    const list = (j.data || []).filter(b => b.displayIcon && b.displayName);
-    if (!list.length) return;
-    const pick = list[Math.floor(Math.random() * Math.min(list.length, 60)) + Math.max(0, list.length - 60)] || list[list.length - 1];
+    const pick = (j.data || []).find(b => b.displayIcon && b.displayName === hero[0]);
+    if (!pick) return;
     const img = new Image();
     img.onload = () => {
       $('#heroArt').style.backgroundImage = 'url("' + img.src + '")';
