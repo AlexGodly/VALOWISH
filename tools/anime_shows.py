@@ -51,7 +51,7 @@ def top(x):
 found, page = [], 1
 need = 2 * (len(book['shows']) + ADD) + 400
 while len(found) < need:
-    d = ask('{Page(page:%d,perPage:50){media(type:ANIME,sort:[POPULARITY_DESC],isAdult:false,genre_not_in:["Ecchi","Hentai"],format_in:[TV,MOVIE,ONA,TV_SHORT,OVA]){id title{english romaji}coverImage{medium color}tags{name rank}characters(perPage:1){pageInfo{hasNextPage}nodes{id}}relations{edges{relationType node{id type}}}}}}' % page)
+    d = ask('{Page(page:%d,perPage:50){media(type:ANIME,sort:[POPULARITY_DESC],isAdult:false,genre_not_in:["Ecchi","Hentai"],format_in:[TV,MOVIE,ONA,TV_SHORT,OVA]){id title{english romaji}coverImage{large color}tags{name rank}characters(perPage:1){pageInfo{hasNextPage}nodes{id}}relations{edges{relationType node{id type}}}}}}' % page)
     found += d['Page']['media']
     page += 1
     time.sleep(2.4)
@@ -71,13 +71,13 @@ for m in found:
     if any(t['name'] in NEVER or (t['name'] in BAD and t['rank'] >= 20) for t in m['tags']):
         have.add(g)
         continue
-    n, pic = name(m), m['coverImage']['medium'] or ''
-    if not m['characters']['nodes'] or not m['characters']['pageInfo']['hasNextPage'] or not pic.startswith(book['cover']) or 'default' in pic or n.lower() in names:
+    n, pic = name(m), (m['coverImage']['large'] or '').split('/')[-1]
+    if not m['characters']['nodes'] or not m['characters']['pageInfo']['hasNextPage'] or not pic or 'default' in pic or n.lower() in names:
         continue
     have.add(g)
     names.add(n.lower())
     # The last number: the 2 months it came in. Shops deal it from the next ones.
-    new.append([m['id'], n, m['coverImage']['color'] or '#8a8f99', pic[len(book['cover']):], period])
+    new.append([m['id'], n, m['coverImage']['color'] or '#8a8f99', pic, period])
     if len(new) == ADD:
         break
 rows = book['shows'] + new
