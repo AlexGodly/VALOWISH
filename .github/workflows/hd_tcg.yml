@@ -1,0 +1,64 @@
+name: Sharp card pictures
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  push:
+    branches: [main]
+    paths: [tools/hd_tcg.py, .github/workflows/hd_tcg.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: valowish-hd-tcg
+  cancel-in-progress: false
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install --quiet numpy pillow torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - name: Upscale new pictures
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: 12
+          BUDGET_MIN: 200
+        run: python tools/hd_tcg.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hdt-${{ matrix.shard }}
+          path: data/hd/tcg
+          if-no-files-found: ignore
+          retention-days: 1
+  save:
+    needs: upscale
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/hd
+          pattern: hdt-*
+      - name: Save new pictures
+        run: |
+          mkdir -p data/hd/tcg
+          for d in /tmp/hd/hdt-*; do [ -d "$d" ] && cp -rn "$d"/. data/hd/tcg/; done
+          python tools/hd_tcg.py --link
+          python tools/tcg_mix.py
+          git add -A data/hd/tcg data/tcg
+          git diff --cached --quiet && { echo "No new pictures"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Sharp card pictures"
+          git pull --rebase -q
+          git push

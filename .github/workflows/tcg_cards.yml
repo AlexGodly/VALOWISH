@@ -25,6 +25,7 @@ jobs:
         env:
           APITCG_KEY: ${{ secrets.APITCG_KEY }}
       - run: python tools/tcg_pics.py
+      - run: python tools/hd_tcg.py --link
       - run: python tools/tcg_mix.py
       - name: Save when changed
         run: |
