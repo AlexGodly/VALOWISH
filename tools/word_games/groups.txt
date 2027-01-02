@@ -1,0 +1,325 @@
+1|Pizza toppings|mushroom olive pepper onion ham pineapple bacon
+1|Breeds of dog|poodle boxer beagle pug husky collie terrier
+1|Big cats|lion tiger jaguar leopard cheetah cougar panther
+1|Farm animals|cow pig goat sheep horse donkey chicken
+1|Sea creatures|whale shark squid crab dolphin seal lobster
+1|Birds|eagle robin crow parrot swan penguin owl
+1|Insects|ant bee wasp beetle moth fly cricket
+1|Fruit|apple banana cherry grape mango peach lemon
+1|Vegetables|carrot potato celery spinach cabbage radish leek
+1|Nuts|almond cashew walnut peanut pecan pistachio hazelnut
+1|Herbs|basil mint thyme sage parsley oregano rosemary
+1|Cheeses|brie cheddar gouda feta parmesan mozzarella swiss
+1|Breads|bagel baguette roll pita naan brioche toast
+1|Hot drinks|tea coffee cocoa latte espresso cappuccino mocha
+1|Desserts|cake pie brownie pudding donut cookie tiramisu
+1|Ice cream flavors|vanilla chocolate strawberry pistachio mint caramel coffee
+1|Pasta shapes|penne spaghetti farfalle macaroni ravioli linguine fusilli
+1|Sushi bar|tuna salmon eel rice wasabi ginger seaweed
+1|In a salad|lettuce tomato cucumber crouton avocado radish dressing
+1|Breakfast|cereal pancake waffle omelet bacon oatmeal toast
+1|Colors|red blue green yellow purple orange pink
+1|Shades of blue|navy teal cyan azure sky royal cobalt
+1|Shades of red|crimson scarlet ruby cherry maroon rose brick
+1|Gemstones|ruby emerald diamond sapphire opal topaz amethyst
+1|Metals|iron gold silver copper tin zinc nickel
+1|Shapes|circle square triangle star oval diamond hexagon
+1|Planets|mercury venus earth mars jupiter saturn neptune
+1|Weather|rain snow wind hail fog storm thunder
+1|Body of water|lake river ocean pond sea stream creek
+1|Trees|oak pine maple birch willow cedar palm
+1|Flowers|rose tulip daisy lily orchid violet sunflower
+1|Parts of a tree|root trunk branch leaf bark twig crown
+1|Parts of a face|nose chin cheek mouth brow forehead lip
+1|Bones|skull rib spine femur pelvis jaw collar
+1|Organs|heart liver lung kidney brain stomach skin
+1|Parts of a hand|palm thumb finger nail knuckle wrist pinky
+1|Shirts|polo tee blouse tank jersey tunic flannel
+1|Shoes|boot sandal sneaker heel loafer clog slipper
+1|Hats|cap beanie beret fedora helmet crown bonnet
+1|Winter clothes|coat scarf glove boot sweater mitten parka
+1|Jewelry|ring necklace bracelet earring brooch crown anklet
+1|Fabrics|cotton silk wool linen denim velvet satin
+1|In a kitchen|oven sink fridge toaster kettle blender stove
+1|Cutlery and more|fork spoon knife ladle whisk spatula tongs
+1|In a bathroom|towel soap mirror sink shower toothbrush shampoo
+1|Furniture|chair table sofa desk bed shelf stool
+1|On a desk|lamp keyboard mouse pen stapler monitor notebook
+1|Tools|hammer saw drill wrench pliers screwdriver level
+1|School subjects|math history art music biology geography chemistry
+1|In a pencil case|pen eraser ruler pencil marker sharpener glue
+1|Jobs|doctor teacher nurse pilot chef lawyer farmer
+1|Instruments|guitar piano drum violin flute trumpet harp
+1|String instruments|violin cello harp banjo guitar ukulele viola
+1|Music genres|rock jazz pop blues country metal folk
+1|Dances|tango salsa waltz ballet samba tap swing
+1|Movie genres|horror comedy drama western romance thriller action
+1|At the cinema|screen popcorn ticket trailer seat usher credits
+1|Board games|chess checkers risk go monopoly scrabble clue
+1|Card games|poker bridge rummy hearts spades snap solitaire
+1|Chess pieces|king queen rook bishop knight pawn
+1|Playing cards|ace king queen jack joker spade heart
+1|Transport|car bus train plane bike boat tram
+1|Parts of a car|wheel engine brake trunk mirror seat hood
+1|Parts of a bike|pedal chain saddle wheel brake bell spoke
+1|Parts of a ship|anchor deck mast sail hull bow stern
+1|Boats|canoe kayak yacht ferry raft submarine tanker
+1|At the airport|gate luggage passport runway ticket security pilot
+1|At the beach|sand towel umbrella wave shell bucket sunscreen
+1|Camping|tent fire lantern compass backpack marshmallow canteen
+1|In the sky|cloud sun moon star bird plane kite
+1|Landforms|mountain valley hill canyon cliff island plateau
+1|Money|dollar euro pound yen peso rupee dirham
+1|Countries in Africa|morocco egypt kenya ghana senegal nigeria mali
+1|Countries in Europe|france spain italy greece poland norway austria
+1|Countries in Asia|japan china india thailand vietnam nepal jordan
+1|Countries in the Americas|brazil mexico peru chile cuba canada colombia
+1|Capital cities|paris rabat tokyo rome madrid cairo london
+1|Languages|french arabic spanish english german hindi korean
+1|Units of time|second minute hour day week month year
+1|Units of length|inch foot yard mile meter league fathom
+1|Months|april june march may august january october
+1|Family|mother brother aunt cousin uncle niece son
+1|Reptiles|snake lizard turtle crocodile gecko iguana alligator
+1|Baby animals|cub puppy kitten calf foal lamb joey
+1|Animal homes|den nest hive burrow web stable kennel
+1|Animal sounds|bark meow roar moo hiss growl chirp
+1|Rodents|mouse rat squirrel hamster beaver porcupine gerbil
+1|Spices|cumin paprika turmeric saffron cinnamon nutmeg clove
+1|Sauces|ketchup mustard mayo pesto salsa gravy soy
+1|Ways to cook|boil fry bake grill roast steam poach
+1|Ways to cut|chop slice dice mince carve trim snip
+1|Mythical creatures|dragon unicorn phoenix mermaid griffin centaur troll
+1|Greek gods|zeus hera apollo ares athena hermes poseidon
+1|In a castle|moat tower dungeon throne knight gate drawbridge
+1|Pirates|parrot hook treasure plank map rum ship
+1|Halloween|pumpkin ghost witch costume candy bat skeleton
+1|Birthday party|cake candle balloon gift card music game
+1|At a wedding|ring bouquet veil cake vows guest toast
+1|At the circus|clown acrobat tent juggler trapeze ringmaster magician
+1|In a hospital|nurse bed doctor ward syringe bandage stretcher
+1|In space|comet asteroid galaxy planet star nebula satellite
+1|Computer parts|mouse monitor keyboard processor fan cable motherboard
+1|Apps do this|scroll swipe tap click refresh download update
+1|On a keyboard|shift control escape enter space tab delete
+1|Programming words|loop string class function array variable object
+2|Happy|glad cheerful merry jolly content joyful sunny
+2|Sad|blue gloomy down tearful upset miserable low
+2|Angry|mad furious cross livid irate fuming sore
+2|Very big|huge giant massive vast enormous colossal immense
+2|Very small|tiny mini wee minute petite slight little
+2|Fast|quick rapid swift speedy brisk hasty fleet
+2|Brave|bold daring fearless heroic gutsy valiant plucky
+2|Smart|bright clever sharp brilliant wise gifted quick
+2|Strange|odd weird peculiar curious bizarre unusual funny
+2|Tired|sleepy weary drained beat exhausted spent drowsy
+2|Ways to walk|stroll march stride wander trot hike amble
+2|Ways to run|sprint dash jog race bolt dart gallop
+2|Ways to speak|whisper shout mumble chat mutter yell murmur
+2|Ways to look|stare glance peek gaze watch squint glare
+2|Ways to laugh|giggle chuckle cackle snort howl snicker roar
+2|Throw|toss hurl fling pitch lob chuck cast
+2|Take without asking|steal swipe pinch nick lift rob pocket
+2|Make better|improve polish refine enhance upgrade perfect fix
+2|Make louder|amplify boost raise pump increase crank blast
+2|Start|begin launch open commence kick trigger initiate
+2|Stop|halt end quit cease finish pause freeze
+2|Shine|gleam glow sparkle glitter twinkle glimmer flash
+2|Hit|punch slap smack strike knock whack bash
+2|Fix in place|pin nail glue staple tape screw clip
+2|Trick|fool con dupe deceive hoax bluff kid
+2|Small amount|bit dash pinch drop touch hint trace
+2|Large amount|ton heap pile load mountain stack sea
+2|Group of animals|herd pack flock swarm pride school pod
+2|Group of people|crew team band gang crowd squad party
+2|Money words|cash dough bread bucks change coin notes
+2|Best part|peak top height crown summit climax zenith
+2|Plan|scheme plot design map blueprint strategy outline
+2|Money in a bank|deposit loan interest balance account saving credit
+2|Parts of a book|cover page spine chapter index title preface
+2|Parts of a song|verse chorus bridge hook intro beat melody
+2|Parts of a shirt|collar sleeve cuff button pocket hem seam
+2|Parts of a guitar|neck fret string bridge body peg pickup
+2|In a court|judge jury witness bench lawyer bailiff dock
+2|Newspaper sections|sports weather business opinion travel comics classifieds
+2|Things that melt|ice butter snow wax cheese chocolate candle
+2|Things with keys|piano map keyboard car safe lock organ
+2|Things with teeth|comb saw zipper gear shark rake key
+2|Things with wings|plane bird bat angel butterfly mansion fly
+2|Things with scales|fish dragon snake map piano lizard justice
+2|Things with needles|cactus compass pine syringe record hedgehog sewing
+2|Things you can break|record promise habit leg law news ice
+2|Things you can catch|cold ball bus fish breath wave thief
+2|Things you can draw|blood curtain card bath conclusion sword gun
+2|Things you can run|race bath business program errand marathon risk
+2|Things you can crack|egg joke code whip knuckle safe nut
+2|Things you can throw|party fit ball punch tantrum shade dart
+2|Things you can pick|lock nose fruit fight team pocket guitar
+2|Things you can shuffle|deck feet playlist papers cards songs
+2|Things you can fly|kite flag plane drone helicopter glider balloon
+2|Things that are sticky|glue honey tape syrup gum sap jam
+2|Things that are round|ball wheel globe coin button plate orange
+2|Things that sting|bee nettle wasp scorpion jellyfish soap insult
+2|Things that ring|phone bell alarm ear boxer telephone doorbell
+2|Things that bounce|ball check trampoline baby kangaroo spring echo
+2|Green things|grass frog pea emerald lime cucumber leaf
+2|Red things|blood tomato rose lobster brick ruby ladybug
+2|White things|snow milk ghost swan salt pearl cotton
+2|Yellow things|sun banana canary lemon taxi corn duckling
+2|Cold things|ice snow fridge polar glacier igloo freezer
+2|Hot things|sun lava oven fire desert sauna pepper
+2|Signs of the zodiac|aries leo virgo libra gemini cancer pisces
+2|Poker words|fold call raise bluff check flush straight
+2|Camera words|lens flash zoom focus shutter tripod film
+2|Theater words|stage act scene prop cast curtain script
+2|Hair styles|braid bun bob mullet ponytail fringe mohawk
+2|Haircare|comb brush gel dryer shampoo spray conditioner
+2|Bags|purse satchel tote backpack clutch duffel pouch
+2|Houses|cabin villa cottage mansion igloo hut bungalow
+2|Doctor tools|scalpel mask glove thermometer stethoscope needle swab
+2|Detective work|clue case witness suspect evidence alibi motive
+2|Royal family|king queen prince duke princess duchess earl
+2|Army ranks|major general private captain corporal sergeant colonel
+2|Chemistry|atom acid base gas bond element reaction
+2|Math words|sum product root power fraction angle mean
+2|Grammar words|noun verb comma clause tense pronoun period
+2|Poetry|verse rhyme sonnet haiku limerick stanza ode
+3|___ ball|foot basket snow eye fire meat base
+3|___ light|moon sun flash spot day candle traffic
+3|___ paper|news wall sand toilet tissue rice graph
+3|___ book|note cook face text pocket scrap hand
+3|___ house|green ware light tree power dog full
+3|___ board|key skate dash card surf black chess
+3|___ fish|star sword cat jelly gold cray blow
+3|___ cake|cup pan cheese short wedding rice hot
+3|___ stone|lime key corner sand mile grind birth
+3|___ room|bed bath class chat ball show living
+3|___ man|snow fire super spider post gentle iron
+3|___ time|bed dinner day life half over summer
+3|___ bow|rain el cross long ox
+3|___ day|birth holi sun yester week dooms
+3|___ port|air pass sea car sup
+3|___ storm|thunder brain snow sand hail fire
+3|___ stick|lip drum chop match joy slap yard
+3|___ pot|tea jack flower melting crock chamber
+3|___ shake|milk hand earth protein
+3|Fire ___|work place fly man wall truck arm
+3|Water ___|fall melon mark proof color slide wheel
+3|Sun ___|flower burn rise set glasses shine screen
+3|Snow ___|flake man board storm ball drop shoe
+3|Super ___|market star man hero power model glue
+3|Hand ___|shake bag made writing cuff some
+3|Butter ___|fly cup milk scotch finger nut
+3|Black ___|bird board mail jack out smith berry
+3|Blue ___|berry print bird bell tooth whale moon
+3|Green ___|house tea land card light peace room
+3|Golden ___|retriever gate age rule ticket egg hour
+3|Book ___|worm mark shelf case store keeper end
+3|Foot ___|ball print step note wear path bridge
+3|Head ___|line phone ache band light quarter stand
+3|Back ___|pack bone yard ground fire stage gammon
+3|Over ___|time look coat night board throw lap
+3|Under ___|water ground dog line wear cover world
+3|Moon ___|light walk shine stone cake beam
+3|Pop ___|corn star art quiz up song
+3|Paper ___|clip plane back weight cut boy
+3|Jump ___|rope start shot suit scare
+3|Apple ___|sauce pie juice watch tree cider
+3|Honey ___|moon comb bee dew badger mustard
+3|Dog ___|house tag fight walker ear food
+3|Cat ___|walk fish nap woman burglar nip
+3|Double ___|dutch decker agent dip cross take
+3|Free ___|dom lance style way kick throw range
+3|High ___|light way school chair heels tide five
+3|Hidden colors|credit greenery bluest pinkie tangent
+3|Hidden animals|scatter crate batter hotdog pigment slowly
+3|Hidden numbers|weight often phone tone attend clone
+3|Hidden body parts|charm ship clearing chipmunk handle elegant
+3|Words with silent letters|knight gnome lamb wrist psalm honest island
+3|Same forward and back|level radar kayak civic rotor noon madam
+3|Add S to the front|top pin lap kill peak nail wing
+3|Add a letter to get a color|lack brow range ray ink
+3|Sounds like a letter|sea bee tea why eye queue are
+3|Sounds like a number|won ate for too
+3|Anagrams of each other|stop pots tops spot opts post
+3|Also a country|turkey china chile jordan georgia chad
+3|Also a punctuation|dash period colon hyphen comma bracket
+3|Also a first name|grace hope rose mark bill frank art
+3|Also a tree|ash pine palm beech plane elder
+3|Also an orange thing|amber tangerine carrot pumpkin basketball fox
+3|Cookies|ginger fortune oatmeal chip macaroon wafer browser
+3|Kinds of jam|traffic strawberry log paper apricot toe
+3|Kinds of pool|swimming car gene tide whirl
+3|Kinds of bank|river piggy food blood snow savings data
+3|Kinds of code|morse bar zip dress source secret cheat
+3|Kinds of chain|food key daisy supply gold bike letter
+3|Kinds of bar|chocolate salad space gold snack crow piano
+3|Kinds of web|spider world cob wide deep site
+3|Kinds of horse|rocking sea trojan race work clothes dark
+3|Kinds of cloud|storm rain mushroom word dust
+3|Kinds of pie|apple pumpkin cherry humble mud pecan shepherds
+3|Kinds of knife|butter pocket steak bread paper palette carving
+3|Kinds of belt|seat black conveyor garter tool asteroid rust
+3|Kinds of wave|heat micro sound shock brain tidal mexican
+3|Kinds of star|movie rock north shooting death pop neutron
+3|Kinds of test|driving blood screen taste crash litmus
+3|Kinds of key|piano car skeleton house escape low answer
+3|Kinds of mail|snail junk chain voice black fan air
+3|Kinds of print|finger foot blue news small thumb
+3|Kinds of glass|hour looking wine magnifying stained eye fiber
+S1|Ball sports|tennis soccer golf rugby cricket volleyball baseball
+S1|Water sports|swimming rowing surfing diving sailing polo canoeing
+S1|Winter sports|skiing luge curling hockey skating biathlon bobsled
+S1|Fighting sports|boxing judo karate wrestling fencing sumo taekwondo
+S1|Track and field|hurdles javelin discus relay marathon hammer steeplechase
+S1|Gymnastics|beam vault rings floor bars ribbon trampoline
+S1|At the gym|treadmill bench barbell mat kettlebell dumbbell rower
+S1|Exercises|squat plank lunge curl deadlift crunch burpee
+S1|On a soccer field|goal corner net flag spot circle touchline
+S1|Soccer positions|keeper striker winger sweeper fullback midfielder forward
+S1|Basketball moves|dunk layup rebound dribble block crossover steal
+S1|Basketball positions|guard center forward point shooting
+S1|Baseball positions|pitcher catcher shortstop outfielder infielder
+S1|Tennis words|ace deuce love serve rally volley advantage
+S1|Golf scores|birdie eagle par bogey albatross
+S1|Golf clubs|driver iron wedge putter wood hybrid
+S1|Swimming strokes|butterfly freestyle backstroke breaststroke crawl medley
+S1|Boxing punches|jab hook uppercut cross haymaker
+S1|Sports with a racket|badminton squash tennis padel racquetball
+S1|Sports with a stick|hockey lacrosse hurling shinty
+S1|Sports equipment|bat racket puck glove helmet whistle paddle
+S1|What referees show or blow|whistle card flag stopwatch coin
+S1|Medals and prizes|gold silver bronze trophy cup belt ribbon
+S2|Countries that won the World Cup|brazil germany italy argentina france uruguay spain
+S2|Football clubs by city|madrid barcelona milan munich liverpool lisbon amsterdam
+S2|NBA teams|lakers bulls celtics heat spurs warriors nets
+S2|NFL teams|bears eagles packers cowboys giants chiefs ravens
+S2|NHL teams|bruins rangers penguins sharks kings blues flames
+S2|Baseball teams|yankees cubs dodgers mets astros tigers braves
+S2|Bird teams|ravens eagles hawks orioles cardinals falcons penguins
+S2|Football legends|pele maradona messi ronaldo zidane ronaldinho cruyff
+S2|Tennis champions|federer nadal djokovic williams graf sampras borg
+S2|Basketball legends|jordan bryant james curry shaquille bird magic
+S2|Boxing champions|ali tyson fury foreman frazier mayweather pacquiao
+S2|Formula 1 teams|ferrari mercedes mclaren williams alpine haas
+S2|Formula 1 drivers|hamilton verstappen senna schumacher alonso vettel leclerc
+S2|Race words|lap pit grid pole podium chicane flag
+S2|Olympic host cities|athens london tokyo beijing sydney paris rio
+S2|Horse racing|jockey saddle derby stable odds furlong paddock
+S2|Skateboard tricks|ollie kickflip grind manual heelflip nollie
+S2|Yoga poses|cobra tree warrior bridge plank child lotus
+S2|Climbing gear|rope harness chalk helmet carabiner belay
+S2|Cricket words|wicket over innings bowler stump crease spinner
+S2|Rugby words|scrum try ruck maul lineout conversion
+S2|Esports games|valorant dota fortnite overwatch tekken chess
+S3|Free ___|kick throw style agent climb
+S3|Penalty ___|box shootout kick area corner
+S3|___ kick|goal corner penalty bicycle free drop
+S3|___ jump|long high triple ski bungee
+S3|Win easily|crush rout thrash trounce hammer demolish
+S3|Lose badly|choke collapse crumble flop fold
+S3|Kinds of coach|head assistant life stage football
+S3|Kinds of marathon|half movie boston dance ultra
+S3|Parts of a match|half set round quarter period inning frame
+S3|Places to play|court field pitch ring rink track course
+S3|Cheer words|go win fight hooray bravo encore

@@ -1,0 +1,80 @@
+PIZZATOPPINGS|On a slice|mushroom olive pepper onion bacon pineapple anchovy sausage spinach garlic
+DOGBREEDS|Good boys|poodle boxer beagle husky collie terrier mastiff dalmatian bulldog pointer
+BIGCATS|They purr, loudly|lion tiger jaguar leopard cheetah cougar panther lynx puma bobcat
+FARMYARD|Old MacDonald had them|goat sheep horse donkey chicken duck goose tractor barn stable
+SEALIFE|Under the waves|whale shark squid crab dolphin seal lobster octopus shrimp clam oyster
+BIRDWATCH|Look up|eagle robin crow parrot swan falcon sparrow heron pigeon magpie
+INSECTS|Six legs each|beetle moth cricket wasp termite ladybug mosquito dragonfly flea
+FRUITBOWL|Five a day|apple banana cherry grape mango peach lemon orange melon papaya kiwi
+VEGETABLES|Eat your greens|carrot potato celery spinach cabbage radish leek turnip broccoli
+HERBGARDEN|Smells like dinner|basil mint thyme sage parsley oregano rosemary dill chive
+CHEESEBOARD|Say it for the photo|brie cheddar gouda feta parmesan ricotta stilton gruyere
+BAKERY|Fresh from the oven|bagel baguette roll croissant muffin bread pretzel scone tart brioche
+HOTDRINKS|Careful, it burns|coffee cocoa latte espresso mocha cider chai matcha
+SWEETTOOTH|Save some room|brownie pudding donut cookie cake fudge toffee sundae truffle
+PASTASHAPES|Mamma mia|penne spaghetti farfalle macaroni ravioli linguine fusilli orzo rigatoni
+BREAKFAST|Rise and shine|cereal pancake waffle omelet bacon toast yogurt sausage juice
+COLORWHEEL|Paint the town|green yellow purple orange blue crimson violet indigo
+GEMSTONES|Hard to break|ruby emerald diamond sapphire opal topaz garnet pearl
+METALS|Heavy stuff|iron gold silver copper zinc nickel steel bronze titanium
+PLANETS|Around the sun|mercury venus earth mars jupiter saturn neptune uranus
+FORECAST|What's it like outside?|rain snow wind hail storm thunder drizzle sunny cloudy
+WATERWAYS|Get your feet wet|lake river ocean pond stream creek lagoon canal brook
+TREELINE|Can't see the wood|pine maple birch willow cedar palm spruce poplar walnut
+BOUQUET|Say it with these|rose tulip daisy lily orchid violet sunflower carnation iris
+SKELETON|Inside job|skull spine femur pelvis ribs kneecap collarbone shin
+SHOERACK|If it fits|boot sandal sneaker heel loafer clog slipper moccasin
+WINTERWEAR|Wrap up|coat scarf glove sweater mitten parka beanie boots thermals
+JEWELRYBOX|All that glitters|ring necklace bracelet earring brooch anklet pendant tiara
+KITCHEN|Too many cooks|oven sink fridge toaster kettle blender stove freezer
+BATHROOM|Splash|towel soap mirror shower toothbrush shampoo bathtub sponge
+FURNITURE|Some assembly required|chair table sofa desk shelf stool bench dresser wardrobe
+STATIONERY|Back to school|stapler notebook pencil eraser ruler marker folder envelope
+TOOLBOX|Handy|hammer drill wrench pliers chisel screwdriver level nails
+SCHOOLDAY|Ring the bell|math history music biology lunch recess science geography
+CAREERS|What do you do?|doctor teacher nurse pilot chef lawyer farmer plumber baker
+ORCHESTRA|In tune|piano violin flute trumpet harp cello oboe clarinet tuba
+DANCEFLOOR|Show me your moves|tango salsa waltz ballet samba swing disco rumba foxtrot
+MOVIENIGHT|Lights off|screen popcorn ticket trailer comedy horror soda credits
+BOARDGAMES|Your turn|chess checkers scrabble domino dice pawn ludo backgammon
+ONTHEROAD|Are we there yet?|wheel engine brake trunk mirror seat hood bumper traffic
+SHIPSHAPE|All aboard|anchor deck mast sail hull stern cabin rudder captain
+AIRPORT|Final call|gate luggage passport runway ticket security pilot boarding
+BEACHDAY|Don't forget the sunscreen|sand towel umbrella wave shell bucket surf seagull
+CAMPSITE|Roughing it|tent fire lantern compass backpack marshmallow hiking
+LANDFORMS|Nature built them|mountain valley hill canyon cliff island plateau desert
+AFRICA|One big continent|morocco egypt kenya ghana senegal nigeria mali tunisia
+EUROPE|Train pass|france spain italy greece poland norway austria portugal
+CAPITALS|Where the government is|paris rabat tokyo rome madrid cairo london berlin lima
+CALENDAR|Save the date|april june march august january october monday friday
+FAMILYTREE|They know all your secrets|mother brother aunt cousin uncle niece father grandma
+REPTILES|Cold blooded|snake lizard turtle crocodile gecko iguana alligator
+BABYANIMALS|Too cute|puppy kitten calf foal lamb joey duckling piglet cygnet
+SPICERACK|Add some flavor|cumin paprika turmeric saffron cinnamon nutmeg clove
+CONDIMENTS|On the side|ketchup mustard mayo pesto salsa gravy relish
+COOKING|How would you like it?|boil bake grill roast steam poach simmer saute
+MYTHICAL|Never seen in a zoo|dragon unicorn phoenix mermaid griffin centaur troll
+CASTLE|Knight and day|moat tower dungeon throne knight gate banner armor
+PIRATES|X marks the spot|parrot hook treasure plank cannon ship island eyepatch
+HALLOWEEN|Boo|pumpkin ghost witch costume candy skeleton vampire
+BIRTHDAY|Another year older|cake candle balloon gift music games wishes party
+WEDDING|I do|ring bouquet veil vows guest toast groom bride aisle
+CIRCUS|Under the big top|clown acrobat tent juggler trapeze ringmaster
+HOSPITAL|Get well soon|nurse doctor ward syringe bandage stretcher surgeon
+OUTERSPACE|Lost in it|comet asteroid galaxy star nebula satellite rocket
+COMPUTER|Have you tried restarting?|mouse monitor keyboard processor cable screen
+WORKOUT|No pain, no gain|squat plank lunge curl crunch burpee pushup stretch
+SOCCER|The beautiful game|goal corner penalty striker keeper whistle referee
+OLYMPICS|Going for gold|hurdles javelin discus relay marathon rowing fencing
+SNOWSPORTS|Downhill from here|skiing luge curling hockey skating bobsled
+FAIRYTALE|Once upon a time|princess castle wolf dragon witch prince giant
+DETECTIVE|Who did it?|clue witness suspect evidence alibi motive case
+BOOKSHELF|Turn the page|novel chapter author poem cover library spine
+WEEKEND|No alarm|sleep brunch friends movie party sunday relax
+GARDENING|Green fingers|shovel rake seeds soil hose flower weeds compost
+NEWSROOM|Read all about it|editor headline reporter column deadline article
+SEWINGKIT|In stitches|needle thread button scissors fabric pins thimble
+ATTHEBANK|Interesting|deposit loan savings account teller vault credit
+PHOTOSHOOT|Smile|lens flash zoom focus shutter tripod model pose
+SUPERHERO|Not all of them wear one|cape mask villain sidekick power rescue
+MAGICSHOW|Abracadabra|wand rabbit hat cards trick vanish illusion
